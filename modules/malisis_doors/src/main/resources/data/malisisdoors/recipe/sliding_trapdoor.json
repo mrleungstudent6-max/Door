@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ABB",
+    "ABB"
+  ],
+  "key": {
+    "A": "minecraft:gold_ingot",
+    "B": "malisisdoors:iron_sliding_door"
+  },
+  "result": {
+    "id": "malisisdoors:sliding_trapdoor",
+    "count": 1
+  }
+}

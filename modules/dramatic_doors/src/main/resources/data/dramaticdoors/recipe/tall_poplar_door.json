@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "tall_wooden_door",
+  "pattern": [
+    "#",
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": "minecraft:poplar_door"
+  },
+  "result": {
+    "id": "dramaticdoors:tall_poplar_door",
+    "count": 2
+  }
+}

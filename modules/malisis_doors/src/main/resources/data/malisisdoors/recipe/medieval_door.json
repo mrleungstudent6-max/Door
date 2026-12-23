@@ -1,0 +1,9 @@
+{
+  "type": "malisisdoors:big_door",
+  "category": "redstone",
+  "door": "minecraft:spruce_door",
+  "result": {
+    "id": "malisisdoors:medieval_door",
+    "count": 1
+  }
+}

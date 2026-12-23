@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:exposed_copper_door",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "malisisdoors:animated_exposed_copper_door",
+            "state": {
+              "half": "lower"
+            }
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ],
+  "random_sequence": "malisisdoors:blocks/animated_exposed_copper_door"
+}

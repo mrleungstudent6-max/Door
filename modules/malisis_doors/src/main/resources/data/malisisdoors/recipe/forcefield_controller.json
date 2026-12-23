@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "AEA"
+  ],
+  "key": {
+    "A": "minecraft:diamond",
+    "B": "minecraft:obsidian",
+    "C": "minecraft:repeater",
+    "D": "minecraft:ender_eye",
+    "E": "minecraft:comparator"
+  },
+  "result": {
+    "id": "malisisdoors:forcefield_controller",
+    "count": 1
+  }
+}

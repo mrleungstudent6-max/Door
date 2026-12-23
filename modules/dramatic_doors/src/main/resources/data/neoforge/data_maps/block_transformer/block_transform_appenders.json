@@ -1,0 +1,198 @@
+{
+  "values": {
+    "minecraft:axe": [
+      {
+        "block_state_provider": {
+          "type": "minecraft:rule_based",
+          "rules": [
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:short_exposed_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:short_copper_door"
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:short_weathered_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:short_exposed_copper_door"
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:short_oxidized_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:short_weathered_copper_door"
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:tall_exposed_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:tall_copper_door"
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:tall_weathered_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:tall_exposed_copper_door"
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:tall_oxidized_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:tall_weathered_copper_door"
+                }
+              }
+            }
+          ]
+        },
+        "consume_on_use": false,
+        "item_damage_per_use": 1,
+        "particle": "scrape",
+        "sound": "minecraft:item.axe.scrape",
+        "update_from_neighbors": false
+      },
+      {
+        "block_state_provider": {
+          "type": "minecraft:rule_based",
+          "rules": [
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:short_waxed_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:short_copper_door"
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:short_waxed_exposed_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:short_exposed_copper_door"
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:short_waxed_weathered_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:short_weathered_copper_door"
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:short_waxed_oxidized_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:short_oxidized_copper_door"
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:tall_waxed_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:tall_copper_door"
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:tall_waxed_exposed_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:tall_exposed_copper_door"
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:tall_waxed_weathered_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:tall_weathered_copper_door"
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "dramaticdoors:tall_waxed_oxidized_copper_door"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "dramaticdoors:tall_oxidized_copper_door"
+                }
+              }
+            }
+          ]
+        },
+        "consume_on_use": false,
+        "item_damage_per_use": 1,
+        "particle": "wax_off",
+        "sound": "minecraft:item.axe.wax_off",
+        "update_from_neighbors": false
+      }
+    ]
+  }
+}

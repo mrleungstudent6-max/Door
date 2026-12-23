@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "AA",
+    "BB",
+    "AA"
+  ],
+  "key": {
+    "A": "#minecraft:planks",
+    "B": "minecraft:stick"
+  },
+  "result": {
+    "id": "malisisdoors:saloon_door",
+    "count": 3
+  }
+}

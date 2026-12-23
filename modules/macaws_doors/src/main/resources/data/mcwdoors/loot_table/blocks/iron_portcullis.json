@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "mcwdoors:iron_portcullis",
+            "state": {
+              "part": "top"
+            }
+          },
+          "name": "mcwdoors:iron_portcullis"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "mcwdoors:blocks/iron_portcullis"
+}

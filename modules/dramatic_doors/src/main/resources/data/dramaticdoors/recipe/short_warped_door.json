@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:warped_door",
+  "result": {
+    "id": "dramaticdoors:short_warped_door",
+    "count": 2
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "woodworks"
+      }
+    }
+  ]
+}

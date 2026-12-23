@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ABA",
+    "CCC"
+  ],
+  "key": {
+    "A": "minecraft:iron_ingot",
+    "B": "minecraft:redstone",
+    "C": "#c:glass_blocks/colorless"
+  },
+  "result": {
+    "id": "malisisdoors:player_sensor",
+    "count": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "mcwdoors:garage_white_door",
+            "state": {
+              "part": "top"
+            }
+          },
+          "name": "mcwdoors:garage_white_door"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "mcwdoors:blocks/garage_white_door"
+}

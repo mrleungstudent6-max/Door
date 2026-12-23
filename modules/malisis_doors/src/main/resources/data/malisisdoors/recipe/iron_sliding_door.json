@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "AB",
+    "AB",
+    "AB"
+  ],
+  "key": {
+    "A": "minecraft:iron_ingot",
+    "B": "#c:glass_blocks/colorless"
+  },
+  "result": {
+    "id": "malisisdoors:iron_sliding_door",
+    "count": 3
+  }
+}

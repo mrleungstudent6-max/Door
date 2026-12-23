@@ -1,0 +1,147 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.147'
+}
+
+version = "${minecraft_version}-${mod_version}"
+group = mod_group_id
+base.archivesName = 'UltimateDoors-NeoForge'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+// Every module is compiled into ONE source set, and so into ONE jar.
+def onlyModules = findProperty('onlyModules')?.split(',') as List
+def moduleDirs = [
+        'common',
+        'libraries/malisis_core',
+        'modules/macaws_doors',
+        'modules/malisis_doors',
+        'modules/dramatic_doors',
+        'modules/door_knocking',
+        'integrations',
+].findAll { onlyModules == null || onlyModules.contains(it) }
+
+sourceSets {
+    main {
+        java.srcDirs = moduleDirs.collect { "$it/src/main/java" }
+        resources.srcDirs = moduleDirs.collectMany { ["$it/src/main/resources", "$it/src/generated/resources"] }
+        resources.exclude '.cache/', 'data/*/tags/**' // the tags are merged, see mergeTags
+    }
+    // In-game tests: never part of the distributed jar.
+    gametest {
+        java.srcDirs = ['tests/src/main/java']
+        resources.srcDirs = ['tests/src/main/resources']
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+}
+
+neoForge {
+    version = neo_version
+    accessTransformers.from file('common/src/main/resources/META-INF/accesstransformer.cfg')
+
+    mods {
+        ultimatedoors { sourceSet sourceSets.main }
+        ultimatedoors_tests { sourceSet sourceSets.gametest }
+    }
+
+    runs {
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+            loadedMods = [mods.ultimatedoors]
+        }
+        client {
+            client()
+            gameDirectory = file('runs/client')
+        }
+        server {
+            server()
+            gameDirectory = file('runs/server')
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('runs/gametest')
+            loadedMods = [mods.ultimatedoors, mods.ultimatedoors_tests]
+        }
+        clientTest {
+            client()
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('runs/clienttest')
+            systemProperty 'ultimatedoors.clientTest', 'true'
+            systemProperty 'ultimatedoors.firstRow', findProperty('firstRow') ?: '0'
+            programArguments.addAll '--quickPlaySingleplayer', 'test', '--width', '1280', '--height', '720'
+            loadedMods = [mods.ultimatedoors, mods.ultimatedoors_tests]
+        }
+    }
+}
+
+repositories {
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+    maven {
+        url = 'https://maven.shedaniel.me'
+        content { includeGroupByRegex 'me\\.shedaniel.*'; includeGroup 'dev.architectury' }
+    }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+}
+
+dependencies {
+    compileOnly "mezz.jei:jei-26.4-neoforge-api:${jei_version}"
+    compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:${rei_version}"
+    compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:${rei_version}"
+    compileOnly "maven.modrinth:jade:${jade_version}"
+    compileOnly 'maven.modrinth:wthit:neo-21.1.0'
+}
+
+// Several modules add blocks to the same tags (minecraft:doors, mineable/axe...): there can only be one file of each in the jar, so the
+// tag files of all the modules are merged. Any other duplicate is an error.
+abstract class MergeTags extends DefaultTask {
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE) abstract ConfigurableFileCollection getSources()
+    @OutputDirectory abstract DirectoryProperty getOutput()
+
+    @TaskAction
+    void merge() {
+        def out = output.get().asFile
+        out.deleteDir()
+        def merged = new TreeMap<String, Map>()
+        sources.asFileTree.visit { details ->
+            if (details.directory) return
+            def json = new groovy.json.JsonSlurper().parse(details.file, 'UTF-8')
+            def values = merged.computeIfAbsent(details.path) { [replace: false, values: new LinkedHashSet()] }
+            if (json.replace) throw new GradleException("${details.file} replaces a tag")
+            values.values.addAll(json.values)
+        }
+        merged.each { path, json ->
+            def file = new File(out, path)
+            file.parentFile.mkdirs()
+            file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json)), 'UTF-8')
+        }
+    }
+}
+
+def resourceDirs = moduleDirs.collectMany { ["$it/src/main/resources", "$it/src/generated/resources"] }
+def mergeTags = tasks.register('mergeTags', MergeTags) {
+    resourceDirs.each { dir -> sources.from(fileTree(dir) { include 'data/*/tags/**/*.json' }) }
+    output = layout.buildDirectory.dir('mergedTags')
+}
+
+tasks.named('processResources', ProcessResources) {
+    def props = ['minecraft_version_range', 'neo_version_range', 'mod_version', 'macaws_version', 'malisiscore_version',
+                 'malisisdoors_version', 'dramaticdoors_version', 'doorknocking_version'].collectEntries { [it, project.property(it)] }
+    inputs.properties props
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+    from(mergeTags) { into '' }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '2000', '-Xlint:-removal,-deprecation']
+}
+
+tasks.named('jar', Jar) {
+    // The notices of every bundled project travel with the binary.
+    from('licensing') { into 'META-INF/licenses' }
+    from('LICENSE') { into 'META-INF/licenses' }
+}

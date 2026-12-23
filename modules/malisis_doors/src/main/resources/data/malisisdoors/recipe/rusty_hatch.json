@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "A ",
+    "AB",
+    "A "
+  ],
+  "key": {
+    "A": "minecraft:iron_ingot",
+    "B": "malisisdoors:rusty_handle"
+  },
+  "result": {
+    "id": "malisisdoors:rusty_hatch",
+    "count": 1
+  }
+}

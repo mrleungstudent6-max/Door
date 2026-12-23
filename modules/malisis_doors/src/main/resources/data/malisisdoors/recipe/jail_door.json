@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "AA",
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": "minecraft:iron_bars"
+  },
+  "result": {
+    "id": "malisisdoors:jail_door",
+    "count": 3
+  }
+}

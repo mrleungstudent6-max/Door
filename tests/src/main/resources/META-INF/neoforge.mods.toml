@@ -1,0 +1,15 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "ultimatedoors_tests"
+version = "1.0.0"
+displayName = "Ultimate Doors tests"
+
+[[dependencies.ultimatedoors_tests]]
+modId = "ultimatedoors"
+type = "required"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"

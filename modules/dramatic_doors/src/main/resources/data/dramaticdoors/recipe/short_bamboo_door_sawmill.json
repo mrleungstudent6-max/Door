@@ -1,0 +1,14 @@
+{
+  "type": "woodworks:sawmill",
+  "ingredient": "minecraft:bamboo_door",
+  "result": {
+    "id": "dramaticdoors:short_bamboo_door",
+    "count": 2
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodworks"
+    }
+  ]
+}

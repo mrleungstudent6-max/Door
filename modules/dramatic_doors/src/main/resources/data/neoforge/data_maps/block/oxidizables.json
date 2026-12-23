@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": {
+    "dramaticdoors:short_copper_door": {
+      "next_oxidation_stage": "dramaticdoors:short_exposed_copper_door",
+      "generate_block_transform": false
+    },
+    "dramaticdoors:short_exposed_copper_door": {
+      "next_oxidation_stage": "dramaticdoors:short_weathered_copper_door",
+      "generate_block_transform": false
+    },
+    "dramaticdoors:short_weathered_copper_door": {
+      "next_oxidation_stage": "dramaticdoors:short_oxidized_copper_door",
+      "generate_block_transform": false
+    },
+    "dramaticdoors:tall_copper_door": {
+      "next_oxidation_stage": "dramaticdoors:tall_exposed_copper_door",
+      "generate_block_transform": false
+    },
+    "dramaticdoors:tall_exposed_copper_door": {
+      "next_oxidation_stage": "dramaticdoors:tall_weathered_copper_door",
+      "generate_block_transform": false
+    },
+    "dramaticdoors:tall_weathered_copper_door": {
+      "next_oxidation_stage": "dramaticdoors:tall_oxidized_copper_door",
+      "generate_block_transform": false
+    }
+  }
+}

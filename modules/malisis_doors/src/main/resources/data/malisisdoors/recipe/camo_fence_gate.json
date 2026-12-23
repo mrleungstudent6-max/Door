@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ABC"
+  ],
+  "key": {
+    "A": "minecraft:acacia_fence_gate",
+    "B": "minecraft:jungle_fence_gate",
+    "C": "minecraft:birch_fence_gate"
+  },
+  "result": {
+    "id": "malisisdoors:camo_fence_gate",
+    "count": 3
+  }
+}

@@ -1,0 +1,31 @@
+MIT License
+
+Copyright (c) 2026 Ultimate Doors contributors (the bundle, the integrations and the NeoForge 26.4 ports)
+
+This project contains the works of other authors, under the MIT License too. Their copyright notices and the full text of their
+licenses are in the "licensing" folder, and in META-INF/licenses in the jar:
+
+  Macaw's Doors              Copyright (c) 2023 Sketch Macaw
+  Malisis Doors (original)   Copyright (c) 2014 Ordinastie
+  Malisis Doors Revived      Copyright (c) 2026 Modern Mods
+  Malisis Core Revived       Copyright (c) 2026 Modern Mods, 2014 PaleoCrafter & Ordinastie
+  Dramatic Doors             FizzWare, Kitteh6660, WenXin2 (see licensing/LICENSE-dramatic-doors.txt)
+  Door Knocking              Copyright (c) 2024 Blodhgarm (forked from Door Knocker, Copyright (c) 2020 froyo4u)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

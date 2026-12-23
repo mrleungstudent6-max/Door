@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "AA",
+    "BB",
+    "AA"
+  ],
+  "key": {
+    "A": "minecraft:gold_ingot",
+    "B": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "malisisdoors:factory_door",
+    "count": 3
+  }
+}

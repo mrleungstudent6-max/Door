@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ABA",
+    "AAA"
+  ],
+  "key": {
+    "A": "#minecraft:planks",
+    "B": "minecraft:glass"
+  },
+  "result": {
+    "id": "malisisdoors:garage_door",
+    "count": 1
+  }
+}
