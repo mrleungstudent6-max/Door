@@ -124,7 +124,7 @@ public class ForcefieldBlockEntity extends BlockEntity
 		return AABBUtils.toShape(AABBUtils.intersect(plane, worldPosition, pos));
 	}
 
-	public AABB getRenderBounds()
+	public AABB getRenderBoundingBox()
 	{
 		return area != null ? area.move(worldPosition).inflate(1) : new AABB(worldPosition);
 	}

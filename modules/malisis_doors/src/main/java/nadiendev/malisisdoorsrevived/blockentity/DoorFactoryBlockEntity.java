@@ -147,12 +147,6 @@ public class DoorFactoryBlockEntity extends BlockEntity implements MenuProvider
 		return new DoorFactoryMenu(containerId, playerInventory, this, data);
 	}
 
-	@Override
-	public void writeClientSideData(ServerPlayer player, AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer)
-	{
-		buffer.writeBlockPos(worldPosition);
-	}
-
 	//#region Settings
 	public DoorSettings getSettings()
 	{

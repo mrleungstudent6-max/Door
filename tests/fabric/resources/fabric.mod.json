@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "ultimatedoors_tests",
+  "version": "1.0.0",
+  "name": "Ultimate Doors tests",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["ultimatedoors.tests.TestPlatform"],
+    "client": ["ultimatedoors.tests.TestPlatformClient"]
+  },
+  "mixins": ["ultimatedoors_tests.mixins.json"],
+  "depends": { "ultimatedoors": "*" }
+}

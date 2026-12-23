@@ -1,9 +1,9 @@
 package com.fizzware.dramaticdoors.blocks;
 
+import ultimatedoors.platform.Platform;
 import java.util.Set;
-import net.neoforged.neoforge.common.util.BlockRelocability;
-import net.neoforged.neoforge.common.Tags;
 import java.util.function.BiConsumer;
+import ultimatedoors.platform.TallDoorExtension;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -62,7 +62,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class TallDoorBlock extends Block implements SimpleWaterloggedBlock {
+public class TallDoorBlock extends Block implements SimpleWaterloggedBlock, TallDoorExtension {
     public static final EnumProperty<TripleBlockPart> THIRD = DDBlockStateProperties.TRIPLE_BLOCK_THIRD;
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
@@ -118,7 +118,7 @@ public class TallDoorBlock extends Block implements SimpleWaterloggedBlock {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         // Only the lower third drops the door : remove it first if this player must not get a drop.
-        if (!level.isClientSide() && (player.preventsBlockDrops() || !player.hasCorrectToolForDrops(state, level, pos)) && state.getValue(THIRD) != TripleBlockPart.LOWER) {
+        if (!level.isClientSide() && (player.preventsBlockDrops() || !Platform.hasCorrectTool(player, state, level, pos)) && state.getValue(THIRD) != TripleBlockPart.LOWER) {
             BlockPos lowerPos = getLowerPos(state, pos);
             BlockState lower = level.getBlockState(lowerPos);
             if (lower.is(this) && lower.getValue(THIRD) == TripleBlockPart.LOWER) {
@@ -140,15 +140,6 @@ public class TallDoorBlock extends Block implements SimpleWaterloggedBlock {
         };
     }
 
-    // The thirds can only be moved together.
-    @Override
-    public BlockRelocability getRelocability(LevelReader level, BlockPos pos, BlockState state) {
-        if (state.is(Tags.Blocks.RELOCATION_NOT_SUPPORTED)) {
-            return BlockRelocability.No.INSTANCE;
-        }
-        BlockPos lowerPos = getLowerPos(state, pos);
-        return new BlockRelocability.Multiblock(Set.of(lowerPos, lowerPos.above(), lowerPos.above(2)));
-    }
     
     @Nullable
     @Override
@@ -360,7 +351,13 @@ public class TallDoorBlock extends Block implements SimpleWaterloggedBlock {
 
     // Mobs treat these doors like the vanilla doors.
     @Override
-    public @Nullable PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
+    public BlockPos getLowerThird(BlockState state, BlockPos pos) {
+        return getLowerPos(state, pos);
+    }
+
+    // Mobs treat these doors like the vanilla doors.
+    @Override
+    public PathType getDoorPathType(BlockState state) {
         if (state.getValue(OPEN)) {
             return PathType.DOOR_OPEN;
         }

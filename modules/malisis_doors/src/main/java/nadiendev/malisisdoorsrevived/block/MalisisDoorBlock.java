@@ -1,5 +1,6 @@
 package nadiendev.malisisdoorsrevived.block;
 
+import ultimatedoors.platform.CopiedBlockExtension;
 import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -52,7 +53,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *
  * @author Ordinastie
  */
-public class MalisisDoorBlock extends DoorBlock implements EntityBlock, IDoorBlock
+public class MalisisDoorBlock extends DoorBlock implements EntityBlock, IDoorBlock, CopiedBlockExtension
 {
 	protected final DoorDescriptor descriptor;
 	protected final DoorAppearance appearance;
@@ -101,11 +102,9 @@ public class MalisisDoorBlock extends DoorBlock implements EntityBlock, IDoorBlo
 	}
 
 	@Override
-	public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player)
+	public @Nullable BlockState getCopiedState(BlockState state)
 	{
-		if (appearance instanceof DoorAppearance.Copy copy)
-			return copy.copyState(state).canHarvestBlock(level, pos, player);
-		return super.canHarvestBlock(state, level, pos, player);
+		return appearance instanceof DoorAppearance.Copy copy ? copy.copyState(state) : null;
 	}
 
 	@Override
@@ -288,7 +287,7 @@ public class MalisisDoorBlock extends DoorBlock implements EntityBlock, IDoorBlo
 	//#end Shapes
 
 	@Override
-	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player)
+	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData)
 	{
 		ItemStack stack = new ItemStack(asItem());
 		DoorBlockEntity be = getDoor(level, pos);

@@ -6,9 +6,6 @@ import com.mojang.logging.LogUtils;
 
 import nadiendev.malisiscorerevived.registry.MalisisCoreRegistries;
 import net.minecraft.resources.Identifier;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
 
 /**
  * MalisisCore is the library shared by the Malisis mods.<br>
@@ -22,15 +19,14 @@ import net.neoforged.fml.common.Mod;
  *
  * @author Ordinastie
  */
-@Mod(MalisisCore.MODID)
 public class MalisisCore
 {
 	public static final String MODID = "malisiscore";
 	public static final Logger LOGGER = LogUtils.getLogger();
 
-	public MalisisCore(IEventBus modEventBus, ModContainer modContainer)
+	public static void init()
 	{
-		MalisisCoreRegistries.register(modEventBus);
+		MalisisCoreRegistries.register();
 	}
 
 	public static Identifier id(String path)

@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "ultimatedoors.vanilla.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BlockTransformerMixin",
+    "HoneycombItemMixin"
+  ],
+  "client": [
+    "MultiBlockPartEffectsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

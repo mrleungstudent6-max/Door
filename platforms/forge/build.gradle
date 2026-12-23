@@ -1,0 +1,70 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+ext.versions = ['forge_version_range', 'forge_minecraft_version_range'].collectEntries { [it, project.property(it)] }
+apply from: '../../gradle/other-loaders.gradle'
+
+def mixinConfigs = ['dramaticdoors.mixins.json', 'ultimatedoors.mixins.json', 'ultimatedoors.vanilla.mixins.json', 'ultimatedoors.forge.mixins.json']
+
+// JEI, REI, Jade and WTHIT have no version for this Forge.
+sourceSets.main {
+    java.exclude '**/integracion/jei/**', '**/integracion/roughlyenoughitems/**', '**/integracion/jade/**', '**/integracion/wthit/**'
+    resources.exclude 'wthit_plugins.json'
+}
+
+// The in-game tests are only added to the mod for "runGameTestServer" and "runClient", with -PwithTests: never build the jar with it.
+def withTests = project.hasProperty('withTests')
+if (withTests) {
+    sourceSets.main.java.srcDirs('../../tests/common/java', '../../tests/forge/java')
+    tasks.named('processResources', ProcessResources) {
+        from('../../tests/common/resources')
+        filesMatching('META-INF/mods.toml') { filter { it.startsWith('license = ') ? it + '\n[[mods]]\nmodId = "ultimatedoors_tests"\nversion = "1.0.0"\ndisplayName = "Ultimate Doors tests"\n' : it } }
+    }
+    tasks.named('jar') { enabled = false }
+}
+
+minecraft {
+    accessTransformers = files('src/main/resources/META-INF/accesstransformer.cfg')
+
+    runs {
+        configureEach {
+            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+            mixinConfigs.each { args '--mixin.config', it }
+        }
+        register('client') { workingDir = layout.projectDirectory.dir('runs/client') }
+        register('server') {
+            workingDir = layout.projectDirectory.dir('runs/server')
+            args '--nogui'
+        }
+        if (withTests) {
+            register('gameTestServer') {
+                workingDir = layout.projectDirectory.dir('runs/gametest')
+                systemProperty 'forge.enabledGameTestNamespaces', 'ultimatedoors_tests'
+            }
+            named('client') {
+                workingDir = layout.projectDirectory.dir('runs/clienttest')
+                systemProperty 'ultimatedoors.clientTest', 'true'
+                systemProperty 'ultimatedoors.firstRow', findProperty('firstRow') ?: '0'
+                args '--quickPlaySingleplayer', 'test', '--width', '1280', '--height', '720'
+            }
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+}
+
+tasks.named('jar', Jar) {
+    manifest.attributes 'MixinConfigs': mixinConfigs.join(','), 'Specification-Title': 'Ultimate Doors', 'Implementation-Version': version
+}

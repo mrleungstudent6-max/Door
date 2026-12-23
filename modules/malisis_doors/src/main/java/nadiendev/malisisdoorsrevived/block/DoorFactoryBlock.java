@@ -68,7 +68,7 @@ public class DoorFactoryBlock extends BaseEntityBlock
 		if (level.isClientSide())
 			return InteractionResult.SUCCESS;
 		if (level.getBlockEntity(pos) instanceof DoorFactoryBlockEntity be && player instanceof ServerPlayer serverPlayer)
-			serverPlayer.openMenu(be);
+			ultimatedoors.platform.Platform.openMenu(serverPlayer, be, pos);
 		return InteractionResult.CONSUME;
 	}
 

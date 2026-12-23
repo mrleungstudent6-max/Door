@@ -13,18 +13,31 @@
 ## 結構
 
 ```
-common/                 mods.toml、access transformer、ultimatedoors mod、共用工具
+common/                 共用工具、註冊、設定（唔依賴任何 mod loader）
 libraries/malisis_core/ 動畫、多格方塊、渲染
 modules/macaws_doors/   mcwdoors
 modules/malisis_doors/  malisisdoors
 modules/dramatic_doors/ dramaticdoors
 modules/door_knocking/  door_knocking
 integrations/           Macaw／Dramatic 門嘅原地動畫（只限 client）
+platforms/neoforge/     NeoForge 專用 code 同 metadata（由根目錄 build）
+platforms/forge/        Forge 專用 code，獨立 Gradle build
+platforms/fabric/       Fabric 專用 code，獨立 Gradle build
+platforms/vanilla/      Forge 同 Fabric 共用，補返 NeoForge 先有嘅功能
+gradle/other-loaders.gradle  Forge 同 Fabric 嘅共用 build 步驟
 licensing/              各項目授權
 tests/                  遊戲內測試，唔會放入 jar
 ```
 
-所有模組編譯成同一個 source set、同一個 jar。`neoforge.mods.toml` 有六個 `[[mods]]`：`ultimatedoors`、`malisiscore`、`malisisdoors`、`mcwdoors`、`dramaticdoors`、`door_knocking`。多個模組改同一個 tag（例如 `minecraft:doors`）時，build 會合併；其他重複檔案會令 build 失敗。
+三個 loader 用同一份 code 同資源。每個平台各自提供同名嘅 `ultimatedoors.platform.*` class，處理註冊、事件、渲染等分別。NeoForge 嘅資源條件喺 build 時自動轉成 `forge:condition` 或 `fabric:load_conditions`。
+
+NeoForge 同 Forge 嘅 `mods.toml` 有六個 `[[mods]]`：`ultimatedoors`、`malisiscore`、`malisisdoors`、`mcwdoors`、`dramaticdoors`、`door_knocking`。Fabric 一個 jar 只可以有一個 mod，所以用 `ultimatedoors`，其餘五個寫喺 `provides`。多個模組改同一個 tag（例如 `minecraft:doors`）時，build 會合併；其他重複檔案會令 build 失敗。
+
+### 各 loader 嘅特別處理
+
+- **Fabric**：動態註冊嘅門要等其他 mod 註冊完，所以喺 Fabric API 凍結註冊表之前一刻先註冊。設定係 `config/malisisdoors.json`，入 server 時同步。
+- **Forge**：registry alias 本身唔支援讀取 chunk 用嘅 holder，舊 ID 會消失，用 mixin 補返。Forge 嘅 Mixin 未認得 Java 25，設定檔寫 `JAVA_21`。
+- **Forge 冇 JEI、REI、Jade、WTHIT**：製作時搵唔到 Forge 26.4.1 版本，所以唔包括相關 code。
 
 ## 發現嘅重疊同處理
 
@@ -53,7 +66,7 @@ tests/                  遊戲內測試，唔會放入 jar
 
 ## 測試
 
-`./gradlew runGameTestServer`（35 項，全部通過）：
+同一套遊戲內測試喺 NeoForge、Forge、Fabric 都跑過，每個 loader 35 項全部通過：
 
 | 測試 | 範圍 |
 |---|---|
@@ -63,8 +76,12 @@ tests/                  遊戲內測試，唔會放入 jar
 | 敲門條件、銅門打蠟／刮鏽、捲閘、舊複製品轉換、村民行過高門 | 各自測試 |
 | Malisis 開、關、拆除 | 19 種代表 |
 
-`./gradlew runClientTest`（需要 `runs/clienttest/saves/test` 有一個平地世界）：檢查 93,690 個 block state 同 625 件物品嘅 model、貼圖、英文名，並逐 tick 截圖。0 個問題。
+Client 測試檢查 93,690 個 block state 同 625 件物品嘅 model、貼圖、英文名，並逐 tick 截圖。三個 loader 都係 0 個問題。需要一個平地世界，放喺 `runs/clienttest/saves/test`（Forge、Fabric 係各自資料夾內嘅 `runs/`）：
 
-正式 jar 亦放入過真正嘅 NeoForge server 26.4.0.34-beta 同 26.4.1.5-beta：開機、放門、重開，門全部保留。
+- NeoForge：`./gradlew runClientTest`
+- Forge：`./gradlew runClient -PwithTests`
+- Fabric：`./gradlew runClientTest`
+
+正式 jar 亦放入過真正嘅 server：NeoForge 26.4.0.34-beta、NeoForge 26.4.1.5-beta、Forge 26.4.1-68.0.1、Fabric 26.4.1（Loader 0.20.1）。開機、放門、重開，門全部保留。Client 測試用開發環境跑，唔係用正式 launcher。
 
 **未測試**：多人連線下真人遊玩、真實舊世界升級、任何第三方 mod（包括 shader／Sodium 類渲染 mod）、音效實際播放。

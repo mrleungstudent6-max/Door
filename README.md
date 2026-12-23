@@ -1,13 +1,14 @@
-# Ultimate Doors — 4-in-1 NeoForge Mod
+# Ultimate Doors — 4-in-1 Mod（NeoForge、Forge、Fabric）
 
 **Decorative, Animated, Tall & Interactive Doors.** 一個 jar，四個門 mod，互相配合。
 
-| | |
-|---|---|
-| Minecraft | 26.4.x（在 26.4 同 26.4.1 測試過） |
-| NeoForge | 26.4.0.34-beta 或以上 |
-| Java | 25 |
-| 下載 | [`release/UltimateDoors-NeoForge-26.4-1.0.0.jar`](release/UltimateDoors-NeoForge-26.4-1.0.0.jar) |
+| Mod loader | Minecraft | 需要 | 下載 |
+|---|---|---|---|
+| **NeoForge** | 26.4、26.4.1 | NeoForge 26.4.0.34-beta 或以上 | [`UltimateDoors-NeoForge-26.4-1.0.0.jar`](release/UltimateDoors-NeoForge-26.4-1.0.0.jar) |
+| **Forge** | 26.4.1 | Forge 68.0.1 或以上 | [`UltimateDoors-Forge-26.4.1-1.0.0.jar`](release/UltimateDoors-Forge-26.4.1-1.0.0.jar) |
+| **Fabric** | 26.4.1 | Fabric Loader 0.20.1 或以上，**同埋 [Fabric API](https://modrinth.com/mod/fabric-api) 0.170.1+26.4.1 或以上** | [`UltimateDoors-Fabric-26.4.1-1.0.0.jar`](release/UltimateDoors-Fabric-26.4.1-1.0.0.jar) |
+
+全部都要 Java 25。揀啱你個 mod loader 嗰個 jar，唔好幾個一齊放。
 
 將個 jar 放入 `mods/`，client 同 server 都要裝。**唔好同原版 Macaw's Doors、Malisis Doors Revived、Malisis Core Revived、Dramatic Doors、Door Knocking 一齊裝**：mod ID 相同，會衝突。
 
@@ -28,7 +29,10 @@
 
 ## 設定
 
-- `malisisdoors` 設定（遊戲內 Mods → Malisis Doors Revived → Config）：`integrations.mcwdoors`、`integrations.dramaticdoors` 開關兩個 mod 嘅動畫。
+- `malisisdoors` 設定：`integrations.mcwdoors`、`integrations.dramaticdoors` 開關兩個 mod 嘅動畫。以 server 嘅設定為準。
+  - NeoForge：遊戲內 Mods → Malisis Doors Revived → Config。
+  - Forge：冇設定畫面，改世界入面 `serverconfig/` 嘅設定檔。
+  - Fabric：冇設定畫面，改 `config/malisisdoors.json`，重開先生效。
 - `config/door_knocking/main.json`：敲門音量、音高、音效（格式同原版一樣）。
 - Dramatic Doors 嘅設定檔照舊。
 - Data pack：`#ultimatedoors:knockable` 加入可敲方塊，`#ultimatedoors:not_knockable` 排除。
@@ -39,6 +43,8 @@
 
 ## 已知限制
 
+- **Forge 版冇 JEI、REI、Jade、WTHIT 支援**：製作時搵唔到佢哋嘅 Forge 26.4.1 版本。
+- Fabric 上四個 mod 顯示為一個 mod（Ultimate Doors），但保留原本嘅 mod ID，其他 mod 仍然搵得到。
 - **Macaw's Doors 26.3 嘅 source code 冇公開。** 公開 repo 只到 1.20.4 Forge。呢度嘅 Java code 係由公開嘅 1.20.4 source 重新移植到 26.4，並用官方 MIT 授權嘅 26.3 jar（1.1.5）嘅資源檔同註冊表核對；**並非使用 26.3 source**。
 - Dramatic Doors 嘅 Create、FramedBlocks、Quark、AutomaticDoors 專用功能已移除（需要嗰啲 mod 嘅 26.4 API）。
 - Macaw 嘅 pale oak、poplar 門冇高門版本（原作者未有素材）。
@@ -47,16 +53,38 @@
 
 ## 自己 build
 
-需要 JDK 25，並將 `JAVA_HOME` 指向佢。
+需要 JDK 25，並將 `JAVA_HOME` 指向佢。Forge 嘅工具另外需要 JDK 8（Gradle 搵到就得，例如用 `JAVA_HOME_8` 指向佢）。
+
+NeoForge，成品喺 `build/libs/`：
 
 ```bash
 ./gradlew build
 ```
 
-成品喺 `build/libs/`。跑自動測試：
+Forge，成品喺 `platforms/forge/build/libs/`：
+
+```bash
+(cd platforms/forge && ./gradlew build)
+```
+
+Fabric，成品喺 `platforms/fabric/build/libs/`：
+
+```bash
+(cd platforms/fabric && ./gradlew build)
+```
+
+自動測試，三個 loader 跑同一套：
 
 ```bash
 ./gradlew runGameTestServer
+```
+
+```bash
+(cd platforms/forge && ./gradlew runGameTestServer -PwithTests)
+```
+
+```bash
+(cd platforms/fabric && ./gradlew runGameTestServer)
 ```
 
 項目結構同技術細節見 [docs/AUDIT.md](docs/AUDIT.md)。

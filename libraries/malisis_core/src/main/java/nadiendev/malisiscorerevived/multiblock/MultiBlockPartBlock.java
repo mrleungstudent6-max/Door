@@ -4,6 +4,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.mojang.serialization.MapCodec;
 
+import ultimatedoors.platform.MultiBlockPartExtension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -32,7 +33,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class MultiBlockPartBlock extends Block implements EntityBlock, LiquidBlockContainer
+public class MultiBlockPartBlock extends Block implements EntityBlock, LiquidBlockContainer, MultiBlockPartExtension
 {
 
 	public MultiBlockPartBlock(Properties properties)
@@ -140,12 +141,12 @@ public class MultiBlockPartBlock extends Block implements EntityBlock, LiquidBlo
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player)
+	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData)
 	{
 		BlockPos origin = getControllerPos(level, pos);
 		if (origin == null)
 			return ItemStack.EMPTY;
-		return level.getBlockState(origin).getCloneItemStack(origin, level, includeData, player);
+		return level.getBlockState(origin).getCloneItemStack(level, origin, includeData);
 	}
 
 	@Override
@@ -173,33 +174,5 @@ public class MultiBlockPartBlock extends Block implements EntityBlock, LiquidBlo
 	protected boolean isPathfindable(BlockState state, PathComputationType type)
 	{
 		return false;
-	}
-
-	@Override
-	public boolean isLadder(BlockState state, LevelReader level, BlockPos pos, LivingEntity entity)
-	{
-		BlockPos origin = getControllerPos(level, pos);
-		if (origin == null)
-			return false;
-		BlockState originState = level.getBlockState(origin);
-		return ((IMultiBlockController) originState.getBlock()).isPartLadder(originState, level, origin, pos, entity);
-	}
-
-	@Override
-	public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion)
-	{
-		BlockPos origin = getControllerPos(level, pos);
-		if (origin == null)
-			return super.getExplosionResistance(state, level, pos, explosion);
-		return level.getBlockState(origin).getExplosionResistance(level, origin, explosion);
-	}
-
-	@Override
-	public java.util.Optional<net.minecraft.resources.ResourceKey<BlockSoundSet>> getSounds(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity)
-	{
-		BlockPos origin = getControllerPos(level, pos);
-		if (origin == null)
-			return super.getSounds(state, level, pos, entity);
-		return level.getBlockState(origin).getSoundsKey(level, origin, entity);
 	}
 }

@@ -6,19 +6,12 @@ import nadiendev.malisisdoorsrevived.door.DoorAppearance;
 import nadiendev.malisisdoorsrevived.door.IDoorBlock;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.ModelEvent;
 
 public class AnimatedCopiesClient
 {
-	public static void init(IEventBus modEventBus)
+	/** Called with the models of all the blocks, once they are baked. */
+	public static void useOriginalModels(Map<BlockState, BlockStateModel> models)
 	{
-		modEventBus.addListener(AnimatedCopiesClient::useOriginalModels);
-	}
-
-	private static void useOriginalModels(ModelEvent.ModifyBakingResult event)
-	{
-		Map<BlockState, BlockStateModel> models = event.getBakingResult().blockStateModels();
 		for (AnimatedCopies.Copy copy : AnimatedCopies.getCopies())
 		{
 			if (!(copy.animated() instanceof IDoorBlock door) || !(door.getAppearance() instanceof DoorAppearance.Copy appearance))

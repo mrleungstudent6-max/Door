@@ -6,13 +6,11 @@ import java.util.Optional;
 import me.shedaniel.rei.api.client.plugins.REIClientPlugin;
 import me.shedaniel.rei.api.client.registry.display.DisplayRegistry;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
-import me.shedaniel.rei.forge.REIPluginClient;
 import me.shedaniel.rei.plugin.common.displays.DefaultInformationDisplay;
 import me.shedaniel.rei.plugin.common.displays.crafting.DefaultCustomDisplay;
 import nadiendev.malisisdoorsrevived.recipe.RecipeViewerContent;
 import net.minecraft.world.item.ItemStack;
 
-@REIPluginClient
 public class MalisisDoorsReiPlugin implements REIClientPlugin
 {
 	@Override

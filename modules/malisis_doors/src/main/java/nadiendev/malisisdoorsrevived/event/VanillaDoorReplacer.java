@@ -23,8 +23,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
  * Replaces the vanilla doors, trapdoors and fence gates by their animated version.<br>
@@ -104,46 +102,43 @@ public class VanillaDoorReplacer
 	/**
 	 * Vanilla block placed by a player : replace it.
 	 */
-	public static void onBlockPlaced(BlockEvent.EntityPlaceEvent event)
+	public static void onBlockPlaced(LevelAccessor level, BlockPos pos)
 	{
-		if (event.getLevel().isClientSide())
-			return;
-		replace(event.getLevel(), event.getPos());
+		if (!level.isClientSide())
+			replace(level, pos);
 	}
 
 	/**
 	 * Vanilla block used by a player : replace it and use the animated version instead.
+	 *
+	 * @return PASS to let the game continue
 	 */
-	public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event)
+	public static InteractionResult onRightClickBlock(Player player, Level level, InteractionHand hand, BlockHitResult hit)
 	{
-		Level level = event.getLevel();
-		Player player = event.getEntity();
-		BlockPos pos = event.getPos();
+		BlockPos pos = hit.getBlockPos();
 		if (player.isSpectator())
-			return;
+			return InteractionResult.PASS;
 		BlockState state = level.getBlockState(pos);
 		Block replacement = getReplacement(state.getBlock());
 		if (replacement == null)
-			return;
+			return InteractionResult.PASS;
 		//iron doors and trapdoors can't be used by hand, they are replaced when placed only
 		if (replacement instanceof IDoorBlock door && door.getDescriptor().getRedstoneBehavior() == RedstoneBehavior.REDSTONE_ONLY)
-			return;
+			return InteractionResult.PASS;
 		//let the players place blocks against doors when sneaking
-		if (player.isSecondaryUseActive() && !player.getItemInHand(event.getHand()).isEmpty())
-			return;
-		if (replacement instanceof IDoorBlock door && door.getAppearance() instanceof DoorAppearance.Copy copy && copy.isChangedBy(player.getItemInHand(event.getHand())))
-			return;
+		if (player.isSecondaryUseActive() && !player.getItemInHand(hand).isEmpty())
+			return InteractionResult.PASS;
+		if (replacement instanceof IDoorBlock door && door.getAppearance() instanceof DoorAppearance.Copy copy && copy.isChangedBy(player.getItemInHand(hand)))
+			return InteractionResult.PASS;
 
-		event.setCanceled(true);
-		event.setCancellationResult(InteractionResult.SUCCESS);
-		if (level.isClientSide() || event.getHand() != InteractionHand.MAIN_HAND)
-			return;
+		if (level.isClientSide() || hand != InteractionHand.MAIN_HAND)
+			return InteractionResult.SUCCESS;
 
 		if (replace(level, pos) == null)
-			return;
+			return InteractionResult.SUCCESS;
 
 		BlockState newState = level.getBlockState(pos);
-		BlockHitResult hit = event.getHitVec();
 		newState.useWithoutItem(level, player, hit);
+		return InteractionResult.SUCCESS;
 	}
 }

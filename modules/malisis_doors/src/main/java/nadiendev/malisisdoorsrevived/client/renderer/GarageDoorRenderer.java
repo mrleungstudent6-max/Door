@@ -77,9 +77,9 @@ public class GarageDoorRenderer extends SimpleBlockEntityRenderer<GarageDoorBloc
 		}
 	}
 
-	@Override
+	//overrides the method that NeoForge adds to the renderers (Forge adds it to the block entities)
 	public AABB getRenderBoundingBox(GarageDoorBlockEntity be)
 	{
-		return be.getRenderBounds();
+		return be.getRenderBoundingBox();
 	}
 }

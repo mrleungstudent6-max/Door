@@ -1,5 +1,6 @@
 package com.mcwdoors.kikoz.init;
 
+import ultimatedoors.platform.Platform;
 import java.util.List;
 
 import com.mcwdoors.kikoz.MacawsDoors;
@@ -9,12 +10,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import ultimatedoors.registry.RegistryEntry;
+import ultimatedoors.registry.Registrar;
 
 public class TabInit
 {
-	public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MacawsDoors.MOD_ID);
+	public static final Registrar<CreativeModeTab> TABS = Registrar.create(Registries.CREATIVE_MODE_TAB, MacawsDoors.MOD_ID);
 
 	/** The items in the order of the original creative tab. */
 	public static final List<String> ORDER = List.of(new String[] {
@@ -98,8 +99,8 @@ public class TabInit
 			"poplar_swamp_door", "poplar_bamboo_door", "poplar_bark_glass_door", "poplar_waffle_door",
 			"poplar_whispering_door" });
 
-	public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register(	MacawsDoors.MOD_ID,
-																								() -> CreativeModeTab	.builder()
+	public static final RegistryEntry<CreativeModeTab> TAB = TABS.register(	MacawsDoors.MOD_ID,
+																								() -> Platform.creativeTab()
 																														.title(Component.translatable("itemGroup.mcwdoors"))
 																														.icon(() -> BlockInit.OAK_MODERN_DOOR.asItem().getDefaultInstance())
 																														.displayItems((parameters, output) -> ORDER.forEach(name -> output.accept(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(MacawsDoors.MOD_ID, name)))))

@@ -1,5 +1,6 @@
 package nadiendev.malisiscorerevived.client.render;
 
+import ultimatedoors.platform.ClientPlatform;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -193,16 +194,7 @@ public class RenderUtils
 			float relV = (UVPair.unpackV(packed) - old.getV0()) / (old.getV1() - old.getV0());
 			uvs[i] = UVPair.pack(sprite.getU0() + (sprite.getU1() - sprite.getU0()) * relU, sprite.getV0() + (sprite.getV1() - sprite.getV0()) * relV);
 		}
-		BakedQuad.MaterialInfo info = quad.materialInfo();
-		BakedQuad.MaterialInfo material = new BakedQuad.MaterialInfo(	sprite,
-																		info.layer(),
-																		info.itemRenderType(),
-																		info.itemGlintRenderType(),
-																		info.itemGlintSpecialRenderType(),
-																		info.tintIndex(),
-																		info.shadeDirectionOverride(),
-																		info.lightEmission(),
-																		info.ambientOcclusion());
+		BakedQuad.MaterialInfo material = ClientPlatform.withSprite(quad.materialInfo(), sprite);
 		return new BakedQuad(	quad.position(0),
 								quad.position(1),
 								quad.position(2),

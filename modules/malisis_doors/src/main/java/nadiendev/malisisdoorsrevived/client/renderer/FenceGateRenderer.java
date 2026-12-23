@@ -129,9 +129,9 @@ public class FenceGateRenderer extends SimpleBlockEntityRenderer<FenceGateBlockE
 		return level.getBlockState(pos);
 	}
 
-	@Override
+	//overrides the method that NeoForge adds to the renderers (Forge adds it to the block entities)
 	public net.minecraft.world.phys.AABB getRenderBoundingBox(FenceGateBlockEntity be)
 	{
-		return new net.minecraft.world.phys.AABB(be.getBlockPos()).inflate(1);
+		return be.getRenderBoundingBox();
 	}
 }

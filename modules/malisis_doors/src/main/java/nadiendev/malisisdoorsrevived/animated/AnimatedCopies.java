@@ -29,9 +29,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import ultimatedoors.platform.Platform;
+import ultimatedoors.registry.BlockEntry;
+import ultimatedoors.registry.Registration;
 
 public class AnimatedCopies
 {
@@ -62,12 +62,10 @@ public class AnimatedCopies
 	private static final Map<Block, Copy> BY_ORIGINAL = new IdentityHashMap<>();
 	private static final Map<Block, Copy> BY_ANIMATED = new IdentityHashMap<>();
 
-	public static void register(RegisterEvent event)
+	public static void register(Registration.Helper<Block> helper)
 	{
-		if (!event.getRegistryKey().equals(Registries.BLOCK))
-			return;
 
-		List<DoorIntegration> loaded = INTEGRATIONS.stream().filter(integration -> ModList.get().isLoaded(integration.modId())).toList();
+		List<DoorIntegration> loaded = INTEGRATIONS.stream().filter(integration -> Platform.isModLoaded(integration.modId())).toList();
 		if (loaded.isEmpty())
 			return;
 
@@ -92,8 +90,8 @@ public class AnimatedCopies
 
 			Identifier id = MalisisDoors.id("animated/" + originalId.getNamespace() + "/" + originalId.getPath());
 			Block animated = ModBlocks.createAnimatedCopy(id, original);
-			event.register(Registries.BLOCK, id, () -> animated);
-			ModBlocks.addAnimatedCopy(original, DeferredBlock.createBlock(id), animated);
+			helper.register(id, animated);
+			ModBlocks.addAnimatedCopy(original, BlockEntry.of(id, animated), animated);
 
 			Copy copy = new Copy(id, original, animated, integration);
 			COPIES.add(copy);

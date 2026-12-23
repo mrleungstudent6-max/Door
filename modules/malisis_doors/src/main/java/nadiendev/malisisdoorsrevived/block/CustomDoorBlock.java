@@ -40,9 +40,9 @@ public class CustomDoorBlock extends MalisisDoorBlock
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player)
+	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData)
 	{
-		ItemStack stack = super.getCloneItemStack(level, pos, state, includeData, player);
+		ItemStack stack = super.getCloneItemStack(level, pos, state, includeData);
 		if (getDoor(level, pos) instanceof CustomDoorBlockEntity be)
 		{
 			stack.set(ModDataComponents.DOOR_MATERIALS.get(), be.getMaterials());

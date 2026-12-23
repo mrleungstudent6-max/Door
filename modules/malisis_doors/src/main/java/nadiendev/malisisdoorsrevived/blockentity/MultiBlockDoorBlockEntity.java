@@ -120,7 +120,7 @@ public class MultiBlockDoorBlockEntity extends DoorBlockEntity
 	/**
 	 * @return the bounding box of all the blocks of the multi-block, for rendering
 	 */
-	public AABB getRenderBounds()
+	public AABB getRenderBoundingBox()
 	{
 		BlockState state = getBlockState();
 		if (!(state.getBlock() instanceof MultiBlockDoorBlock block))

@@ -130,7 +130,7 @@ public class ForcefieldBlock extends Block implements EntityBlock, IMultiBlockCo
 	}
 
 	@Override
-	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player)
+	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData)
 	{
 		return new ItemStack(ModItems.FORCEFIELD_CONTROLLER.get());
 	}

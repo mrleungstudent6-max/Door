@@ -1,5 +1,6 @@
 package nadiendev.malisisdoorsrevived.blockentity;
 
+import ultimatedoors.platform.SyncedBlockEntityExtension;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -25,7 +26,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -55,7 +55,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *
  * @author Ordinastie
  */
-public class DoorBlockEntity extends BlockEntity
+public class DoorBlockEntity extends BlockEntity implements SyncedBlockEntityExtension
 {
 	private static final DoorDescriptor DEFAULT_DESCRIPTOR = new DoorDescriptor();
 	private static final AABB DETECTION_BOX = new AABB(0, 0, -1, 1, 2, 3);
@@ -583,11 +583,17 @@ public class DoorBlockEntity extends BlockEntity
 	}
 
 	@Override
-	public void onDataPacket(Connection connection, ValueInput input)
+	public void onSyncPacket(ValueInput input)
 	{
 		readSyncData(input);
 		invalidateShapes();
 		input.getInt("state").ifPresent(state -> setDoorState(DoorState.byOrdinal(state)));
+	}
+
+	/** What has to be on the screen for the door to be drawn. */
+	public AABB getRenderBoundingBox()
+	{
+		return new AABB(getBlockPos()).expandTowards(0, 1, 0).inflate(1);
 	}
 	//#end Sync
 }

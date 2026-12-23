@@ -5,11 +5,11 @@ import java.util.function.Supplier;
 import nadiendev.malisisdoorsrevived.MalisisDoors;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import ultimatedoors.registry.Registrar;
 
 public class ModSounds
 {
-	public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, MalisisDoors.MODID);
+	public static final Registrar<SoundEvent> SOUNDS = Registrar.create(Registries.SOUND_EVENT, MalisisDoors.MODID);
 
 	public static final Supplier<SoundEvent> SLIDING_DOOR = register("slidingdooro");
 	public static final Supplier<SoundEvent> JAIL_DOOR = register("jaildoor");

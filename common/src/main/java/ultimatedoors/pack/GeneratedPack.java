@@ -15,6 +15,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.google.gson.JsonElement;
 
+import ultimatedoors.platform.Platform;
 import net.minecraft.SharedConstants;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -29,7 +30,6 @@ import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.IoSupplier;
 import net.minecraft.util.InclusiveRange;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 /**
  * A built-in pack whose json files only exist in memory. It is at the bottom of the list, so that any other pack can replace its files.
@@ -51,10 +51,9 @@ public class GeneratedPack implements PackResources
 	/**
 	 * @param generator gives the files, by full path (<code>namespace:recipe/name.json</code>). Called when the pack is first read.
 	 */
-	public static void add(AddPackFindersEvent event, PackType type, String id, String title, Supplier<Map<Identifier, JsonElement>> generator)
+	public static void add(PackType type, String id, String title, Supplier<Map<Identifier, JsonElement>> generator)
 	{
-		if (event.getPackType() != type)
-			return;
+		Platform.addPack(type, consumer -> {
 		PackLocationInfo location = new PackLocationInfo(id, Component.literal(title), PackSource.BUILT_IN, Optional.empty());
 		Pack.ResourcesSupplier supplier = new Pack.ResourcesSupplier()
 		{
@@ -72,7 +71,8 @@ public class GeneratedPack implements PackResources
 		};
 		Pack pack = Pack.readMetaAndCreate(location, supplier, type, new PackSelectionConfig(true, Pack.Position.BOTTOM, true));
 		if (pack != null)
-			event.addRepositorySource(consumer -> consumer.accept(pack));
+			consumer.accept(pack);
+		});
 	}
 
 	private synchronized Map<Identifier, byte[]> files()

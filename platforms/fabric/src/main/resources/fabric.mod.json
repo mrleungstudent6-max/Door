@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "ultimatedoors",
+  "version": "${mod_version}",
+  "provides": ["malisiscore", "malisisdoors", "mcwdoors", "dramaticdoors", "door_knocking"],
+  "name": "Ultimate Doors",
+  "description": "Decorative, animated, tall and interactive doors. Macaw's Doors, Malisis Doors, Dramatic Doors and Door Knocking in one file, made to work together: the Macaw and tall doors are animated, and you can knock on all of them.",
+  "authors": ["Sketch Macaw", "Sketch Peachy", "Ordinastie", "NadienDev", "FizzWare", "Blodhgarm", "froyo4u", "FEEDEMFISH", "crimulus"],
+  "contributors": ["Kitteh6660", "WenXin2"],
+  "license": "MIT",
+  "icon": "icon_square.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["ultimatedoors.fabric.UltimateDoorsFabric"],
+    "client": ["ultimatedoors.fabric.UltimateDoorsFabricClient"],
+    "jei_mod_plugin": ["nadiendev.malisisdoorsrevived.integracion.jei.MalisisDoorsJeiPlugin"],
+    "rei_client": ["nadiendev.malisisdoorsrevived.integracion.roughlyenoughitems.MalisisDoorsReiPlugin"],
+    "jade": ["nadiendev.malisisdoorsrevived.integracion.jade.MalisisDoorsJadePlugin"]
+  },
+  "mixins": ["dramaticdoors.mixins.json", "ultimatedoors.mixins.json", "ultimatedoors.vanilla.mixins.json", "ultimatedoors.fabric.mixins.json"],
+  "accessWidener": "ultimatedoors.accesswidener",
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": ">=${fabric_api_version}",
+    "minecraft": "~26.4.1",
+    "java": ">=25"
+  }
+}

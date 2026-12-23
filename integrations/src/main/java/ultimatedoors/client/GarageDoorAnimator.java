@@ -1,5 +1,6 @@
 package ultimatedoors.client;
 
+import ultimatedoors.platform.ClientPlatform;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -255,18 +256,7 @@ class GarageDoorAnimator
 			if (above == 0)
 				result.add(quad);
 			else if (above < 4)
-				result.add(new BakedQuad(	positions[0],
-											positions[1],
-											positions[2],
-											positions[3],
-											uvs[0],
-											uvs[1],
-											uvs[2],
-											uvs[3],
-											quad.direction(),
-											quad.materialInfo(),
-											quad.bakedNormals(),
-											quad.bakedColors()));
+				result.add(ClientPlatform.withVertices(quad, positions, uvs));
 		}
 		return result;
 	}

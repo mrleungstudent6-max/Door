@@ -62,4 +62,9 @@ public class FenceGateBlockEntity extends DoorBlockEntity
 		Direction right = DirectionUtils.rotate(Direction.EAST, DirectionUtils.getRotationCount(getDirection()));
 		return !worldPosition.relative(right).equals(pair.getBlockPos());
 	}
+
+	public net.minecraft.world.phys.AABB getRenderBoundingBox()
+	{
+		return new net.minecraft.world.phys.AABB(getBlockPos()).inflate(1);
+	}
 }

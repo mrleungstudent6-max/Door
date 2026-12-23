@@ -196,9 +196,9 @@ public class MultiBlockDoorRenderer extends SimpleBlockEntityRenderer<MultiBlock
 		return true;
 	}
 
-	@Override
+	//overrides the method that NeoForge adds to the renderers (Forge adds it to the block entities)
 	public AABB getRenderBoundingBox(MultiBlockDoorBlockEntity be)
 	{
-		return be.getRenderBounds();
+		return be.getRenderBoundingBox();
 	}
 }

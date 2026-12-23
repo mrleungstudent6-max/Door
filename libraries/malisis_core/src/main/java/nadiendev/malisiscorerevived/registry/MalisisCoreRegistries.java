@@ -10,20 +10,19 @@ import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import ultimatedoors.registry.BlockEntry;
+import ultimatedoors.registry.Registrar;
 
 /**
  * Registry objects owned by MalisisCore itself.
  */
 public class MalisisCoreRegistries
 {
-	public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MalisisCore.MODID);
-	public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(	Registries.BLOCK_ENTITY_TYPE,
+	public static final Registrar.Blocks BLOCKS = Registrar.createBlocks(MalisisCore.MODID);
+	public static final Registrar<BlockEntityType<?>> BLOCK_ENTITIES = Registrar.create(	Registries.BLOCK_ENTITY_TYPE,
 																										MalisisCore.MODID);
 
-	public static final DeferredBlock<MultiBlockPartBlock> MULTIBLOCK_PART = BLOCKS.registerBlock(	"multiblock_part",
+	public static final BlockEntry<MultiBlockPartBlock> MULTIBLOCK_PART = BLOCKS.registerBlock(	"multiblock_part",
 																									MultiBlockPartBlock::new,
 																									p -> p	.strength(2.0F)
 																											.sound(BlockSoundSets.STONE)
@@ -33,11 +32,11 @@ public class MalisisCoreRegistries
 																											.pushReaction(PushReaction.IMMOVEABLE));
 
 	public static final Supplier<BlockEntityType<MultiBlockPartBlockEntity>> MULTIBLOCK_PART_ENTITY = BLOCK_ENTITIES.register(	"multiblock_part",
-																																() -> new BlockEntityType<>(MultiBlockPartBlockEntity::new, MULTIBLOCK_PART.get()));
+																																() -> new BlockEntityType<>(MultiBlockPartBlockEntity::new, java.util.Set.of(MULTIBLOCK_PART.get())));
 
-	public static void register(IEventBus modEventBus)
+	public static void register()
 	{
-		BLOCKS.register(modEventBus);
-		BLOCK_ENTITIES.register(modEventBus);
+		BLOCKS.register();
+		BLOCK_ENTITIES.register();
 	}
 }

@@ -1,5 +1,8 @@
 package com.fizzware.dramaticdoors.blocks;
 
+import java.util.Optional;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import com.fizzware.dramaticdoors.state.properties.TripleBlockPart;
 
 import net.minecraft.core.BlockPos;
@@ -29,11 +32,23 @@ public class TallWeatheringDoorBlock extends TallDoorBlock implements Weathering
 
 	@Override
 	protected boolean isRandomlyTicking(BlockState state) {
-		return WeatheringCopper.getNext(state.getBlock()).isPresent();
+		return this.weatherState != WeatheringCopper.WeatherState.OXIDIZED;
 	}
 
 	@Override
 	public WeatheringCopper.WeatherState getAge() {
 		return this.weatherState;
+	}
+
+	// The oxidation of the vanilla blocks is a list which can not be extended with every mod loader.
+	@Override
+	public Optional<BlockState> getNext(BlockState state) {
+		if (this.weatherState == WeatheringCopper.WeatherState.OXIDIZED) {
+			return Optional.empty();
+		}
+		String stage = this.weatherState == WeatheringCopper.WeatherState.UNAFFECTED ? "" : this.weatherState.getSerializedName() + "_";
+		Identifier id = BuiltInRegistries.BLOCK.getKey(this);
+		Identifier next = id.withPath(id.getPath().replace(stage + "copper", this.weatherState.next().getSerializedName() + "_copper"));
+		return BuiltInRegistries.BLOCK.getOptional(next).map(block -> block.withPropertiesOf(state));
 	}
 }

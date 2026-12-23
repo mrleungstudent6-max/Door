@@ -1,0 +1,67 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'java'
+}
+
+ext.versions = ['fabric_loader_version', 'fabric_api_version'].collectEntries { [it, project.property(it)] }
+apply from: '../../gradle/other-loaders.gradle'
+
+repositories {
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+    maven {
+        url = 'https://maven.shedaniel.me'
+        content { includeGroupByRegex 'me\\.shedaniel.*'; includeGroup 'dev.architectury' }
+    }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+}
+
+// In-game tests: never part of the distributed jar.
+sourceSets {
+    gametest {
+        java.srcDirs = ['../../tests/common/java', '../../tests/fabric/java']
+        resources.srcDirs = ['../../tests/common/resources', '../../tests/fabric/resources']
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/ultimatedoors.accesswidener')
+
+    mods {
+        ultimatedoors { sourceSet sourceSets.main }
+        ultimatedoors_tests { sourceSet sourceSets.gametest }
+    }
+
+    runs {
+        client { runDir = 'runs/client' }
+        server { runDir = 'runs/server' }
+        gameTestServer {
+            server()
+            source sourceSets.gametest
+            property 'fabric-api.gametest'
+            runDir = 'runs/gametest'
+        }
+        clientTest {
+            client()
+            source sourceSets.gametest
+            property 'ultimatedoors.clientTest', 'true'
+            property 'ultimatedoors.firstRow', findProperty('firstRow') ?: '0'
+            programArgs '--quickPlaySingleplayer', 'test', '--width', '1280', '--height', '720'
+            runDir = 'runs/clienttest'
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    compileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
+    compileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${rei_version}") { transitive = false }
+    compileOnly("me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${rei_version}") { transitive = false }
+    compileOnly("dev.architectury:architectury-fabric:${architectury_version}") { transitive = false }
+    compileOnly "maven.modrinth:jade:${jade_version}"
+    compileOnly "maven.modrinth:wthit:${wthit_version}"
+}

@@ -148,7 +148,7 @@ public class GarageDoorBlockEntity extends DoorBlockEntity
 	public void playSound()
 	{}
 
-	public AABB getRenderBounds()
+	public AABB getRenderBoundingBox()
 	{
 		int size = getDoors().size();
 		return new AABB(worldPosition).inflate(size + 1);

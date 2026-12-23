@@ -3,6 +3,10 @@
   "minVersion": "0.8.5",
   "package": "ultimatedoors.mixin",
   "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "FenceGateBlockAccessor",
+    "TrapDoorBlockAccessor"
+  ],
   "client": [
     "ClientLevelMixin"
   ],

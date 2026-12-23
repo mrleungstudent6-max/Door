@@ -171,9 +171,9 @@ public class DoorRenderer extends SimpleBlockEntityRenderer<DoorBlockEntity>
 		return RenderUtils.getTint(state, level, pos);
 	}
 
-	@Override
+	//overrides the method that NeoForge adds to the renderers (Forge adds it to the block entities)
 	public AABB getRenderBoundingBox(DoorBlockEntity be)
 	{
-		return new AABB(be.getBlockPos()).expandTowards(0, 1, 0).inflate(1);
+		return be.getRenderBoundingBox();
 	}
 }

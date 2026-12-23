@@ -101,9 +101,9 @@ public class ForcefieldRenderer extends SimpleBlockEntityRenderer<ForcefieldBloc
 		return true;
 	}
 
-	@Override
+	//overrides the method that NeoForge adds to the renderers (Forge adds it to the block entities)
 	public AABB getRenderBoundingBox(ForcefieldBlockEntity be)
 	{
-		return be.getRenderBounds();
+		return be.getRenderBoundingBox();
 	}
 }

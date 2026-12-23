@@ -1,6 +1,7 @@
 package com.fizzware.dramaticdoors.blocks;
 
 import java.util.function.BiConsumer;
+import ultimatedoors.platform.DoorPathExtension;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -58,7 +59,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class ShortDoorBlock extends Block implements SimpleWaterloggedBlock {
+public class ShortDoorBlock extends Block implements SimpleWaterloggedBlock, DoorPathExtension {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     public static final EnumProperty<DoorHingeSide> HINGE = BlockStateProperties.DOOR_HINGE;
@@ -285,7 +286,7 @@ public class ShortDoorBlock extends Block implements SimpleWaterloggedBlock {
 
     // Mobs treat these doors like the vanilla doors.
     @Override
-    public @Nullable PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
+    public PathType getDoorPathType(BlockState state) {
         if (state.getValue(OPEN)) {
             return PathType.DOOR_OPEN;
         }

@@ -4,7 +4,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.BlockTransformer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.BlockTransformers;
-import net.neoforged.neoforge.common.DataMapHooks;
+import ultimatedoors.platform.Platform;
 import net.minecraft.world.item.ItemStack;
 import java.util.function.Supplier;
 
@@ -62,9 +62,9 @@ public sealed interface DoorAppearance
 			if (transformer == null)
 				return false;
 			if (transformer.is(BlockTransformers.HONEYCOMB))
-				return DataMapHooks.getBlockWaxed(original) != null;
+				return Platform.canBeWaxed(original);
 			return transformer.is(BlockTransformers.AXE)
-					&& (DataMapHooks.getBlockUnwaxed(original) != null || DataMapHooks.getPreviousOxidizedStage(original) != null);
+					&& Platform.canBeScraped(original);
 		}
 
 		private static <T extends Comparable<T>> BlockState copyValue(BlockState from, BlockState to, Property<T> property)

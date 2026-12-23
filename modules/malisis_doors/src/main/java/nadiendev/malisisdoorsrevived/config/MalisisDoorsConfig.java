@@ -6,7 +6,8 @@ import java.util.Map;
 
 import nadiendev.malisisdoorsrevived.animated.AnimatedCopies;
 import nadiendev.malisisdoorsrevived.animated.DoorIntegration;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import ultimatedoors.config.ConfigOption;
+import ultimatedoors.config.ConfigSpec;
 
 /**
  * Configuration of MalisisDoors. The options are per world and synced to the clients.
@@ -15,18 +16,18 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public class MalisisDoorsConfig
 {
-	public static final ModConfigSpec SERVER_SPEC;
+	public static final ConfigSpec SERVER_SPEC;
 
-	public static final ModConfigSpec.BooleanValue ANIMATE_VANILLA_DOORS;
-	public static final ModConfigSpec.BooleanValue ANIMATE_VANILLA_TRAPDOORS;
-	public static final ModConfigSpec.BooleanValue ANIMATE_VANILLA_FENCE_GATES;
-	public static final Map<String, ModConfigSpec.BooleanValue> INTEGRATIONS = new LinkedHashMap<>();
+	public static final ConfigOption ANIMATE_VANILLA_DOORS;
+	public static final ConfigOption ANIMATE_VANILLA_TRAPDOORS;
+	public static final ConfigOption ANIMATE_VANILLA_FENCE_GATES;
+	public static final Map<String, ConfigOption> INTEGRATIONS = new LinkedHashMap<>();
 	/** Macaw's Doors and Dramatic Doors : their own blocks are animated, they are not replaced. */
-	public static final Map<String, ModConfigSpec.BooleanValue> IN_PLACE = new LinkedHashMap<>();
+	public static final Map<String, ConfigOption> IN_PLACE = new LinkedHashMap<>();
 
 	static
 	{
-		ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+		ConfigSpec.Builder builder = new ConfigSpec.Builder();
 		builder.comment("Vanilla doors, trapdoors and fence gates are replaced by their animated version when placed or used.").push("vanilla");
 		ANIMATE_VANILLA_DOORS = builder	.comment("Animate the vanilla doors.")
 										.translation("malisisdoors.configuration.animateVanillaDoors")
@@ -58,7 +59,7 @@ public class MalisisDoorsConfig
 	 */
 	public static boolean isAnimatedInPlace(String modId)
 	{
-		ModConfigSpec.BooleanValue value = IN_PLACE.get(modId);
+		ConfigOption value = IN_PLACE.get(modId);
 		return value != null && (!SERVER_SPEC.isLoaded() || value.get());
 	}
 }

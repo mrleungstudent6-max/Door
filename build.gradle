@@ -19,6 +19,7 @@ def moduleDirs = [
         'modules/dramatic_doors',
         'modules/door_knocking',
         'integrations',
+        'platforms/neoforge',
 ].findAll { onlyModules == null || onlyModules.contains(it) }
 
 sourceSets {
@@ -29,8 +30,8 @@ sourceSets {
     }
     // In-game tests: never part of the distributed jar.
     gametest {
-        java.srcDirs = ['tests/src/main/java']
-        resources.srcDirs = ['tests/src/main/resources']
+        java.srcDirs = ['tests/common/java', 'tests/neoforge/java']
+        resources.srcDirs = ['tests/common/resources', 'tests/neoforge/resources']
         compileClasspath += main.output + main.compileClasspath
         runtimeClasspath += main.output + main.runtimeClasspath
     }
@@ -38,7 +39,7 @@ sourceSets {
 
 neoForge {
     version = neo_version
-    accessTransformers.from file('common/src/main/resources/META-INF/accesstransformer.cfg')
+    accessTransformers.from file('platforms/neoforge/src/main/resources/META-INF/accesstransformer.cfg')
 
     mods {
         ultimatedoors { sourceSet sourceSets.main }

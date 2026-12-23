@@ -1,0 +1,287 @@
+modLoader = "javafml"
+loaderVersion = "[68,)"
+license = "MIT"
+showAsResourcePack = false
+
+# One file, six mods: every bundled project keeps its original mod id (and so its namespace, worlds, recipes, tags and add-ons).
+
+[[mods]]
+modId = "ultimatedoors"
+version = "${mod_version}"
+displayName = "Ultimate Doors"
+authors = "Bundle of the works of Sketch Macaw & Peachy, Ordinastie, NadienDev, FizzWare, Kitteh6660, WenXin2, Blodhgarm, froyo4u and contributors"
+description = '''Decorative, animated, tall and interactive doors.
+Macaw's Doors, Malisis Doors, Dramatic Doors and Door Knocking in one file, made to work together: the Macaw and tall doors are animated, and you can knock on all of them.'''
+
+[[mods]]
+modId = "malisiscore"
+version = "${malisiscore_version}"
+displayName = "Malisis Core Revived"
+authors = "Ordinastie, NadienDev"
+displayURL = "https://github.com/Modern-Mods/Malisis-Core-Revived"
+description = '''Library of Malisis Doors: animations, multi blocks and rendering.'''
+
+[[mods]]
+modId = "malisisdoors"
+version = "${malisisdoors_version}"
+displayName = "Malisis Doors Revived"
+authors = "Ordinastie, NadienDev"
+displayURL = "https://github.com/NadienDevMC/Malisis-Doors-Revived"
+description = '''Animated doors, trapdoors and fence gates, garage doors, big doors and the Door Factory.'''
+
+[[mods]]
+modId = "mcwdoors"
+version = "${macaws_version}"
+displayName = "Macaw's Doors"
+authors = "Sketch Macaw & Sketch Peachy"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/macaws-doors"
+description = '''Adds a lot of new doors, with vanilla and unique styles.'''
+
+[[mods]]
+modId = "dramaticdoors"
+version = "${dramaticdoors_version}"
+displayName = "Dramatic Doors"
+authors = "FizzWare"
+credits = "Kitteh6660, WenXin2"
+displayURL = "https://github.com/Kitteh6660/DramaticDoors"
+description = '''Adds 3-block tall doors and 1-block short doors.'''
+
+[[mods]]
+modId = "door_knocking"
+version = "${doorknocking_version}"
+displayName = "Door Knocking"
+authors = "Blodhgarm, froyo4u, FEEDEMFISH, crimulus"
+iconFile = "assets/doorknocking/icon.png"
+displayURL = "https://github.com/Dragon-Seeker/door-knocking"
+description = '''Knock on a door with your empty hand.'''
+
+[[dependencies.ultimatedoors]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ultimatedoors]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${forge_minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.malisiscore]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.malisiscore]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${forge_minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${forge_minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.mcwdoors]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.mcwdoors]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${forge_minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.dramaticdoors]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.dramaticdoors]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${forge_minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.door_knocking]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.door_knocking]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${forge_minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ultimatedoors]]
+modId = "malisiscore"
+mandatory = true
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.ultimatedoors]]
+modId = "malisisdoors"
+mandatory = true
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.ultimatedoors]]
+modId = "mcwdoors"
+mandatory = true
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.ultimatedoors]]
+modId = "dramaticdoors"
+mandatory = true
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.ultimatedoors]]
+modId = "door_knocking"
+mandatory = true
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "malisiscore"
+mandatory = true
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.dramaticdoors]]
+modId = "mcwdoors"
+mandatory = true
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "mcwtrpdoors"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "mcwfences"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "manyideas_doors"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "vanillabackport"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "twilightforest"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "malum"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "mekanismadditions"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "allthemodium"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "enderio"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "occultism"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "enchanted"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "ars_nouveau"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "farmersdelight"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.malisisdoors]]
+modId = "chipped"
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"

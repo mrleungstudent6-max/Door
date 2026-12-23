@@ -19,6 +19,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import nadiendev.malisisdoorsrevived.MalisisDoors;
+import ultimatedoors.platform.Platform;
 import nadiendev.malisisdoorsrevived.door.IDoorBlock;
 import nadiendev.malisisdoorsrevived.door.RedstoneBehavior;
 import net.minecraft.SharedConstants;
@@ -37,7 +38,6 @@ import net.minecraft.util.InclusiveRange;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 public class AnimatedCopiesPack implements PackResources
 {
@@ -54,13 +54,14 @@ public class AnimatedCopiesPack implements PackResources
 		this.type = type;
 	}
 
-	public static void addPack(AddPackFindersEvent event)
+	public static void addPacks()
 	{
-		if (AnimatedCopies.getCopies().isEmpty())
-			return;
-		Pack pack = create(event.getPackType());
-		if (pack != null)
-			event.addRepositorySource(consumer -> consumer.accept(pack));
+		for (PackType type : PackType.values())
+			Platform.addPack(type, consumer -> {
+				Pack pack = AnimatedCopies.getCopies().isEmpty() ? null : create(type);
+				if (pack != null)
+					consumer.accept(pack);
+			});
 	}
 
 	@Nullable

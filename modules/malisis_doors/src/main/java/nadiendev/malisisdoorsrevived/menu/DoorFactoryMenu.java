@@ -4,7 +4,7 @@ import nadiendev.malisisdoorsrevived.blockentity.DoorFactoryBlockEntity;
 import nadiendev.malisisdoorsrevived.registry.ModBlocks;
 import nadiendev.malisisdoorsrevived.registry.ModMenus;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -33,9 +33,9 @@ public class DoorFactoryMenu extends AbstractContainerMenu
 	/**
 	 * Client side constructor.
 	 */
-	public DoorFactoryMenu(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf)
+	public DoorFactoryMenu(int containerId, Inventory playerInventory, BlockPos pos)
 	{
-		this(containerId, playerInventory, getFactory(playerInventory, buf.readBlockPos()), new SimpleContainerData(DoorFactoryBlockEntity.DATA_COUNT));
+		this(containerId, playerInventory, getFactory(playerInventory, pos), new SimpleContainerData(DoorFactoryBlockEntity.DATA_COUNT));
 	}
 
 	private static DoorFactoryBlockEntity getFactory(Inventory playerInventory, BlockPos pos)

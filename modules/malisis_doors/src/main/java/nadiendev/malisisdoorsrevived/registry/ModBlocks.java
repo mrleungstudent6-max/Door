@@ -46,9 +46,10 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.fml.util.ObfuscationReflectionHelper;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import ultimatedoors.mixin.FenceGateBlockAccessor;
+import ultimatedoors.mixin.TrapDoorBlockAccessor;
+import ultimatedoors.registry.BlockEntry;
+import ultimatedoors.registry.Registrar;
 
 /**
  * All the blocks of MalisisDoors.
@@ -57,23 +58,23 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public class ModBlocks
 {
-	public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MalisisDoors.MODID);
+	public static final Registrar.Blocks BLOCKS = Registrar.createBlocks(MalisisDoors.MODID);
 
 	/** Doors using the default {@link nadiendev.malisisdoorsrevived.blockentity.DoorBlockEntity}. */
-	public static final List<DeferredBlock<? extends MalisisDoorBlock>> DOORS = new ArrayList<>();
+	public static final List<BlockEntry<? extends MalisisDoorBlock>> DOORS = new ArrayList<>();
 	/** Doors with their own item (as opposed to the animated vanilla doors). */
-	public static final List<DeferredBlock<? extends Block>> ITEM_DOORS = new ArrayList<>();
-	public static final List<DeferredBlock<MalisisTrapDoorBlock>> TRAPDOORS = new ArrayList<>();
-	public static final List<DeferredBlock<MalisisFenceGateBlock>> FENCE_GATES = new ArrayList<>();
-	public static final List<DeferredBlock<? extends MultiBlockDoorBlock>> MULTIBLOCK_DOORS = new ArrayList<>();
-	public static final Map<DyeColor, DeferredBlock<MalisisDoorBlock>> CURTAINS = new java.util.EnumMap<>(DyeColor.class);
-	public static final List<DeferredBlock<Door3x3Block>> DOORS_3X3 = new ArrayList<>();
+	public static final List<BlockEntry<? extends Block>> ITEM_DOORS = new ArrayList<>();
+	public static final List<BlockEntry<MalisisTrapDoorBlock>> TRAPDOORS = new ArrayList<>();
+	public static final List<BlockEntry<MalisisFenceGateBlock>> FENCE_GATES = new ArrayList<>();
+	public static final List<BlockEntry<? extends MultiBlockDoorBlock>> MULTIBLOCK_DOORS = new ArrayList<>();
+	public static final Map<DyeColor, BlockEntry<MalisisDoorBlock>> CURTAINS = new java.util.EnumMap<>(DyeColor.class);
+	public static final List<BlockEntry<Door3x3Block>> DOORS_3X3 = new ArrayList<>();
 
 	/** Vanilla blocks and their animated version (filled once the blocks are registered). */
 	private static final List<VanillaCopy> VANILLA_COPIES = new ArrayList<>();
 	private static Map<Block, Block> vanillaToAnimated;
 
-	private record VanillaCopy(Supplier<Block> vanilla, DeferredBlock<? extends Block> animated)
+	private record VanillaCopy(Supplier<Block> vanilla, BlockEntry<? extends Block> animated)
 	{}
 
 	//#region Animated vanilla doors, trapdoors and fence gates
@@ -167,7 +168,7 @@ public class ModBlocks
 		{
 			case DOOR -> properties.pushReaction(PushReaction.POPPED);
 			//like vanilla : mobs can't spawn on trapdoors
-			case TRAPDOOR -> properties.isValidSpawn(Blocks::never);
+			case TRAPDOOR -> properties.isValidSpawn((state, level, pos, entity) -> false);
 			//like vanilla : fence gates block fluids
 			case FENCE_GATE -> properties.forceSolidOn();
 		}
@@ -176,14 +177,14 @@ public class ModBlocks
 
 	private static void vanillaDoor(String name, Supplier<Block> vanilla, BlockSetType type)
 	{
-		DeferredBlock<MalisisDoorBlock> block = BLOCKS.register("animated_" + name + "_door", id -> animatedDoor(vanilla, type, withId(id, copyProperties(vanilla.get(), Kind.DOOR))));
+		BlockEntry<MalisisDoorBlock> block = BLOCKS.register("animated_" + name + "_door", id -> animatedDoor(vanilla, type, withId(id, copyProperties(vanilla.get(), Kind.DOOR))));
 		DOORS.add(block);
 		VANILLA_COPIES.add(new VanillaCopy(vanilla, block));
 	}
 
 	private static void vanillaTrapDoor(String name, Supplier<Block> vanilla, BlockSetType type)
 	{
-		DeferredBlock<MalisisTrapDoorBlock> block = BLOCKS.register("animated_" + name + "_trapdoor",
+		BlockEntry<MalisisTrapDoorBlock> block = BLOCKS.register("animated_" + name + "_trapdoor",
 																	id -> animatedTrapDoor(vanilla, type, withId(id, copyProperties(vanilla.get(), Kind.TRAPDOOR))));
 		TRAPDOORS.add(block);
 		VANILLA_COPIES.add(new VanillaCopy(vanilla, block));
@@ -191,7 +192,7 @@ public class ModBlocks
 
 	private static void vanillaFenceGate(String name, Supplier<Block> vanilla, WoodType type)
 	{
-		DeferredBlock<MalisisFenceGateBlock> block = BLOCKS.register("animated_" + name + "_fence_gate",
+		BlockEntry<MalisisFenceGateBlock> block = BLOCKS.register("animated_" + name + "_fence_gate",
 																	id -> animatedFenceGate(vanilla, type, withId(id, copyProperties(vanilla.get(), Kind.FENCE_GATE))));
 		FENCE_GATES.add(block);
 		VANILLA_COPIES.add(new VanillaCopy(vanilla, block));
@@ -231,23 +232,23 @@ public class ModBlocks
 		{
 			case DoorBlock door -> animatedDoor(supplier, door.type(), withId(id, copyProperties(original, Kind.DOOR).noLootTable()));
 			case TrapDoorBlock trapDoor -> animatedTrapDoor(supplier,
-															ObfuscationReflectionHelper.getPrivateValue(TrapDoorBlock.class, trapDoor, "type"),
+															((TrapDoorBlockAccessor) trapDoor).ultimatedoors$getType(),
 															withId(id, copyProperties(original, Kind.TRAPDOOR).noLootTable()));
 			case FenceGateBlock gate -> animatedFenceGate(	supplier,
-															ObfuscationReflectionHelper.getPrivateValue(FenceGateBlock.class, gate, "type"),
+															((FenceGateBlockAccessor) gate).ultimatedoors$getType(),
 															withId(id, copyProperties(original, Kind.FENCE_GATE).noLootTable()));
 			default -> throw new IllegalArgumentException(original + " is not a door, a trapdoor or a fence gate");
 		};
 	}
 
 	@SuppressWarnings("unchecked")
-	public static void addAnimatedCopy(Block original, DeferredBlock<? extends Block> animated, Block block)
+	public static void addAnimatedCopy(Block original, BlockEntry<? extends Block> animated, Block block)
 	{
 		switch (block)
 		{
-			case MalisisDoorBlock door -> DOORS.add((DeferredBlock<MalisisDoorBlock>) animated);
-			case MalisisTrapDoorBlock trapDoor -> TRAPDOORS.add((DeferredBlock<MalisisTrapDoorBlock>) animated);
-			case MalisisFenceGateBlock gate -> FENCE_GATES.add((DeferredBlock<MalisisFenceGateBlock>) animated);
+			case MalisisDoorBlock door -> DOORS.add((BlockEntry<MalisisDoorBlock>) animated);
+			case MalisisTrapDoorBlock trapDoor -> TRAPDOORS.add((BlockEntry<MalisisTrapDoorBlock>) animated);
+			case MalisisFenceGateBlock gate -> FENCE_GATES.add((BlockEntry<MalisisFenceGateBlock>) animated);
 			default -> throw new IllegalArgumentException(block + " is not an animated door, trapdoor or fence gate");
 		}
 		VANILLA_COPIES.add(new VanillaCopy(() -> original, animated));
@@ -304,28 +305,28 @@ public class ModBlocks
 										.pushReaction(PushReaction.POPPED);
 	}
 
-	private static DeferredBlock<MalisisDoorBlock> door(String name, BlockSetType type, BlockBehaviour.Properties properties, DoorDescriptor desc, DoorAppearance appearance)
+	private static BlockEntry<MalisisDoorBlock> door(String name, BlockSetType type, BlockBehaviour.Properties properties, DoorDescriptor desc, DoorAppearance appearance)
 	{
-		DeferredBlock<MalisisDoorBlock> block = BLOCKS.register(name, id -> new MalisisDoorBlock(type, withId(id, properties), desc, appearance));
+		BlockEntry<MalisisDoorBlock> block = BLOCKS.register(name, id -> new MalisisDoorBlock(type, withId(id, properties), desc, appearance));
 		DOORS.add(block);
 		ITEM_DOORS.add(block);
 		return block;
 	}
 
-	public static final DeferredBlock<MalisisDoorBlock> WOOD_SLIDING_DOOR = door(	"wood_sliding_door",
+	public static final BlockEntry<MalisisDoorBlock> WOOD_SLIDING_DOOR = door(	"wood_sliding_door",
 																					BlockSetType.DEFAULT_WOOD,
 																					wood(2.0F),
 																					new DoorDescriptor()	.setMovement(DoorRegistry.SLIDING_DOOR)
 																											.setSound(DoorRegistry.GLASS_DOOR_SOUND),
 																					DoorAppearance.SELF);
-	public static final DeferredBlock<MalisisDoorBlock> IRON_SLIDING_DOOR = door(	"iron_sliding_door",
+	public static final BlockEntry<MalisisDoorBlock> IRON_SLIDING_DOOR = door(	"iron_sliding_door",
 																					BlockSetType.IRON,
 																					metal(3.0F).sound(BlockSoundSets.METAL),
 																					new DoorDescriptor()	.setMovement(DoorRegistry.SLIDING_DOOR)
 																											.setSound(DoorRegistry.GLASS_DOOR_SOUND)
 																											.setRedstoneBehavior(RedstoneBehavior.REDSTONE_ONLY),
 																					DoorAppearance.SELF);
-	public static final DeferredBlock<MalisisDoorBlock> JAIL_DOOR = door(	"jail_door",
+	public static final BlockEntry<MalisisDoorBlock> JAIL_DOOR = door(	"jail_door",
 																			BlockSetType.IRON,
 																			metal(5.0F).sound(BlockSoundSets.METAL),
 																			new DoorDescriptor()	.setMovement(DoorRegistry.SLIDING_DOOR)
@@ -333,7 +334,7 @@ public class ModBlocks
 																									.setOpeningTime(12)
 																									.setRedstoneBehavior(RedstoneBehavior.REDSTONE_ONLY),
 																			DoorAppearance.SELF);
-	public static final DeferredBlock<MalisisDoorBlock> LABORATORY_DOOR = door(	"laboratory_door",
+	public static final BlockEntry<MalisisDoorBlock> LABORATORY_DOOR = door(	"laboratory_door",
 																				BlockSetType.IRON,
 																				metal(4.0F).sound(BlockSoundSets.METAL),
 																				new DoorDescriptor()	.setMovement(DoorRegistry.SLIDING_UP_DOOR)
@@ -341,14 +342,14 @@ public class ModBlocks
 																										.setOpeningTime(12)
 																										.setDoubleDoor(false),
 																				DoorAppearance.SELF);
-	public static final DeferredBlock<MalisisDoorBlock> FACTORY_DOOR = door("factory_door",
+	public static final BlockEntry<MalisisDoorBlock> FACTORY_DOOR = door("factory_door",
 																			BlockSetType.IRON,
 																			metal(4.0F).sound(BlockSoundSets.METAL),
 																			new DoorDescriptor()	.setMovement(DoorRegistry.SLIDING_SPLIT_DOOR)
 																									.setSound(DoorRegistry.PNEUMATIC_SOUND)
 																									.setOpeningTime(12),
 																			DoorAppearance.SELF);
-	public static final DeferredBlock<MalisisDoorBlock> SHOJI_DOOR = door(	"shoji_door",
+	public static final BlockEntry<MalisisDoorBlock> SHOJI_DOOR = door(	"shoji_door",
 																			BlockSetType.DEFAULT_WOOD,
 																			wood(1.0F).sound(BlockSoundSets.WOOL),
 																			new DoorDescriptor()	.setMovement(DoorRegistry.SLIDING_DOOR)
@@ -375,7 +376,7 @@ public class ModBlocks
 		}
 	}
 
-	public static final DeferredBlock<MalisisDoorBlock> VERTICAL_HATCH = door(	"vertical_hatch",
+	public static final BlockEntry<MalisisDoorBlock> VERTICAL_HATCH = door(	"vertical_hatch",
 																				BlockSetType.IRON,
 																				metal(3.5F).sound(BlockSoundSets.METAL),
 																				new DoorDescriptor()	.setMovement(DoorRegistry.VERTICAL_HATCH)
@@ -385,7 +386,7 @@ public class ModBlocks
 																				new DoorAppearance.Obj(	MalisisDoors.id("models/vertical_hatch.obj"),
 																										MalisisDoors.id("block/vertical_hatch")));
 
-	public static final DeferredBlock<SaloonDoorBlock> SALOON_DOOR = registerItemDoor("saloon_door",
+	public static final BlockEntry<SaloonDoorBlock> SALOON_DOOR = registerItemDoor("saloon_door",
 																						id -> new SaloonDoorBlock(BlockSetType.DEFAULT_WOOD, withId(id, wood(2.5F)),
 																													new DoorDescriptor().setMovement(DoorRegistry.SALOON_DOOR)
 																																		.setSound(DoorRegistry.SILENT_SOUND)
@@ -393,21 +394,21 @@ public class ModBlocks
 																													new DoorAppearance.Obj(	MalisisDoors.id("models/saloon_door.obj"),
 																																			MalisisDoors.id("block/saloon_door"))));
 
-	public static final DeferredBlock<CustomDoorBlock> CUSTOM_DOOR = registerItemDoor("custom_door",
+	public static final BlockEntry<CustomDoorBlock> CUSTOM_DOOR = registerItemDoor("custom_door",
 																						id -> new CustomDoorBlock(BlockSetType.DEFAULT_WOOD, withId(id, wood(2.0F).mapColor(MapColor.STONE)),
 																													new DoorDescriptor()));
 
-	private static <T extends Block> DeferredBlock<T> registerItemDoor(String name, Function<Identifier, T> factory)
+	private static <T extends Block> BlockEntry<T> registerItemDoor(String name, Function<Identifier, T> factory)
 	{
-		DeferredBlock<T> block = BLOCKS.register(name, factory);
+		BlockEntry<T> block = BLOCKS.register(name, factory);
 		ITEM_DOORS.add(block);
 		return block;
 	}
 	//#end MalisisDoors doors
 
 	//#region Trapdoors and fence gates
-	public static final DeferredBlock<MalisisTrapDoorBlock> SLIDING_TRAPDOOR = BLOCKS.register(	"sliding_trapdoor",
-																								id -> new MalisisTrapDoorBlock(BlockSetType.IRON, withId(id, metal(4.0F).sound(BlockSoundSets.METAL).pushReaction(PushReaction.PUSH_PULL).isValidSpawn(Blocks::never)),
+	public static final BlockEntry<MalisisTrapDoorBlock> SLIDING_TRAPDOOR = BLOCKS.register(	"sliding_trapdoor",
+																								id -> new MalisisTrapDoorBlock(BlockSetType.IRON, withId(id, metal(4.0F).sound(BlockSoundSets.METAL).pushReaction(PushReaction.PUSH_PULL).isValidSpawn((state, level, pos, entity) -> false)),
 																																new DoorDescriptor().setMovement(DoorRegistry.SLIDING_TRAPDOOR)
 																																					.setSound(DoorRegistry.PNEUMATIC_SOUND)
 																																					.setOpeningTime(12)
@@ -415,7 +416,7 @@ public class ModBlocks
 																																DoorAppearance.SELF,
 																																null));
 
-	public static final DeferredBlock<MalisisFenceGateBlock> CAMO_FENCE_GATE = BLOCKS.register(	"camo_fence_gate",
+	public static final BlockEntry<MalisisFenceGateBlock> CAMO_FENCE_GATE = BLOCKS.register(	"camo_fence_gate",
 																								id -> new MalisisFenceGateBlock(WoodType.OAK, withId(id, wood(2.0F).strength(2.0F, 3.0F).forceSolidOn().pushReaction(PushReaction.PUSH_PULL)),
 																																new DoorDescriptor().setMovement(DoorRegistry.FENCE_GATE)
 																																					.setSound(DoorRegistry.FENCE_GATE_SOUND),
@@ -430,31 +431,31 @@ public class ModBlocks
 	//#end Trapdoors and fence gates
 
 	//#region Other doors
-	public static final DeferredBlock<GarageDoorBlock> GARAGE_DOOR = BLOCKS.register("garage_door", id -> new GarageDoorBlock(withId(id, wood(2.0F))));
+	public static final BlockEntry<GarageDoorBlock> GARAGE_DOOR = BLOCKS.register("garage_door", id -> new GarageDoorBlock(withId(id, wood(2.0F))));
 
-	public static final DeferredBlock<BigDoorBlock> CARRIAGE_DOOR = BLOCKS.register("carriage_door",
+	public static final BlockEntry<BigDoorBlock> CARRIAGE_DOOR = BLOCKS.register("carriage_door",
 																					id -> new BigDoorBlock(withId(id, wood(5.0F).strength(5.0F, 10.0F)),
 																											new DoorAppearance.Obj(	MalisisDoors.id("models/big_door.obj"),
 																																	MalisisDoors.id("block/carriage_door"))));
-	public static final DeferredBlock<BigDoorBlock> MEDIEVAL_DOOR = BLOCKS.register("medieval_door",
+	public static final BlockEntry<BigDoorBlock> MEDIEVAL_DOOR = BLOCKS.register("medieval_door",
 																					id -> new BigDoorBlock(withId(id, wood(5.0F).strength(5.0F, 10.0F)),
 																											new DoorAppearance.Obj(	MalisisDoors.id("models/big_door.obj"),
 																																	MalisisDoors.id("block/medieval_door"))));
 
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_OAK_3X3 = door3x3("oak", false);
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_SPRUCE_3X3 = door3x3("spruce", false);
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_BIRCH_3X3 = door3x3("birch", false);
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_JUNGLE_3X3 = door3x3("jungle", false);
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_ACACIA_3X3 = door3x3("acacia", false);
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_DARK_OAK_3X3 = door3x3("dark_oak", false);
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_MANGROVE_3X3 = door3x3("mangrove", wood(3.0F).strength(3.0F, 10.0F).mapColor(MapColor.COLOR_RED));
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_CHERRY_3X3 = door3x3("cherry", wood(3.0F).strength(3.0F, 10.0F).mapColor(MapColor.TERRACOTTA_WHITE).sound(BlockSoundSets.CHERRY_WOOD));
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_BAMBOO_3X3 = door3x3("bamboo", wood(3.0F).strength(3.0F, 10.0F).mapColor(MapColor.COLOR_YELLOW).sound(BlockSoundSets.BAMBOO_WOOD));
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_PALE_OAK_3X3 = door3x3("pale_oak", wood(3.0F).strength(3.0F, 10.0F).mapColor(MapColor.QUARTZ));
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_CRIMSON_3X3 = door3x3("crimson", netherWood(MapColor.CRIMSON_STEM));
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_WARPED_3X3 = door3x3("warped", netherWood(MapColor.WARPED_STEM));
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_IRON_3X3 = door3x3("iron", true);
-	public static final DeferredBlock<Door3x3Block> BIG_DOOR_RUSTY_3X3 = door3x3("rusty", true);
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_OAK_3X3 = door3x3("oak", false);
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_SPRUCE_3X3 = door3x3("spruce", false);
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_BIRCH_3X3 = door3x3("birch", false);
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_JUNGLE_3X3 = door3x3("jungle", false);
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_ACACIA_3X3 = door3x3("acacia", false);
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_DARK_OAK_3X3 = door3x3("dark_oak", false);
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_MANGROVE_3X3 = door3x3("mangrove", wood(3.0F).strength(3.0F, 10.0F).mapColor(MapColor.COLOR_RED));
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_CHERRY_3X3 = door3x3("cherry", wood(3.0F).strength(3.0F, 10.0F).mapColor(MapColor.TERRACOTTA_WHITE).sound(BlockSoundSets.CHERRY_WOOD));
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_BAMBOO_3X3 = door3x3("bamboo", wood(3.0F).strength(3.0F, 10.0F).mapColor(MapColor.COLOR_YELLOW).sound(BlockSoundSets.BAMBOO_WOOD));
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_PALE_OAK_3X3 = door3x3("pale_oak", wood(3.0F).strength(3.0F, 10.0F).mapColor(MapColor.QUARTZ));
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_CRIMSON_3X3 = door3x3("crimson", netherWood(MapColor.CRIMSON_STEM));
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_WARPED_3X3 = door3x3("warped", netherWood(MapColor.WARPED_STEM));
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_IRON_3X3 = door3x3("iron", true);
+	public static final BlockEntry<Door3x3Block> BIG_DOOR_RUSTY_3X3 = door3x3("rusty", true);
 
 	private static BlockBehaviour.Properties netherWood(MapColor color)
 	{
@@ -467,20 +468,20 @@ public class ModBlocks
 										.pushReaction(PushReaction.POPPED);
 	}
 
-	private static DeferredBlock<Door3x3Block> door3x3(String type, boolean metal)
+	private static BlockEntry<Door3x3Block> door3x3(String type, boolean metal)
 	{
 		return door3x3(type, metal ? metal(5.0F).strength(5.0F, 200.0F).sound(BlockSoundSets.METAL) : wood(3.0F).strength(3.0F, 10.0F), metal);
 	}
 
-	private static DeferredBlock<Door3x3Block> door3x3(String type, BlockBehaviour.Properties properties)
+	private static BlockEntry<Door3x3Block> door3x3(String type, BlockBehaviour.Properties properties)
 	{
 		return door3x3(type, properties, false);
 	}
 
-	private static DeferredBlock<Door3x3Block> door3x3(String type, BlockBehaviour.Properties properties, boolean metal)
+	private static BlockEntry<Door3x3Block> door3x3(String type, BlockBehaviour.Properties properties, boolean metal)
 	{
 		String name = "big_door_" + type + "_3x3";
-		DeferredBlock<Door3x3Block> block = BLOCKS.register(name,
+		BlockEntry<Door3x3Block> block = BLOCKS.register(name,
 															id -> new Door3x3Block(withId(id, properties),
 																					metal,
 																					new DoorAppearance.Textured(MalisisDoors.id("block/" + name))));
@@ -488,12 +489,12 @@ public class ModBlocks
 		return block;
 	}
 
-	public static final DeferredBlock<RustyHatchBlock> RUSTY_HATCH = BLOCKS.register(	"rusty_hatch",
+	public static final BlockEntry<RustyHatchBlock> RUSTY_HATCH = BLOCKS.register(	"rusty_hatch",
 																						id -> new RustyHatchBlock(withId(id, metal(3.0F).strength(3.0F, 10000.0F).sound(BlockSoundSets.METAL)),
 																													new DoorAppearance.Obj(	MalisisDoors.id("models/rusty_hatch.obj"),
 																																			MalisisDoors.id("block/rusty_hatch"))));
 
-	public static final DeferredBlock<LadderBlock> RUSTY_LADDER = BLOCKS.register(	"rusty_ladder",
+	public static final BlockEntry<LadderBlock> RUSTY_LADDER = BLOCKS.register(	"rusty_ladder",
 																						id -> new LadderBlock(withId(id, BlockBehaviour.Properties.of()
 																																			.mapColor(MapColor.METAL)
 																																			.strength(2.0F)
@@ -501,12 +502,12 @@ public class ModBlocks
 																																			.noOcclusion()
 																																			.pushReaction(PushReaction.POPPED))));
 
-	public static final DeferredBlock<HitechDoorBlock> HITECH_DOOR = BLOCKS.register(	"hitech_door",
+	public static final BlockEntry<HitechDoorBlock> HITECH_DOOR = BLOCKS.register(	"hitech_door",
 																						id -> new HitechDoorBlock(withId(id, metal(4.0F).sound(BlockSoundSets.METAL)),
 																													new DoorAppearance.Obj(	MalisisDoors.id("models/hitechdoor.obj"),
 																																			MalisisDoors.id("block/hitechdoor"))));
 
-	public static final DeferredBlock<ForcefieldBlock> FORCEFIELD = BLOCKS.register("forcefield",
+	public static final BlockEntry<ForcefieldBlock> FORCEFIELD = BLOCKS.register("forcefield",
 																					id -> new ForcefieldBlock(withId(id, BlockBehaviour.Properties	.of()
 																																		.mapColor(MapColor.NONE)
 																																		.strength(-1.0F, 3600000.0F)
@@ -515,7 +516,7 @@ public class ModBlocks
 																																		.lightLevel(s -> 7)
 																																		.pushReaction(PushReaction.IMMOVEABLE))));
 
-	public static final DeferredBlock<DoorFactoryBlock> DOOR_FACTORY = BLOCKS.register(	"door_factory",
+	public static final BlockEntry<DoorFactoryBlock> DOOR_FACTORY = BLOCKS.register(	"door_factory",
 																						id -> new DoorFactoryBlock(withId(id, BlockBehaviour.Properties.of()
 																																			.mapColor(MapColor.METAL)
 																																			.strength(3.5F)
@@ -532,7 +533,7 @@ public class ModBlocks
 	}
 	//#end Other doors
 
-	public static final DeferredBlock<PlayerSensorBlock> PLAYER_SENSOR = BLOCKS.register(	"player_sensor",
+	public static final BlockEntry<PlayerSensorBlock> PLAYER_SENSOR = BLOCKS.register(	"player_sensor",
 																							id -> new PlayerSensorBlock(withId(id, BlockBehaviour.Properties	.of()
 																																				.mapColor(MapColor.METAL)
 																																				.noCollision()

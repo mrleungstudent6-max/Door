@@ -37,7 +37,8 @@ public abstract class FenceGateBlockMixin extends Block implements SimpleWaterlo
 		super(properties);
 	}
 
-	@Inject(method = "<init>(Ljava/util/Optional;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;Ljava/util/Optional;Ljava/util/Optional;)V", at = @At("TAIL"))
+	// NeoForge adds constructors, the other mod loaders do not.
+	@Inject(method = "<init>*", at = @At("TAIL"))
 	private void dramaticdoors$setDefault(CallbackInfo ci) {
 		if (this.defaultBlockState().hasProperty(WATERLOGGED)) {
 			this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, false));

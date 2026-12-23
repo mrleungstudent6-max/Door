@@ -1,5 +1,6 @@
 package nadiendev.malisisdoorsrevived.item;
 
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.server.level.ServerLevel;
 import java.util.function.Consumer;
@@ -133,16 +134,30 @@ public class ForcefieldItem extends Item
 		return 0x3FC8FF;
 	}
 
-	@Override
+	//NeoForge and Forge
 	public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged)
 	{
 		return slotChanged || oldStack.getItem() != newStack.getItem();
 	}
 
-	@Override
+	//Fabric
+	public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack)
+	{
+		return false;
+	}
+
+	//NeoForge and Forge
 	public boolean doesSneakBypassUse(ItemStack stack, LevelReader level, BlockPos pos, Player player)
 	{
 		return true;
+	}
+
+	/** Same as {@link #doesSneakBypassUse} for the other platforms. */
+	public static boolean isOnlyItemInHands(Player player)
+	{
+		ItemStack main = player.getMainHandItem();
+		ItemStack off = player.getOffhandItem();
+		return (main.isEmpty() || main.getItem() instanceof ForcefieldItem) && (off.isEmpty() || off.getItem() instanceof ForcefieldItem);
 	}
 	//#end Energy
 

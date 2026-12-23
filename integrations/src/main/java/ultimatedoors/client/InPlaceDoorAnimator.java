@@ -18,6 +18,7 @@ import nadiendev.malisiscorerevived.animation.Transformation;
 import nadiendev.malisiscorerevived.client.render.RecordingBufferSource;
 import nadiendev.malisiscorerevived.client.render.RenderUtils;
 import nadiendev.malisisdoorsrevived.config.MalisisDoorsConfig;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -33,12 +34,6 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
-import net.neoforged.neoforge.client.model.DelegateBlockStateModel;
-import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Plays the animations of Malisis Doors on the doors of Macaw's Doors and Dramatic Doors, without touching the blocks : no copies, no
@@ -81,13 +76,6 @@ public class InPlaceDoorAnimator
 			this.start = start;
 			this.duration = duration;
 		}
-	}
-
-	public static void init(IEventBus modEventBus)
-	{
-		modEventBus.addListener(InPlaceDoorAnimator::wrapModels);
-		NeoForge.EVENT_BUS.addListener(InPlaceDoorAnimator::tick);
-		NeoForge.EVENT_BUS.addListener(InPlaceDoorAnimator::render);
 	}
 
 	/**
@@ -174,7 +162,8 @@ public class InPlaceDoorAnimator
 		level.sendBlockUpdated(pos, state, state, Block.UPDATE_IMMEDIATE);
 	}
 
-	private static void tick(ClientTickEvent.Post event)
+	/** At the end of every client tick. */
+	public static void tick()
 	{
 		Minecraft minecraft = Minecraft.getInstance();
 		if (minecraft.isPaused())
@@ -201,15 +190,14 @@ public class InPlaceDoorAnimator
 		GarageDoorAnimator.tick(currentLevel);
 	}
 
-	private static void render(SubmitCustomGeometryEvent event)
+	/** Every frame, while the entities and the block entities are drawn. */
+	public static void render(PoseStack poseStack, Vec3 camera, SubmitNodeCollector collector)
 	{
 		ClientLevel level = Minecraft.getInstance().level;
 		if (level == null || level != currentLevel)
 			return;
 
-		PoseStack poseStack = event.getPoseStack();
 		RecordingBufferSource buffer = new RecordingBufferSource();
-		Vec3 camera = event.getLevelRenderState().cameraRenderState.pos;
 		float now = ticks + partialTick();
 
 		ANIMATIONS.forEach((pos, animation) -> {
@@ -223,49 +211,37 @@ public class InPlaceDoorAnimator
 			poseStack.popPose();
 		});
 		GarageDoorAnimator.render(level, poseStack, buffer, camera, now);
-		buffer.submit(event.getSubmitNodeCollector());
+		buffer.submit(collector);
 	}
 
-	private static void wrapModels(ModelEvent.ModifyBakingResult event)
+	/** The models were loaded again. */
+	public static void onModelsLoaded()
 	{
 		DoorMotion.clearCache();
-		event.getBakingResult().blockStateModels().replaceAll((state, model) -> {
-			Block block = state.getBlock();
-			if (block instanceof TallDoorBlock || block instanceof ShortDoorBlock || block instanceof GarageDoor || isMacawDoor(block))
-				return new HideableModel(model);
-			return model;
-		});
 	}
 
 	/**
-	 * The model of a door, which is not in the chunk while the door is moving.
+	 * Whether the model of this block has to be able to disappear from the chunks : see {@link #isHidden}.
 	 */
-	private static class HideableModel extends DelegateBlockStateModel
+	public static boolean canBeHidden(Block block)
 	{
-		HideableModel(BlockStateModel delegate)
-		{
-			super(delegate);
-		}
+		return block instanceof TallDoorBlock || block instanceof ShortDoorBlock || block instanceof GarageDoor || isMacawDoor(block);
+	}
 
-		@Override
-		public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts)
-		{
-			if (state.getBlock() instanceof GarageDoor)
-			{
-				if (GarageDoorAnimator.isHidden(pos))
-					return;
-			}
-			else
-			{
-				Animation animation = ANIMATIONS.get(pos);
-				if (animation != null)
-				{
-					if (animation.hidden)
-						return;
-					animation.backInChunk = true;
-				}
-			}
-			super.collectParts(level, pos, state, random, parts);
-		}
+	/**
+	 * Called when a chunk is built, for the blocks which can be hidden.
+	 *
+	 * @return true if the real model has to stay out of the chunk, because the door is moving
+	 */
+	public static boolean isHidden(BlockState state, BlockPos pos)
+	{
+		if (state.getBlock() instanceof GarageDoor)
+			return GarageDoorAnimator.isHidden(pos);
+		Animation animation = ANIMATIONS.get(pos);
+		if (animation == null)
+			return false;
+		if (!animation.hidden)
+			animation.backInChunk = true;
+		return animation.hidden;
 	}
 }

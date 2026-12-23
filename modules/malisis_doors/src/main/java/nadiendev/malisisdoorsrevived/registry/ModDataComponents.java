@@ -10,13 +10,13 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import ultimatedoors.registry.Registrar;
 
 import com.mojang.serialization.Codec;
 
 public class ModDataComponents
 {
-	public static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE,
+	public static final Registrar<DataComponentType<?>> COMPONENTS = Registrar.create(Registries.DATA_COMPONENT_TYPE,
 																									MalisisDoors.MODID);
 
 	/** Behavior of a door edited in the Door Factory. */
