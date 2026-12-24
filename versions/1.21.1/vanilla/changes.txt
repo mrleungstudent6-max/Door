@@ -1,0 +1,12 @@
+in MultiBlockPartEffectsMixin.java
+<<<<
+	@Inject(method = "addBreakingBlockEffect(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)V", at = @At("HEAD"), cancellable = true)
+	private void ultimatedoors$noBreakingParticles(BlockPos pos, Direction direction, CallbackInfo info)
+	{
+		if (((ClientLevel) (Object) this).getBlockState(pos).getBlock() instanceof MultiBlockPartBlock)
+			info.cancel();
+	}
+====
+>>>>
+regex ultimatedoors\.vanilla\.mixins\.json$ ::: "MultiBlockPartEffectsMixin" ::: "MultiBlockPartEffectsMixin",\n    "ParticleEngineMixin"
+regex MultiBlockPartEffectsMixin\.java$ ::: ^import .*(Direction|\.Inject|CallbackInfo);\n ::: 

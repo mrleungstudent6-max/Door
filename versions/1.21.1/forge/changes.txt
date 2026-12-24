@@ -1,0 +1,44 @@
+delete ultimatedoors/forge/mixin/LevelRendererMixin\.java$
+regex ultimatedoors\.forge\.mixins\.json$ ::: "LevelRendererMixin" ::: "ItemMixin"
+regex NamespacedWrapperMixin\.java$ ::: method = "get\( ::: method = "getHolder(
+regex SyncedBlockEntityExtension\.java$ ::: onDataPacket\(Connection connection, ValueInput input, HolderLookup\.Provider lookup\)\s*\{\s*onSyncPacket\(input\); ::: onDataPacket(Connection connection, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries)\n\t{\n\t\tif (!packet.getTag().isEmpty())\n\t\t\tonSyncPacket(new ValueInput(packet.getTag(), registries));
+
+# The older event bus
+regex UltimateDoorsForge\.java$ ::: import net\.minecraftforge\.eventbus\.api\.bus\.EventBus; ::: import net.minecraftforge.eventbus.api.IEventBus;
+regex UltimateDoorsForge\.java$ ::: import net\.minecraftforge\.eventbus\.api\.listener\.Priority; ::: import net.minecraftforge.eventbus.api.EventPriority;
+regex UltimateDoorsForge\.java$ ::: EventBus<RegisterEvent> registerBus = RegisterEvent\.getBus\(context\.getModBusGroup\(\)\); ::: IEventBus modBus = context.getModEventBus();\n\t\tIEventBus gameBus = net.minecraftforge.common.MinecraftForge.EVENT_BUS;
+regex UltimateDoorsForge\.java$ ::: registerBus\.addListener\(Priority\.(\w+), event -> register\(event, (.*)\)\); ::: modBus.addListener(EventPriority.$1, (RegisterEvent event) -> register(event, $2));
+regex UltimateDoorsForge\.java$ ::: (AddPackFindersEvent|BuildCreativeModeTabContentsEvent)\.BUS\.addListener\(event -> ::: modBus.addListener(($1 event) ->
+regex UltimateDoorsForge\.java$ ::: (AddReloadListenerEvent|BlockEvent\.EntityPlaceEvent|BlockEvent\.EntityMultiPlaceEvent)\.BUS\.addListener\(event -> ::: gameBus.addListener(($1 event) ->
+regex UltimateDoorsForge\.java$ ::: PlayerInteractEvent\.\w+\.BUS\.addListener ::: gameBus.addListener
+regex UltimateDoorsForge\.java$ ::: UltimateDoorsForgeClient\.init\(\) ::: UltimateDoorsForgeClient.init(modBus)
+in UltimateDoorsForge.java
+<<<<
+	private static boolean onRightClick(PlayerInteractEvent.RightClickBlock event)
+====
+	private static void onRightClick(PlayerInteractEvent.RightClickBlock event)
+>>>>
+in UltimateDoorsForge.java
+<<<<
+			return false;
+		event.setCancellationResult(result);
+		return true;
+====
+			return;
+		event.setCancellationResult(result);
+		event.setCanceled(true);
+>>>>
+in UltimateDoorsForge.java
+<<<<
+		gameBus.addListener(UltimateDoorsForge::onLeftClick);
+====
+		//data packs and other mods win
+		gameBus.addListener((net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent event) -> {
+			int ticks = ultimatedoors.registry.Fuels.get(event.getItemStack().getItem());
+			if (ticks > 0 && event.getBurnTime() <= 0)
+				event.setBurnTime(ticks);
+		});
+		gameBus.addListener(UltimateDoorsForge::onLeftClick);
+>>>>
+regex platform/Platform\.java$ ::: return ModList\.isLoaded\(modId\); ::: return ModList.get() != null ? ModList.get().isLoaded(modId) : net.minecraftforge.fml.loading.LoadingModList.get().getModFileById(modId) != null;
+regex ultimatedoors\.forge\.mixins\.json$ ::: "NamespacedWrapperMixin" ::: "AxeItemMixin",\n    "NamespacedWrapperMixin"

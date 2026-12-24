@@ -1,0 +1,1 @@
+regex TestPlatform\.java$ ::: public TestPlatform\(\)\n\t\{ ::: public TestPlatform(net.neoforged.bus.api.IEventBus modEventBus)\n\t{\n\t\tmodEventBus.addListener((net.neoforged.neoforge.event.RegisterGameTestsEvent event) -> event.register(DoorTestFunctions.class));

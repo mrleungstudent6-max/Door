@@ -107,6 +107,7 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:${rei_version}"
     compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:${rei_version}"
+    if (findProperty('java_version') == '21') compileOnly("dev.architectury:architectury-neoforge:${architectury_version}") { transitive = false }
     compileOnly "maven.modrinth:jade:${neo_jade_version}"
     compileOnly "maven.modrinth:wthit:${neo_wthit_version}"
 }
@@ -154,9 +155,15 @@ tasks.named('processResources', ProcessResources) {
     from(mergeTags) { into '' }
 }
 
+// Minecraft 1.21.1 doesn't have these annotations
+if (findProperty('java_version') == '21') dependencies {
+    compileOnly 'org.jspecify:jspecify:1.0.0'
+    if (sourceSets.findByName('gametest')) gametestCompileOnly 'org.jspecify:jspecify:1.0.0'
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.compilerArgs += ['-Xmaxerrs', '2000', '-Xlint:-removal,-deprecation']
+    options.compilerArgs += ['-Xmaxerrs', '9999', '-Xlint:-removal,-deprecation']
 }
 
 tasks.named('jar', Jar) {

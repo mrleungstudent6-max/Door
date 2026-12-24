@@ -1,0 +1,4 @@
+regex TestPlatform\.java$ ::: public TestPlatform\(\)\n\t\{ ::: public TestPlatform(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext context)\n\t{\n\t\tcontext.getModEventBus().addListener((net.minecraftforge.event.RegisterGameTestsEvent event) -> event.register(DoorTestFunctions.class));
+regex TestPlatform\.java$ ::: (PlayLevelSoundEvent\.AtPosition|TickEvent\.ClientTickEvent\.Post)\.BUS\.addListener\(event -> ::: net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(($1 event) ->
+regex TestPlatform\.java$ ::: import io\.netty\.channel\.ChannelFutureListener; ::: import net.minecraft.network.PacketSendListener;
+regex TestPlatform\.java$ ::: \bChannelFutureListener listener ::: PacketSendListener listener

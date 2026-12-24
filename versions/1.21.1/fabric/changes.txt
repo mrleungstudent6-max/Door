@@ -1,0 +1,57 @@
+# The renderer of the blocks which are being hit
+regex ultimatedoors\.fabric\.mixins\.json$ ::: "LevelEventHandlerMixin", ::: "LevelRendererMixin",
+delete ultimatedoors/fabric/mixin/LevelEventHandlerMixin\.java$
+regex MainMixin\.java$ ::: Lnet/minecraft/util/Util; ::: Lnet/minecraft/Util;
+regex fabric\.mod\.json$ ::: "java": ">=25" ::: "java": ">=21"
+
+# Names of the Fabric API
+regex FabricConfig\.java$ ::: clientboundPlay\(\) ::: playS2C()
+regex UltimateDoorsFabric\.java$ ::: LandPathTypeRegistry ::: LandPathNodeTypesRegistry
+regex UltimateDoorsFabric\.java$ ::: import net\.fabricmc\.fabric\.api\.creativetab\.v1\.CreativeModeTabEvents; ::: import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+regex UltimateDoorsFabric\.java$ ::: import net\.fabricmc\.fabric\.api\.creativetab\.v1\.FabricCreativeModeTabOutput; ::: import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
+regex UltimateDoorsFabric\.java$ ::: import net\.fabricmc\.fabric\.api\.resource\.v1\.ResourceLoader;\n ::: 
+regex UltimateDoorsFabric\.java$ ::: CreativeModeTabEvents\.MODIFY_OUTPUT_ALL ::: ItemGroupEvents.MODIFY_ENTRIES_ALL
+regex UltimateDoorsFabric\.java$ ::: FabricCreativeModeTabOutput ::: FabricItemGroupEntries
+regex UltimateDoorsFabric\.java$ ::: output\.insertBefore\( ::: output.addBefore(
+regex UltimateDoorsFabric\.java$ ::: output\.insertAfter\( ::: output.addAfter(
+regex UltimateDoorsFabric\.java$ ::: ResourceLoader\.get\(PackType\.SERVER_DATA\)\.registerReloadListener\( ::: registerReloadListener(PackType.SERVER_DATA, 
+in UltimateDoorsFabric.java
+<<<<
+		BuiltInRegistries.BLOCK.forEach(block -> {
+====
+		BuiltInRegistries.ITEM.forEach(item -> {
+			int ticks = ultimatedoors.registry.Fuels.get(item);
+			if (ticks > 0)
+				net.fabricmc.fabric.api.registry.FuelRegistry.INSTANCE.add(item, ticks);
+		});
+		BuiltInRegistries.BLOCK.forEach(block -> {
+>>>>
+in UltimateDoorsFabric.java
+<<<<
+	private record TabContents(FabricItemGroupEntries output) implements CreativeTabContents
+====
+	static void registerReloadListener(PackType type, net.minecraft.resources.ResourceLocation id, net.minecraft.server.packs.resources.PreparableReloadListener listener)
+	{
+		net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(type).registerReloadListener(new ReloadListener(id, listener));
+	}
+
+	private record ReloadListener(net.minecraft.resources.ResourceLocation getFabricId, net.minecraft.server.packs.resources.PreparableReloadListener listener) implements net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener
+	{
+		@Override
+		public java.util.concurrent.CompletableFuture<Void> reload(PreparationBarrier barrier, net.minecraft.server.packs.resources.ResourceManager resources, net.minecraft.util.profiling.ProfilerFiller prepareProfiler, net.minecraft.util.profiling.ProfilerFiller applyProfiler, java.util.concurrent.Executor prepareExecutor, java.util.concurrent.Executor applyExecutor)
+		{
+			return listener.reload(barrier, resources, prepareProfiler, applyProfiler, prepareExecutor, applyExecutor);
+		}
+	}
+
+	private record TabContents(FabricItemGroupEntries output) implements CreativeTabContents
+>>>>
+regex platform/Platform\.java$ ::: import net\.fabricmc\.fabric\.api\.creativetab\.v1\.FabricCreativeModeTab; ::: import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+regex platform/Platform\.java$ ::: FabricCreativeModeTab\.builder ::: FabricItemGroup.builder
+regex platform/Platform\.java$ ::: api\.menu\.v1\.ExtendedMenuProvider ::: api.screenhandler.v1.ExtendedScreenHandlerFactory
+regex platform/Platform\.java$ ::: api\.menu\.v1\.ExtendedMenuType ::: api.screenhandler.v1.ExtendedScreenHandlerType
+regex platform/Platform\.java$ ::: \bExtendedMenuProvider\b ::: ExtendedScreenHandlerFactory
+regex platform/Platform\.java$ ::: \bExtendedMenuType\b ::: ExtendedScreenHandlerType
+regex UltimateDoorsFabric\.java$ ::: registerWaxable\( ::: registerWaxableBlockPair(
+regex UltimateDoorsFabric\.java$ ::: registerNextStage\( ::: registerOxidizableBlockPair(
+regex UltimateDoorsFabric\.java$ ::: registries\.getValue\( ::: registries.get(

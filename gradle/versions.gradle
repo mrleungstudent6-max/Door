@@ -60,6 +60,44 @@ abstract class AssembleVersion extends DefaultTask {
         return result
     }
 
+    /** Before 1.21.2 : objects rather than the id of an item or "#" and the id of a tag. */
+    protected static Object oldIngredient(Object ingredient) {
+        if (ingredient instanceof List) return ingredient.collect { oldIngredient(it) }
+        if (!(ingredient instanceof String)) return ingredient
+        return ingredient.startsWith('#') ? [tag: ingredient.substring(1)] : [item: ingredient]
+    }
+
+    protected void writeText(String path, Object json) {
+        // only the text is used, but every path has a file
+        if (!content.containsKey(path)) content[path] = null
+        texts[path] = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
+    }
+
+    /** Before 1.21.4 there were no files in "items" : the model with the name of the item is the one of the item. */
+    protected void oldItemModels() {
+        def files = content.keySet().findAll { it =~ '^assets/[^/]*/items/' }
+        files.each { file ->
+            def (all, namespace, name) = (file =~ '^assets/([^/]*)/items/(.*)\\.json$')[0]
+            def path = "assets/$namespace/models/item/${name}.json".toString()
+            def model = new groovy.json.JsonSlurper().parseText(text(file)).model
+            if (model.type == 'minecraft:model') {
+                if (model.model != "$namespace:item/$name") {
+                    if (content.containsKey(path)) throw new GradleException("$path is not the model of $file")
+                    writeText(path, [parent: model.model])
+                }
+            } else if (model.type == 'minecraft:special') {
+                // drawn by the code
+                writeText(path, [parent: 'builtin/entity'] + new groovy.json.JsonSlurper().parseText(text(path)))
+            } else if (model.type == 'minecraft:range_dispatch') {
+                def json = new groovy.json.JsonSlurper().parseText(text(path))
+                def property = model.property.replace('_state', '').replaceAll(':.*', ':state')
+                json.overrides = model.entries.collect { [predicate: [(property): it.threshold], model: it.model.model] }
+                writeText(path, json)
+            } else throw new GradleException("$file: ${model.type}")
+        }
+        files.each { content.remove(it); texts.remove(it) }
+    }
+
     protected void add(File dir, boolean overwrite) {
         if (!dir.exists()) return
         def start = dir.toPath()
@@ -110,6 +148,15 @@ abstract class AssembleVersion extends DefaultTask {
                     }
                     texts[it] = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
                 }
+            } else if (line == 'old-ingredients') {
+                content.keySet().findAll { it =~ '^data/[^/]*/recipe/' }.each {
+                    def json = new groovy.json.JsonSlurper().parseText(text(it))
+                    json.key?.replaceAll { key, value -> AssembleVersion.oldIngredient(value) }
+                    ['ingredients', 'ingredient', 'door'].findAll { key -> json[key] }.each { key -> json[key] = AssembleVersion.oldIngredient(json[key]) }
+                    writeText(it, json)
+                }
+            } else if (line == 'old-item-models') {
+                oldItemModels()
             } else if (line.startsWith('regex ')) {
                 // regex <paths> ::: <pattern> ::: <replacement>
                 def parts = line.substring(6).split(' ::: ?', -1)

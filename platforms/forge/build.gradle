@@ -65,9 +65,30 @@ repositories {
 
 dependencies {
     implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
-    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+    if (findProperty('java_version') == '21') {
+        compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
+        runtimeOnly "io.github.llamalad7:mixinextras-forge:${mixinextras_version}"
+    }
+    else annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
 }
 
 tasks.named('jar', Jar) {
     manifest.attributes 'MixinConfigs': mixinConfigs.join(','), 'Specification-Title': 'Ultimate Doors', 'Implementation-Version': version
+}
+
+// This Forge doesn't have MixinExtras: it's in the jar, and Forge takes the newest one of all the mods.
+if (findProperty('java_version') == '21') {
+    def mixinExtras = configurations.detachedConfiguration(dependencies.create("io.github.llamalad7:mixinextras-forge:${mixinextras_version}"))
+    mixinExtras.transitive = false
+    def json = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([jars: [[
+        identifier: [group: 'io.github.llamalad7', artifact: 'mixinextras-forge'],
+        version: [range: "[${mixinextras_version},)".toString(), artifactVersion: mixinextras_version],
+        path: "META-INF/jarjar/mixinextras-forge-${mixinextras_version}.jar".toString(),
+        isObfuscated: false
+    ]]]))
+    tasks.named('jar', Jar) {
+        from('../../versions/1.21.1/LICENSE-mixinextras.txt') { into 'META-INF/licenses' }
+        from(mixinExtras) { into 'META-INF/jarjar' }
+        from(resources.text.fromString(json)) { into 'META-INF/jarjar'; rename { 'metadata.json' } }
+    }
 }

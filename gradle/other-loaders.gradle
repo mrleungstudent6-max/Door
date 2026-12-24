@@ -107,9 +107,14 @@ tasks.named('processResources', ProcessResources) {
     }
 }
 
+// Minecraft 1.21.1 doesn't have these annotations
+if (findProperty('java_version') == '21') dependencies {
+    compileOnly 'org.jspecify:jspecify:1.0.0'
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.compilerArgs += ['-Xmaxerrs', '2000', '-Xlint:-removal,-deprecation']
+    options.compilerArgs += ['-Xmaxerrs', '9999', '-Xlint:-removal,-deprecation']
 }
 
 tasks.named('jar', Jar) {

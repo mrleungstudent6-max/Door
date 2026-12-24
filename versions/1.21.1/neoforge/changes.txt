@@ -1,0 +1,28 @@
+# No BlockRelocability
+delete neoforge/mixin/TallDoorBlockMixin\.java$
+delete neoforge/RelocabilityMixinPlugin\.java$
+delete ultimatedoors\.relocability\.mixins\.json$
+in neoforge.mods.toml
+<<<<
+
+[[mixins]]
+config = "ultimatedoors.relocability.mixins.json"
+====
+>>>>
+
+regex SyncedBlockEntityExtension\.java$ ::: onDataPacket\(Connection connection, ValueInput input\)\s*\{\s*onSyncPacket\(input\); ::: onDataPacket(Connection connection, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket packet, net.minecraft.core.HolderLookup.Provider registries)\n\t{\n\t\tif (!packet.getTag().isEmpty())\n\t\t\tonSyncPacket(new ValueInput(packet.getTag(), registries));
+
+regex UltimateDoorsNeoForge\.java$ ::: AddServerReloadListenersEvent ::: AddReloadListenerEvent
+regex UltimateDoorsNeoForge\.java$ ::: event\.addListener\(DoorKnocking\.CONFIG_HOLDER\.getId\(\), DoorKnocking\.CONFIG_HOLDER\) ::: event.addListener(DoorKnocking.CONFIG_HOLDER)
+in UltimateDoorsNeoForge.java
+<<<<
+		NeoForge.EVENT_BUS.addListener(UltimateDoorsNeoForge::onLeftClick);
+====
+		//data packs and other mods win
+		NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent event) -> {
+			int ticks = ultimatedoors.registry.Fuels.get(event.getItemStack().getItem());
+			if (ticks > 0 && event.getBurnTime() <= 0)
+				event.setBurnTime(ticks);
+		});
+		NeoForge.EVENT_BUS.addListener(UltimateDoorsNeoForge::onLeftClick);
+>>>>

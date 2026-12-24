@@ -1,9 +1,13 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
     id 'java'
 }
 
 apply from: '../../gradle/other-loaders.gradle'
+// Before 26.1 the names of the game were obfuscated
+def remap = findProperty('java_version') == '21'
+apply plugin: remap ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
 ext.versions = ['fabric_loader_version', 'fabric_api_min_version', 'fabric_minecraft_version_range'].collectEntries { [it, project.property(it)] }
 
 repositories {
@@ -61,13 +65,18 @@ loom {
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
-    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    if (remap) {
+        mappings loom.officialMojangMappings()
+        gametestCompileOnly 'org.jspecify:jspecify:1.0.0'
+    }
+    def (mod, modApi) = remap ? ['modImplementation', 'modCompileOnly'] : ['implementation', 'compileOnly']
+    "$mod" "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    "$mod" "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
-    compileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
-    compileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${rei_version}") { transitive = false }
-    compileOnly("me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${rei_version}") { transitive = false }
-    compileOnly("dev.architectury:architectury-fabric:${architectury_version}") { transitive = false }
-    compileOnly "maven.modrinth:jade:${jade_version}"
-    compileOnly "maven.modrinth:wthit:${wthit_version}"
+    "$modApi" "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
+    "$modApi"("me.shedaniel:RoughlyEnoughItems-api-fabric:${rei_version}") { transitive = false }
+    "$modApi"("me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${rei_version}") { transitive = false }
+    "$modApi"("dev.architectury:architectury-fabric:${architectury_version}") { transitive = false }
+    "$modApi" "maven.modrinth:jade:${jade_version}"
+    "$modApi" "maven.modrinth:wthit:${wthit_version}"
 }
