@@ -35,8 +35,9 @@ public final class Registration
 
 	private static final Map<ResourceKey<?>, List<Task>> TASKS = new LinkedHashMap<>();
 
+	/** The mod loaders create several of the bundled mods at the same time, on different threads. */
 	@SuppressWarnings({ "unchecked", "rawtypes" })
-	public static <T> void on(ResourceKey<? extends Registry<T>> registry, int phase, Consumer<Helper<T>> action)
+	public static synchronized <T> void on(ResourceKey<? extends Registry<T>> registry, int phase, Consumer<Helper<T>> action)
 	{
 		List<Task> tasks = TASKS.computeIfAbsent(registry, key -> new ArrayList<>());
 		tasks.add(new Task(phase, (Consumer) action));
@@ -46,7 +47,12 @@ public final class Registration
 	/** Runs the tasks of one phase for a registry. */
 	public static void run(ResourceKey<?> registry, int phase, Helper<Object> helper)
 	{
-		for (Task task : TASKS.getOrDefault(registry, List.of()))
+		List<Task> tasks;
+		synchronized (Registration.class)
+		{
+			tasks = List.copyOf(TASKS.getOrDefault(registry, List.of()));
+		}
+		for (Task task : tasks)
 		{
 			if (task.phase == phase)
 				task.action.accept(helper);

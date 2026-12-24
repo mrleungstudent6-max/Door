@@ -1,0 +1,24 @@
+# No BlockRelocability
+delete neoforge/mixin/TallDoorBlockMixin\.java$
+delete neoforge/RelocabilityMixinPlugin\.java$
+delete ultimatedoors\.relocability\.mixins\.json$
+in neoforge.mods.toml
+<<<<
+
+[[mixins]]
+config = "ultimatedoors.relocability.mixins.json"
+====
+>>>>
+in neoforge.mods.toml
+<<<<
+[[mixins]]
+config = "ultimatedoors.mixins.json"
+====
+[[mixins]]
+config = "ultimatedoors.mixins.json"
+
+[[mixins]]
+config = "ultimatedoors.neoforge.mixins.json"
+>>>>
+regex UltimateDoorsNeoForgeClient\.java$ ::: ^\t\tNeoForge\.EVENT_BUS\.addListener\(\(SubmitCustomGeometryEvent.*\n ::: \t\tmodEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) -> event.enqueueWork(() -> ultimatedoors.client.RenderLayers.register(net.minecraft.client.renderer.ItemBlockRenderTypes::setRenderLayer)));\n
+regex UltimateDoorsNeoForgeClient\.java$ ::: ^import .*SubmitCustomGeometryEvent;\n ::: 

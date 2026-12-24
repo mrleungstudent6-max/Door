@@ -1,0 +1,5 @@
+regex ClientTest\.java$ ::: particleMaterial\(\)\.sprite\(\) ::: particleIcon()
+regex ClientTest\.java$ ::: quad\.materialInfo\(\)\.sprite\(\) ::: quad.sprite()
+regex ClientTest\.java$ ::: pickParticleMaterial\( ::: pickParticleIcon(
+regex ClientTest\.java$ ::: particle\.sprite\(\)\.contents ::: particle.contents
+regex ClientTest\.java$ ::: ^(\t+)String particle = RenderUtils ::: $1if (RenderLayerCheck.isSolid(state))\n$1	problems.add("drawn without transparency: " + id);\n$1String particle = RenderUtils

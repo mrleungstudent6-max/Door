@@ -1,0 +1,26 @@
+regex fabric\.mod\.json$ ::: "java": ">=25" ::: "java": ">=21"
+
+# Names of the Fabric API
+regex FabricConfig\.java$ ::: clientboundPlay\(\) ::: playS2C()
+regex UltimateDoorsFabric\.java$ ::: LandPathTypeRegistry ::: LandPathNodeTypesRegistry
+regex UltimateDoorsFabric\.java$ ::: import net\.fabricmc\.fabric\.api\.creativetab\.v1\.CreativeModeTabEvents; ::: import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+regex UltimateDoorsFabric\.java$ ::: import net\.fabricmc\.fabric\.api\.creativetab\.v1\.FabricCreativeModeTabOutput; ::: import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
+regex UltimateDoorsFabric\.java$ ::: CreativeModeTabEvents\.MODIFY_OUTPUT_ALL ::: ItemGroupEvents.MODIFY_ENTRIES_ALL
+regex UltimateDoorsFabric\.java$ ::: FabricCreativeModeTabOutput ::: FabricItemGroupEntries
+regex UltimateDoorsFabric\.java$ ::: output\.insertBefore\( ::: output.addBefore(
+regex UltimateDoorsFabric\.java$ ::: output\.insertAfter\( ::: output.addAfter(
+regex platform/Platform\.java$ ::: import net\.fabricmc\.fabric\.api\.creativetab\.v1\.FabricCreativeModeTab; ::: import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+regex platform/Platform\.java$ ::: FabricCreativeModeTab\.builder ::: FabricItemGroup.builder
+regex platform/Platform\.java$ ::: api\.menu\.v1\.ExtendedMenuProvider ::: api.screenhandler.v1.ExtendedScreenHandlerFactory
+regex platform/Platform\.java$ ::: api\.menu\.v1\.ExtendedMenuType ::: api.screenhandler.v1.ExtendedScreenHandlerType
+regex platform/Platform\.java$ ::: \bExtendedMenuProvider\b ::: ExtendedScreenHandlerFactory
+regex platform/Platform\.java$ ::: \bExtendedMenuType\b ::: ExtendedScreenHandlerType
+regex UltimateDoorsFabric\.java$ ::: registerWaxable\( ::: registerWaxableBlockPair(
+regex UltimateDoorsFabric\.java$ ::: registerNextStage\( ::: registerOxidizableBlockPair(
+regex UltimateDoorsFabric(Client)?\.java$ ::: registerReloadListener\( ::: registerReloader(
+regex UltimateDoorsFabricClient\.java$ ::: import net\.fabricmc\.fabric\.api\.client\.renderer\.v1\. ::: import net.fabricmc.fabric.api.renderer.v1.
+regex UltimateDoorsFabricClient\.java$ ::: import net\.fabricmc\.fabric\.api\.client\.rendering\.v1\.level\.LevelRenderEvents; ::: import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
+regex UltimateDoorsFabricClient\.java$ ::: ^\t\tLevelRenderEvents.*\n ::: 
+regex ClientPacketListenerMixin\.java$ ::: lambda\$handleBlockEntityData\$0 ::: method_38542
+regex ultimatedoors\.fabric\.mixins\.json$ ::: "LevelEventHandlerMixin", ::: "LevelEventHandlerMixin",\n    "LevelRendererMixin",
+regex UltimateDoorsFabricClient\.java$ ::: ^\t\tClientRegistries\.fill\(\);\n ::: \t\tClientRegistries.fill();\n\t\tultimatedoors.client.RenderLayers.register(BlockRenderLayerMap::putBlock);\n

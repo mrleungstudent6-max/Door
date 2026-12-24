@@ -9,6 +9,7 @@
 | **26.3** | [下載](release/UltimateDoors-NeoForge-26.3-1.0.0.jar) | [下載](release/UltimateDoors-Forge-26.3-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-26.3-1.0.0.jar) |
 | **26.2** | [下載](release/UltimateDoors-NeoForge-26.2-1.0.0.jar) | [下載](release/UltimateDoors-Forge-26.2-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-26.2-1.0.0.jar) |
 | **26.1、26.1.1、26.1.2** | [下載](release/UltimateDoors-NeoForge-26.1-1.0.0.jar) | [下載](release/UltimateDoors-Forge-26.1-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-26.1-1.0.0.jar) |
+| **1.21.11** | [下載](release/UltimateDoors-NeoForge-1.21.11-1.0.0.jar) | [下載](release/UltimateDoors-Forge-1.21.11-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.11-1.0.0.jar) |
 | **1.21.1** | [下載](release/UltimateDoors-NeoForge-1.21.1-1.0.0.jar) | [下載](release/UltimateDoors-Forge-1.21.1-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.1-1.0.0.jar) |
 
 最低版本：
@@ -19,11 +20,12 @@
 | 26.3 | 任何 26.3 版（用 26.3.0.119 測試） | 66（用 66.1.13 測試） | 0.170.0+26.3 |
 | 26.2 | 任何 26.2 版（用 26.2.0.95 測試） | 65（用 65.1.10 測試） | 0.161.2+26.2 |
 | 26.1.x | 任何 26.1 版（用 26.1.0.19-beta、26.1.1.15-beta、26.1.2.130 測試） | 62（用 62.0.9、63.0.2、64.1.8 測試） | 0.145.1+26.1 |
+| 1.21.11 | 任何 21.11 版（用 21.11.0-beta、21.11.48 測試） | 61（用 61.0.0、61.2.6 測試） | 0.140.0+1.21.11（用 0.141.7 測試） |
 | 1.21.1 | 21.1.200（用 21.1.268 測試） | 52.1（用 52.1.22 測試） | 0.116.0+1.21.1（用 0.116.19 測試） |
 
 Fabric 要 Fabric Loader 0.20.1 或以上，**同埋 [Fabric API](https://modrinth.com/mod/fabric-api)**。
 
-26.x 要 Java 25，1.21.1 要 Java 21。揀啱你個 Minecraft 版本同 mod loader 嗰個 jar，唔好幾個一齊放。
+26.x 要 Java 25，1.21.x 要 Java 21。揀啱你個 Minecraft 版本同 mod loader 嗰個 jar，唔好幾個一齊放。
 
 將個 jar 放入 `mods/`，client 同 server 都要裝。**唔好同原版 Macaw's Doors、Malisis Doors Revived、Malisis Core Revived、Dramatic Doors、Door Knocking 一齊裝**：mod ID 相同，會衝突。
 
@@ -58,7 +60,7 @@ Fabric 要 Fabric Loader 0.20.1 或以上，**同埋 [Fabric API](https://modrin
 
 ## 已知限制
 
-- **26.2 同 26.1.x 冇 poplar 門**，因為嗰啲版本未有呢種木。Chevron 圖樣原本要用 poplar 門整，喺呢啲版本改用銅門。
+- **26.2、26.1.x 同 1.21.11 冇 poplar 門**，因為嗰啲版本未有呢種木。Chevron 圖樣原本要用 poplar 門整，喺呢啲版本改用銅門。
 - **1.21.1 冇 poplar 門同 pale oak 門**，原因一樣；Chevron 圖樣同樣改用銅門。
 - **Forge 版冇 JEI、REI、Jade、WTHIT 支援。**
 - Fabric 上四個 mod 顯示為一個 mod（Ultimate Doors），但保留原本嘅 mod ID，其他 mod 仍然搵得到。
@@ -70,7 +72,7 @@ Fabric 要 Fabric Loader 0.20.1 或以上，**同埋 [Fabric API](https://modrin
 
 ## 自己 build
 
-需要 JDK 25，並將 `JAVA_HOME` 指向佢；1.21.1 另外需要 JDK 21（Gradle 搵到就得）。Forge 嘅工具另外需要 JDK 8（Gradle 搵到就得，例如用 `JAVA_HOME_8` 指向佢）。
+需要 JDK 25，並將 `JAVA_HOME` 指向佢；1.21.x 另外需要 JDK 21（Gradle 搵到就得）。Forge 嘅工具另外需要 JDK 8（Gradle 搵到就得，例如用 `JAVA_HOME_8` 指向佢）。
 
 NeoForge，成品喺 `build/libs/`：
 
@@ -90,7 +92,7 @@ Fabric，成品喺 `platforms/fabric/build/libs/`：
 (cd platforms/fabric && ./gradlew build)
 ```
 
-舊版本加 `-Pmc=<版本>`（`26.3`、`26.2`、`26.1.2`、`1.21.1`），成品喺 `build/<版本>/libs/`。點運作見 [versions/README.md](versions/README.md)：
+舊版本加 `-Pmc=<版本>`（`26.3`、`26.2`、`26.1.2`、`1.21.11`、`1.21.1`），成品喺 `build/<版本>/libs/`。點運作見 [versions/README.md](versions/README.md)：
 
 ```bash
 ./gradlew build -Pmc=26.2

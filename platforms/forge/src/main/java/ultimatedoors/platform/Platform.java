@@ -1,7 +1,7 @@
 package ultimatedoors.platform;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
@@ -39,7 +39,8 @@ public final class Platform
 	public record PackEntry(PackType type, RepositorySource source)
 	{}
 
-	public static final List<PackEntry> PACKS = new ArrayList<>();
+	/** The mods which add them are created at the same time. */
+	public static final List<PackEntry> PACKS = new CopyOnWriteArrayList<>();
 
 	public static boolean isModLoaded(String modId)
 	{

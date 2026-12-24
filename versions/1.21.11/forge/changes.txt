@@ -1,0 +1,14 @@
+# The layers of the blocks are not found from the textures
+regex UltimateDoorsForgeClient\.java$ ::: \t\tpublic Material\.Baked particleMaterial\( ::: \t\tpublic TextureAtlasSprite particleIcon(
+regex UltimateDoorsForgeClient\.java$ ::: delegate\.particleMaterial\( ::: delegate.particleIcon(
+regex UltimateDoorsForgeClient\.java$ ::: (?s)\n\t\t@Override\n\t\tpublic int materialFlags\(\).*?\n\t\t}\n ::: 
+regex UltimateDoorsForgeClient\.java$ ::: import net\.minecraft\.client\.resources\.model\.sprite\.Material; ::: import net.minecraft.client.renderer.ItemBlockRenderTypes;\nimport net.minecraft.client.renderer.chunk.ChunkSectionLayer;\nimport net.minecraft.client.renderer.texture.TextureAtlasSprite;
+regex UltimateDoorsForgeClient\.java$ ::: import net\.minecraftforge\.event\.TickEvent; ::: import net.minecraftforge.event.TickEvent;\nimport net.minecraftforge.eventbus.api.bus.BusGroup;\nimport net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+regex UltimateDoorsForgeClient\.java$ ::: import ultimatedoors\.client\.InPlaceDoorAnimator; ::: import ultimatedoors.client.InPlaceDoorAnimator;\nimport ultimatedoors.client.RenderLayers;
+regex UltimateDoorsForgeClient\.java$ ::: static void init\(\)\n\t\{ ::: static void init(BusGroup modBus)\n\t{\n\t\tFMLClientSetupEvent.getBus(modBus).addListener(event -> event.enqueueWork(() -> RenderLayers.register(ItemBlockRenderTypes::setRenderLayer)));
+regex UltimateDoorsForge\.java$ ::: UltimateDoorsForgeClient\.init\(\) ::: UltimateDoorsForgeClient.init(context.getModBusGroup())
+regex UltimateDoorsForgeClient\.java$ ::: List<BlockModelPart> parts, ModelData data\) ::: List<BlockModelPart> parts, ModelData data, ChunkSectionLayer layer)
+regex UltimateDoorsForgeClient\.java$ ::: collectParts\(random, parts, data\) ::: collectParts(random, parts, data, layer)
+regex platform/Platform\.java$ ::: return ModList\.isLoaded\(modId\); ::: return ModList.get() != null ? ModList.get().isLoaded(modId) : net.minecraftforge.fml.loading.LoadingModList.get().getModFileById(modId) != null;
+regex UltimateDoorsForgeClient\.java$ ::: (\t\t@Override\n)(\t\tpublic void collectParts\(RandomSource random, List<BlockModelPart> parts, ModelData data) ::: $1\t\tpublic java.util.Collection<ChunkSectionLayer> getRenderTypes(BlockState state, RandomSource random, ModelData data)\n\t\t{\n\t\t\treturn delegate.getRenderTypes(state, random, data);\n\t\t}\n\n\t\t@Override\n$2
+regex ultimatedoors\.forge\.mixins\.json$ ::: "NamespacedWrapperMixin" ::: "AxeItemMixin",\n    "NamespacedWrapperMixin"

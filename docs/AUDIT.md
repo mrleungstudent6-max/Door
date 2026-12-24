@@ -62,6 +62,7 @@ NeoForge 同 Forge 嘅 `mods.toml` 有六個 `[[mods]]`：`ultimatedoors`、`mal
 - 26.4 會靜靜忽略舊格式 loot table 條件，令 Malisis 嘅兩格門跌兩件：106 個 loot table 已轉換。
 - 銅製高門用斧頭刮蠟／刮鏽時會被相鄰方塊改返：改用唔更新鄰居嘅轉換。
 - Dramatic Doors：部分矮門用咗高門 class；紅石狀態冇變都會播聲；`toggleDoor` 會將底格寫成中格。
+- NeoForge 同 Forge 會同時建立幾個 mod，佢哋一齊寫入共用嘅登記表，間中會令遊戲開唔到（`ConcurrentModificationException`）：登記表已上鎖。模擬 5,000 次：之前 14 次出錯、7 次漏登記，之後 0 次。
 - 加入原版新木材 poplar 嘅動畫門、高門、矮門。
 
 ## 測試
@@ -93,11 +94,12 @@ Client 測試檢查 93,690 個 block state 同 625 件物品嘅 model、貼圖�
 | 26.3 | 三個 loader 35/35 | 93,690 個 state、625 件物品、0 個問題 | 三個 loader 通過 |
 | 26.2 | 三個 loader 34/34 | 90,362 個 state、601 件物品、0 個問題 | 三個 loader 通過 |
 | 26.1.2 | 三個 loader 34/34 | 90,362 個 state、601 件物品、0 個問題 | 三個 loader 通過 |
+| 1.21.11 | 三個 loader 34/34 | 90,362 個 state、601 件物品、0 個問題 | 三個 loader 通過 |
 | 1.21.1 | 三個 loader 33/33 | 87,026 個 state、576 件物品、0 個問題 | 三個 loader 通過 |
 | 26.1、26.1.1 | 冇跑 | 冇跑 | 用同一個 26.1 jar，三個 loader 通過 |
 
 26.2 或之前少一項，係原版 poplar 門（嗰陣未有）。1.21.1 嘅遊戲冇新版嘅 test 資料，所以測試改用嗰陣嘅 GameTest API 登記。
 
-1.21.1 要自己指定方塊嘅 render layer（之後嘅版本由貼圖自動判斷），client 測試會檢查冇方塊用咗唔透明嗰層。
+1.21.11 或之前要自己指定方塊嘅 render layer（之後嘅版本由貼圖自動判斷），client 測試會檢查冇方塊用咗唔透明嗰層。
 
 **未測試**：多人連線下真人遊玩、真實舊世界升級、任何第三方 mod（包括 shader／Sodium 類渲染 mod）、音效實際播放。

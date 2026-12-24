@@ -1,0 +1,104 @@
+regex \.mixins\.json$ ::: JAVA_25 ::: JAVA_21
+regex \.java$ ::: \.sendOverlayMessage\((.*)\); ::: .displayClientMessage($1, true);
+regex WeatheringDoorBlock\.java$ ::: this\.weatherState\.next\(\) ::: WeatheringCopper.WeatherState.values()[Math.min(this.weatherState.ordinal() + 1, 3)]
+regex AnyDoorBehavior\.java$ ::: (?s)\t@Override\n\tpublic Set<MemoryModuleType<\?>> getRequiredMemories.*?\n\t}\n\n ::: 
+regex AnyDoorBehavior\.java$ ::: ^import (java\.util\.Set|java\.util\.stream\.Collectors|.*MemoryModuleType);\n ::: 
+regex BigDoorRecipe\.java$ ::: (?s)\n\tpublic static final RecipeSerializer<BigDoorRecipe> SERIALIZER.*?private final CraftingBookCategory category;\n ::: \n\tpublic static final RecipeSerializer<BigDoorRecipe> SERIALIZER = new RecipeSerializer<>()\n\t{\n\t\t@Override\n\t\tpublic MapCodec<BigDoorRecipe> codec()\n\t\t{\n\t\t\treturn CODEC;\n\t\t}\n\n\t\t@Override\n\t\tpublic StreamCodec<RegistryFriendlyByteBuf, BigDoorRecipe> streamCodec()\n\t\t{\n\t\t\treturn STREAM_CODEC;\n\t\t}\n\t};\n\n
+regex BigDoorRecipe\.java$ ::: this\.category = category; ::: super(category);
+regex BigDoorRecipe\.java$ ::: assemble\(CraftingInput input\) ::: assemble(CraftingInput input, net.minecraft.core.HolderLookup.Provider registries)
+regex BigDoorRecipe\.java$ ::: result\.create\(\) ::: result.copy()
+regex BigDoorRecipe\.java$ ::: ^import .*ItemStackTemplate;\n ::: 
+regex BigDoorRecipe\.java$ ::: ItemStackTemplate ::: ItemStack
+regex BigDoorRecipe\.java$ ::: (?s)\t@Override\n\tpublic CraftingBookCategory category\(\).*?\n\t}\n\n ::: 
+regex MalisisDoorsJeiPlugin\.java$ ::: ^import .*(ItemStackTemplate|\.Recipe);\n ::: 
+regex MalisisDoorsJeiPlugin\.java$ ::: new ShapelessRecipe\([^"]*?CraftingBookCategory\.REDSTONE, ""\),\s*new ItemStackTemplate\(example\.result\(\)\.getItem\(\)\) ::: new ShapelessRecipe("", CraftingBookCategory.REDSTONE, example.result()
+
+# ---- Models
+regex \.java$ ::: import net\.minecraft\.client\.resources\.model\.geometry\.BakedQuad; ::: import net.minecraft.client.renderer.block.model.BakedQuad;
+regex \.java$ ::: import net\.minecraft\.client\.renderer\.block\.dispatch\.BlockStateModel; ::: import net.minecraft.client.renderer.block.model.BlockStateModel;
+regex \.java$ ::: import net\.minecraft\.client\.renderer\.block\.dispatch\.BlockStateModelPart; ::: import net.minecraft.client.renderer.block.model.BlockModelPart;
+regex \.java$ ::: \bBlockStateModelPart\b ::: BlockModelPart
+regex \.java$ ::: import net\.minecraft\.client\.renderer\.block\.BlockAndTintGetter; ::: import net.minecraft.world.level.BlockAndTintGetter;
+regex \.java$ ::: import net\.minecraft\.client\.renderer\.state\.level\. ::: import net.minecraft.client.renderer.state.
+regex \.java$ ::: LevelRenderer\.getLightCoords\( ::: LevelRenderer.getLightColor(
+regex \.java$ ::: import net\.minecraft\.util\.LightCoordsUtil; ::: import net.minecraft.client.renderer.LightTexture;
+regex \.java$ ::: LightCoordsUtil\.FULL_BRIGHT ::: LightTexture.FULL_BRIGHT
+regex \.java$ ::: quad\.materialInfo\(\)\. ::: quad.
+regex GarageDoorAnimator\.java$ ::: withVertices\(quad, positions, uvs\) ::: withVertices(quad, positions, uvs, quad.sprite())
+regex RenderUtils\.java$ ::: import net\.minecraft\.client\.color\.block\.BlockTintSource;\n ::: 
+regex RenderUtils\.java$ ::: import com\.mojang\.blaze3d\.vertex\.QuadInstance;\n ::: 
+regex RenderUtils\.java$ ::: import net\.minecraft\.client\.resources\.model\.sprite\.SpriteId; ::: import net.minecraft.client.resources.model.Material;
+regex RenderUtils\.java$ ::: new SpriteId\( ::: new Material(
+regex RenderUtils\.java$ ::: import net\.minecraft\.world\.level\.BlockAndLightGetter;\n ::: 
+regex RenderUtils\.java$ ::: import net\.minecraft\.world\.level\.BlockAndTintGetter;\n ::: 
+regex RenderUtils\.java$ ::: import net\.minecraft\.world\.level\.BlockGetter; ::: import net.minecraft.world.level.BlockAndTintGetter;\nimport net.minecraft.world.level.BlockGetter;
+regex RenderUtils\.java$ ::: @Nullable BlockAndLightGetter ::: @Nullable BlockAndTintGetter
+regex RenderUtils\.java$ ::: getModelManager\(\)\.getBlockStateModelSet\(\)\.get\( ::: getModelManager().getBlockModelShaper().getBlockModel(
+regex RenderUtils\.java$ ::: particleMaterial\(\)\.sprite\(\) ::: particleIcon()
+regex RenderUtils\.java$ ::: RenderTypes\.entityCutout\( ::: RenderTypes.entityCutoutNoCull(
+regex RenderUtils\.java$ ::: blockAtlasType\(alpha < 1\) ::: blockAtlasType(alpha < 1 || state != null && ultimatedoors.client.RenderLayers.isTranslucent(state.getBlock()))
+in RenderUtils.java
+<<<<
+		QuadInstance instance = new QuadInstance();
+		instance.setLightCoords(light);
+		instance.setOverlayCoords(overlay);
+		for (BakedQuad quad : quads)
+====
+		for (BakedQuad quad : quads)
+>>>>
+in RenderUtils.java
+<<<<
+			int color = quad.isTinted() && state != null ? getTint(state, level, pos, quad.tintIndex()) : 0xFFFFFFFF;
+			instance.setColor(ARGB.color(Math.round(alpha * 255), color));
+			consumer.putBakedQuad(pose, quad, instance);
+====
+			putQuad(pose, consumer, quad, state, level, pos, light, overlay, alpha);
+>>>>
+in RenderUtils.java
+<<<<
+		QuadInstance instance = new QuadInstance();
+		instance.setColor(color);
+		instance.setLightCoords(light);
+		instance.setOverlayCoords(overlay);
+		consumer.putBakedQuad(pose, quad, instance);
+====
+		consumer.putBulkData(pose, quad, ARGB.redFloat(color), ARGB.greenFloat(color), ARGB.blueFloat(color), ARGB.alphaFloat(color), light, overlay);
+>>>>
+in RenderUtils.java
+<<<<
+		BlockTintSource source = Minecraft.getInstance().getBlockColors().getTintSource(state, tintIndex);
+		if (source == null)
+			return 0xFFFFFFFF;
+		int color = level instanceof BlockAndTintGetter tintLevel && pos != null ? source.colorInWorld(state, tintLevel, pos) : source.color(state);
+		return 0xFF000000 | color;
+====
+		return 0xFF000000 | Minecraft.getInstance().getBlockColors().getColor(state, level instanceof BlockAndTintGetter tintLevel ? tintLevel : null, pos, tintIndex);
+>>>>
+regex RenderUtils\.java$ ::: (?s)\t\tBakedQuad\.MaterialInfo material = .*?material\); ::: \t\treturn ClientPlatform.withVertices(quad, new Vector3fc[] { quad.position(0), quad.position(1), quad.position(2), quad.position(3) }, uvs, sprite);
+
+# ---- Items and screens
+regex \.java$ ::: SpecialModelRenderer\.Unbaked<(\?|ItemStack)> ::: SpecialModelRenderer.Unbaked
+regex MalisisItemSpecialRenderer\.java$ ::: submit\(@Nullable ItemStack stack, PoseStack ::: submit(@Nullable ItemStack stack, net.minecraft.world.item.ItemDisplayContext context, PoseStack
+regex DoorFactoryScreen\.java$ ::: GuiGraphicsExtractor ::: GuiGraphics
+regex DoorFactoryScreen\.java$ ::: super\(menu, playerInventory, title, 204, 226\); ::: super(menu, playerInventory, title);\n\t\timageWidth = 204;\n\t\timageHeight = 226;
+in DoorFactoryScreen.java
+<<<<
+	public void extractBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+	{
+		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+====
+	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick)
+	{
+		super.render(graphics, mouseX, mouseY, partialTick);
+		renderTooltip(graphics, mouseX, mouseY);
+	}
+
+	@Override
+	protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY)
+	{
+>>>>
+regex DoorFactoryScreen\.java$ ::: extractLabels ::: renderLabels
+regex DoorFactoryScreen\.java$ ::: graphics\.text\( ::: graphics.drawString(
+regex DoorFactoryScreen\.java$ ::: graphics\.centeredText\( ::: graphics.drawCenteredString(
+
+# ---- Fuels, which the mod loaders ask for
