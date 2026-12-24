@@ -1,0 +1,55 @@
+# The sound of a block with its position is a method of Block, which hides the one of the interface
+regex platform/MultiBlockPartExtension\.java$ ::: (?s)\t@Override\n\tdefault SoundType getSoundType.*?\n\t}\n ::: 
+in MultiBlockPartBlock.java
+<<<<
+	@Override
+	public boolean canPlaceLiquid(@Nullable LivingEntity entity, BlockGetter level, BlockPos pos, BlockState state, net.minecraft.world.level.material.Fluid fluid)
+====
+	@Override
+	public net.minecraft.world.level.block.SoundType getSoundType(BlockState state, net.minecraft.world.level.LevelReader level, BlockPos pos, @Nullable Entity entity)
+	{
+		BlockPos origin = getControllerPos(level, pos);
+		return origin != null ? level.getBlockState(origin).getSoundType(level, origin, entity) : super.getSoundType(state, level, pos, entity);
+	}
+
+	@Override
+	public boolean canPlaceLiquid(@Nullable LivingEntity entity, BlockGetter level, BlockPos pos, BlockState state, net.minecraft.world.level.material.Fluid fluid)
+>>>>
+
+# The models did not know their position : the data of the model says that it's hidden
+in UltimateDoorsForgeClient.java
+<<<<
+		@Override
+		public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts)
+		{
+			if (!InPlaceDoorAnimator.isHidden(state, pos))
+				delegate.collectParts(level, pos, state, random, parts);
+		}
+====
+		private static final ModelProperty<Boolean> HIDDEN = new ModelProperty<>();
+		private static final ModelData HIDDEN_DATA = ModelData.builder().with(HIDDEN, true).build();
+
+		@Override
+		public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData data)
+		{
+			return InPlaceDoorAnimator.isHidden(state, pos) ? HIDDEN_DATA : delegate.getModelData(level, pos, state, data);
+		}
+
+		@Override
+		public void collectParts(RandomSource random, List<BlockStateModelPart> parts, ModelData data)
+		{
+			if (!data.has(HIDDEN))
+				delegate.collectParts(random, parts, data);
+		}
+>>>>
+in UltimateDoorsForgeClient.java
+<<<<
+		public Material.Baked particleMaterial(BlockAndTintGetter level, BlockPos pos, BlockState state)
+		{
+			return delegate.particleMaterial(level, pos, state);
+====
+		public Material.Baked particleMaterial(ModelData data)
+		{
+			return delegate.particleMaterial(data);
+>>>>
+regex UltimateDoorsForgeClient\.java$ ::: ^package ultimatedoors\.forge; ::: package ultimatedoors.forge;\n\nimport net.minecraftforge.client.model.data.ModelData;\nimport net.minecraftforge.client.model.data.ModelProperty;

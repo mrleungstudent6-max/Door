@@ -1,6 +1,8 @@
 // Shared by platforms/forge and platforms/fabric: they compile the same modules as the NeoForge build (the root project), each with its
 // own platform folder.
 
+apply from: "$projectDir/../../gradle/versions.gradle"
+
 def root = file("$projectDir/../..")
 def moduleDirs = ['common', 'libraries/malisis_core', 'modules/macaws_doors', 'modules/malisis_doors', 'modules/dramatic_doors',
                   'modules/door_knocking', 'integrations', 'platforms/vanilla', "platforms/$loader"].collect { "$root/$it" }
@@ -9,15 +11,15 @@ def resourceDirs = moduleDirs.collectMany { ["$it/src/main/resources", "$it/src/
 def rootProperties = new Properties()
 file("$root/gradle.properties").withInputStream { rootProperties.load(it) }
 
-version = "${minecraft_version}-${rootProperties.mod_version}"
+version = "${findProperty("jar_minecraft_version") ?: minecraft_version}-${rootProperties.mod_version}"
 group = rootProperties.mod_group_id
 base.archivesName = "UltimateDoors-${archive_loader_name}"
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.toolchain.languageVersion = JavaLanguageVersion.of((findProperty("java_version") ?: 25) as int)
 
 // The recipes made for NeoForge have its conditions: they are written the way of the other loader.
 abstract class PrepareData extends DefaultTask {
     @InputFiles @PathSensitive(PathSensitivity.RELATIVE) abstract ConfigurableFileCollection getSources()
-    @InputFile @PathSensitive(PathSensitivity.NONE) abstract RegularFileProperty getBlockTransforms()
+    @InputFile @Optional @PathSensitive(PathSensitivity.NONE) abstract RegularFileProperty getBlockTransforms()
     @Input abstract Property<String> getLoader()
     @OutputDirectory abstract DirectoryProperty getOutput()
 
@@ -44,11 +46,13 @@ abstract class PrepareData extends DefaultTask {
         def tags = new TreeMap<String, Map>()
         sources.asFileTree.visit { details ->
             if (details.directory) return
+            // the assembled sources of another version have more folders
+            def path = details.path.replaceFirst('^(tags-[^/]*/)?data/', '')
             def json = new groovy.json.JsonSlurper().parse(details.file, 'UTF-8')
-            if (details.path ==~ '[^/]*/tags/.*') {
+            if (path ==~ '[^/]*/tags/.*') {
                 // Several modules add blocks to the same tags: the files are merged.
                 if (json.replace) throw new GradleException("${details.file} replaces a tag")
-                tags.computeIfAbsent(details.path) { [replace: false, values: new LinkedHashSet()] }.values.addAll(json.values)
+                tags.computeIfAbsent(path) { [replace: false, values: new LinkedHashSet()] }.values.addAll(json.values)
                 return
             }
             def conditions = json.remove('neoforge:conditions')?.collect { convert(it) }
@@ -56,12 +60,12 @@ abstract class PrepareData extends DefaultTask {
                 if (loader.get() == 'fabric') json['fabric:load_conditions'] = conditions
                 else json['forge:condition'] = conditions.size() == 1 ? conditions[0] : [type: 'forge:and', values: conditions]
             }
-            def file = new File(out, "data/${details.path}")
-            if (file.exists()) throw new GradleException("Two files ${details.path}")
+            def file = new File(out, "data/$path")
+            if (file.exists()) throw new GradleException("Two files $path")
             PrepareData.writeJson(file, json)
         }
-        tags.each { path, json -> PrepareData.writeJson(new File(out, "data/$path"), json) }
-        PrepareData.writeJson(new File(out, 'ultimatedoors/block_transforms.json'), new groovy.json.JsonSlurper().parse(blockTransforms.get().asFile, 'UTF-8'))
+        tags.each { name, json -> PrepareData.writeJson(new File(out, "data/$name"), json) }
+        if (blockTransforms.present) PrepareData.writeJson(new File(out, 'ultimatedoors/block_transforms.json'), new groovy.json.JsonSlurper().parse(blockTransforms.get().asFile, 'UTF-8'))
     }
 }
 
@@ -71,9 +75,21 @@ sourceSets.main {
     resources.exclude '.cache/', 'data/**'
 }
 
+// Another version of Minecraft: the sources are assembled first.
+if (oldVersion) {
+    def names = moduleDirs.collect { it.substring("$root/".length()) }
+    def baseDirs = names.collectMany { ["$it/src/main/java", "$it/src/main/resources", "$it/src/generated/resources"] }
+    def assembled = assembleVersion('assembleMain', baseDirs, ['common', 'vanilla', loader])
+    sourceSets.main.java.srcDirs = [assembled]
+    sourceSets.main.resources.srcDirs = [assembled]
+    sourceSets.main.resources.exclude '**/*.java', 'tags-*/**'
+    assembleVersion('assembleTests', ['tests/common/java', 'tests/common/resources', "tests/$loader/java"] + (loader == 'fabric' ? ['tests/fabric/resources'] : []), ['tests-common', "tests-$loader"])
+}
+
 def prepareData = tasks.register('prepareData', PrepareData) {
-    resourceDirs.each { dir -> sources.from(fileTree("$dir/data") { include '**/*.json' }) }
-    blockTransforms = file("$root/platforms/neoforge/src/main/resources/data/neoforge/data_maps/block_transformer/block_transform_appenders.json")
+    if (oldVersion) sources.from(tasks.named('assembleMain').map { it.output.asFileTree.matching { include 'data/**/*.json', 'tags-*/data/**/*.json' } })
+    else resourceDirs.each { dir -> sources.from(fileTree("$dir/data") { include '**/*.json' }) }
+    if (!project.hasProperty('no_block_transformers')) blockTransforms = file("$root/platforms/neoforge/src/main/resources/data/neoforge/data_maps/block_transformer/block_transform_appenders.json")
     loader = project.property('loader')
     output = layout.buildDirectory.dir('preparedData')
 }

@@ -3,8 +3,8 @@ plugins {
     id 'java'
 }
 
-ext.versions = ['fabric_loader_version', 'fabric_api_version'].collectEntries { [it, project.property(it)] }
 apply from: '../../gradle/other-loaders.gradle'
+ext.versions = ['fabric_loader_version', 'fabric_api_min_version', 'fabric_minecraft_version_range'].collectEntries { [it, project.property(it)] }
 
 repositories {
     maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
@@ -25,8 +25,14 @@ sourceSets {
     }
 }
 
+if (oldVersion) {
+    sourceSets.gametest.java.srcDirs = [tasks.named('assembleTests')]
+    sourceSets.gametest.resources.srcDirs = [tasks.named('assembleTests')]
+    sourceSets.gametest.resources.exclude '**/*.java', 'tags-*/**'
+}
+
 loom {
-    accessWidenerPath = file('src/main/resources/ultimatedoors.accesswidener')
+    accessWidenerPath = versionedFile('platforms/fabric/src/main/resources', 'fabric', 'ultimatedoors.accesswidener')
 
     mods {
         ultimatedoors { sourceSet sourceSets.main }
@@ -34,13 +40,13 @@ loom {
     }
 
     runs {
-        client { runDir = 'runs/client' }
-        server { runDir = 'runs/server' }
+        client { runDir = "$runsDir/client" }
+        server { runDir = "$runsDir/server" }
         gameTestServer {
             server()
             source sourceSets.gametest
             property 'fabric-api.gametest'
-            runDir = 'runs/gametest'
+            runDir = "$runsDir/gametest"
         }
         clientTest {
             client()
@@ -48,7 +54,7 @@ loom {
             property 'ultimatedoors.clientTest', 'true'
             property 'ultimatedoors.firstRow', findProperty('firstRow') ?: '0'
             programArgs '--quickPlaySingleplayer', 'test', '--width', '1280', '--height', '720'
-            runDir = 'runs/clienttest'
+            runDir = "$runsDir/clienttest"
         }
     }
 }

@@ -2,13 +2,26 @@
 
 **Decorative, Animated, Tall & Interactive Doors.** 一個 jar，四個門 mod，互相配合。
 
-| Mod loader | Minecraft | 需要 | 下載 |
+| Minecraft | NeoForge | Forge | Fabric |
 |---|---|---|---|
-| **NeoForge** | 26.4、26.4.1 | NeoForge 26.4.0.34-beta 或以上 | [`UltimateDoors-NeoForge-26.4-1.0.0.jar`](release/UltimateDoors-NeoForge-26.4-1.0.0.jar) |
-| **Forge** | 26.4.1 | Forge 68.0.1 或以上 | [`UltimateDoors-Forge-26.4.1-1.0.0.jar`](release/UltimateDoors-Forge-26.4.1-1.0.0.jar) |
-| **Fabric** | 26.4.1 | Fabric Loader 0.20.1 或以上，**同埋 [Fabric API](https://modrinth.com/mod/fabric-api) 0.170.1+26.4.1 或以上** | [`UltimateDoors-Fabric-26.4.1-1.0.0.jar`](release/UltimateDoors-Fabric-26.4.1-1.0.0.jar) |
+| **26.4.1** | [下載](release/UltimateDoors-NeoForge-26.4-1.0.0.jar) | [下載](release/UltimateDoors-Forge-26.4.1-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-26.4.1-1.0.0.jar) |
+| **26.4** | [下載](release/UltimateDoors-NeoForge-26.4-1.0.0.jar) | — | — |
+| **26.3** | [下載](release/UltimateDoors-NeoForge-26.3-1.0.0.jar) | [下載](release/UltimateDoors-Forge-26.3-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-26.3-1.0.0.jar) |
+| **26.2** | [下載](release/UltimateDoors-NeoForge-26.2-1.0.0.jar) | [下載](release/UltimateDoors-Forge-26.2-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-26.2-1.0.0.jar) |
+| **26.1、26.1.1、26.1.2** | [下載](release/UltimateDoors-NeoForge-26.1-1.0.0.jar) | [下載](release/UltimateDoors-Forge-26.1-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-26.1-1.0.0.jar) |
 
-全部都要 Java 25。揀啱你個 mod loader 嗰個 jar，唔好幾個一齊放。
+最低版本：
+
+| Minecraft | NeoForge | Forge | Fabric API |
+|---|---|---|---|
+| 26.4.x | 26.4.0.34-beta | 68.0.1 | 0.170.1+26.4.1 |
+| 26.3 | 任何 26.3 版（用 26.3.0.119 測試） | 66（用 66.1.13 測試） | 0.170.0+26.3 |
+| 26.2 | 任何 26.2 版（用 26.2.0.95 測試） | 65（用 65.1.10 測試） | 0.161.2+26.2 |
+| 26.1.x | 任何 26.1 版（用 26.1.0.19-beta、26.1.1.15-beta、26.1.2.130 測試） | 62（用 62.0.9、63.0.2、64.1.8 測試） | 0.145.1+26.1 |
+
+Fabric 要 Fabric Loader 0.20.1 或以上，**同埋 [Fabric API](https://modrinth.com/mod/fabric-api)**。
+
+全部都要 Java 25。揀啱你個 Minecraft 版本同 mod loader 嗰個 jar，唔好幾個一齊放。
 
 將個 jar 放入 `mods/`，client 同 server 都要裝。**唔好同原版 Macaw's Doors、Malisis Doors Revived、Malisis Core Revived、Dramatic Doors、Door Knocking 一齊裝**：mod ID 相同，會衝突。
 
@@ -16,7 +29,7 @@
 
 ## 有咩功能
 
-- **Macaw's Doors**（300 種方塊）：所有木材、Shoji、Metal、Jail、Modern、穀倉門、車庫捲閘、吊閘。
+- **Macaw's Doors**（26.3 或以上有 300 種方塊）：所有木材、Shoji、Metal、Jail、Modern、穀倉門、車庫捲閘、吊閘。
 - **Malisis Doors**：有動畫嘅原版門／活板門／柵欄門、滑門、車庫門、工廠門、實驗室門、監獄門、Saloon、Hi-tech、3×3 大門、Forcefield、Door Factory。
 - **Dramatic Doors**：三格高門同一格矮門，包括 Macaw 門嘅高門版本。
 - **Door Knocking**：生存模式空手左擊就會敲門。
@@ -43,7 +56,8 @@
 
 ## 已知限制
 
-- **Forge 版冇 JEI、REI、Jade、WTHIT 支援**：製作時搵唔到佢哋嘅 Forge 26.4.1 版本。
+- **26.2 同 26.1.x 冇 poplar 門**，因為嗰啲版本未有呢種木。Chevron 圖樣原本要用 poplar 門整，喺呢啲版本改用銅門。
+- **Forge 版冇 JEI、REI、Jade、WTHIT 支援。**
 - Fabric 上四個 mod 顯示為一個 mod（Ultimate Doors），但保留原本嘅 mod ID，其他 mod 仍然搵得到。
 - **Macaw's Doors 26.3 嘅 source code 冇公開。** 公開 repo 只到 1.20.4 Forge。呢度嘅 Java code 係由公開嘅 1.20.4 source 重新移植到 26.4，並用官方 MIT 授權嘅 26.3 jar（1.1.5）嘅資源檔同註冊表核對；**並非使用 26.3 source**。
 - Dramatic Doors 嘅 Create、FramedBlocks、Quark、AutomaticDoors 專用功能已移除（需要嗰啲 mod 嘅 26.4 API）。
@@ -71,6 +85,12 @@ Fabric，成品喺 `platforms/fabric/build/libs/`：
 
 ```bash
 (cd platforms/fabric && ./gradlew build)
+```
+
+舊版本加 `-Pmc=<版本>`（`26.3`、`26.2`、`26.1.2`），成品喺 `build/<版本>/libs/`。點運作見 [versions/README.md](versions/README.md)：
+
+```bash
+./gradlew build -Pmc=26.2
 ```
 
 自動測試，三個 loader 跑同一套：

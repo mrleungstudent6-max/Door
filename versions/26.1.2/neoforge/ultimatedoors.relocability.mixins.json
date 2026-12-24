@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "ultimatedoors.neoforge.mixin",
+  "plugin": "ultimatedoors.neoforge.RelocabilityMixinPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "TallDoorBlockMixin"
+  ]
+}

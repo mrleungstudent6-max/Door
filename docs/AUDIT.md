@@ -84,4 +84,17 @@ Client 測試檢查 93,690 個 block state 同 625 件物品嘅 model、貼圖�
 
 正式 jar 亦放入過真正嘅 server：NeoForge 26.4.0.34-beta、NeoForge 26.4.1.5-beta、Forge 26.4.1-68.0.1、Fabric 26.4.1（Loader 0.20.1）。開機、放門、重開，門全部保留。Client 測試用開發環境跑，唔係用正式 launcher。
 
+### 舊版本
+
+`versions/` 由 26.4 嘅 code 推出舊版本，每個版本 × 每個 loader 都重新跑過以上測試：
+
+| Minecraft | 遊戲內測試 | Client 測試 | 正式 server（開機、放門、重開） |
+|---|---|---|---|
+| 26.3 | 三個 loader 35/35 | 93,690 個 state、625 件物品、0 個問題 | 三個 loader 通過 |
+| 26.2 | 三個 loader 34/34 | 90,362 個 state、601 件物品、0 個問題 | 三個 loader 通過 |
+| 26.1.2 | 三個 loader 34/34 | 90,362 個 state、601 件物品、0 個問題 | 三個 loader 通過 |
+| 26.1、26.1.1 | 冇跑 | 冇跑 | 用同一個 26.1 jar，三個 loader 通過 |
+
+26.2 或之前少一項，係原版 poplar 門（嗰陣未有）。
+
 **未測試**：多人連線下真人遊玩、真實舊世界升級、任何第三方 mod（包括 shader／Sodium 類渲染 mod）、音效實際播放。

@@ -1,0 +1,5 @@
+regex DoorTests\.java$ ::: \bEntityTypes\b ::: EntityType
+regex ClientTest\.java$ ::: minecraft\.gui\.hud\.toggle\(\); ::: minecraft.options.hideGui = true;
+regex ClientTest\.java$ ::: minecraft\.gui\.screen\(\) ::: minecraft.screen
+regex ClientTest\.java$ ::: minecraft\.gui\.setScreen\( ::: minecraft.setScreen(
+regex ClientTest\.java$ ::: minecraft\.gameRenderer\.mainRenderTarget\(\) ::: minecraft.getMainRenderTarget()

@@ -1,0 +1,3 @@
+regex UltimateDoorsNeoForge\.java$ ::: ModConfig\.Type\.SYNCED ::: ModConfig.Type.SERVER
+regex platform/Platform\.java$ ::: writeClientSideData\(ServerPlayer player, ::: writeClientSideData(
+regex UltimateDoorsNeoForgeClient\.java$ ::: addHitEffects\(BlockState state, Level level, BlockPos pos, Direction face, ::: addHitEffects(BlockState state, Level level, net.minecraft.world.phys.HitResult target,

@@ -1,0 +1,14 @@
+# NeoForge 26.1 and 26.1.1 don't have BlockRelocability : a mixin adds the method if the class exists
+regex platform/TallDoorExtension\.java$ ::: (?s)\n\t@Override\n\tdefault BlockRelocability getRelocability.*?\n\t}\n ::: 
+regex platform/TallDoorExtension\.java$ ::: ^import .*BlockRelocability;\n ::: 
+in neoforge.mods.toml
+<<<<
+[[mixins]]
+config = "ultimatedoors.mixins.json"
+====
+[[mixins]]
+config = "ultimatedoors.mixins.json"
+
+[[mixins]]
+config = "ultimatedoors.relocability.mixins.json"
+>>>>

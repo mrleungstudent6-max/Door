@@ -1,0 +1,31 @@
+in UltimateDoorsFabric.java
+<<<<
+		BuiltInRegistries.BLOCK.forEach(block -> {
+====
+		BuiltInRegistries.BLOCK.forEach(block -> {
+			net.minecraft.world.level.block.Block waxed = ultimatedoors.vanilla.CopperDoors.getWaxed(block);
+			net.minecraft.world.level.block.Block previous = ultimatedoors.vanilla.CopperDoors.getPrevious(block);
+			if (waxed != null)
+				net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerWaxable(block, waxed);
+			if (previous != null)
+				net.fabricmc.fabric.api.registry.OxidizableBlocksRegistry.registerNextStage(previous, block);
+>>>>
+
+# The sound of a block which is being broken
+delete ultimatedoors/fabric/mixin/ClientLevelMixin\.java$
+regex ultimatedoors\.fabric\.mixins\.json$ ::: "ClientLevelMixin",\s* ::: 
+in MultiPlayerGameModeMixin.java
+<<<<
+public class MultiPlayerGameModeMixin
+{
+====
+public class MultiPlayerGameModeMixin
+{
+	@com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation(method = "continueDestroyBlock", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getSoundType()Lnet/minecraft/world/level/block/SoundType;"))
+	private net.minecraft.world.level.block.SoundType ultimatedoors$useController(net.minecraft.world.level.block.state.BlockState state, com.llamalad7.mixinextras.injector.wrapoperation.Operation<net.minecraft.world.level.block.SoundType> original, @Local(argsOnly = true) net.minecraft.core.BlockPos pos)
+	{
+		net.minecraft.client.multiplayer.ClientLevel level = net.minecraft.client.Minecraft.getInstance().level;
+		return original.call(ultimatedoors.fabric.MultiBlockParts.getController(level, pos, state));
+	}
+
+>>>>

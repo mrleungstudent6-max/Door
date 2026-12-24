@@ -1,0 +1,81 @@
+# No poplar
+drop-ids poplar
+# The chevron print was made with a poplar door
+regex recipe/print_chevron\.json$ ::: minecraft:poplar_door ::: minecraft:copper_door
+regex ModBlocks\.java$ ::: ^\t\tvanilla(Door|TrapDoor|FenceGate)\("poplar".*\n ::: 
+regex BlockInit\.java$ ::: ^\tpublic static final .*"poplar_.*\n ::: 
+regex TabInit\.java$ ::: "poplar_\w+",? ? ::: 
+regex DDRegistry\.java$ ::: ^.*Blocks\.POPLAR_DOOR.*\n ::: 
+regex (DDContent|DoorTests)\.java$ ::: "(minecraft:poplar_door|poplar)", ? ::: 
+
+old-loot-tables
+old-recipe-triggers
+in DDGeneratedData.java
+<<<<
+		String condition = tall ? "\"condition\":{\"type\":\"minecraft:match_block\",\"blocks\":\"" + id + "\",\"state\":{\"third\":\"lower\"}}," : "";
+====
+		String condition = tall ? "\"conditions\":[{\"condition\":\"minecraft:block_state_property\",\"block\":\"" + id + "\",\"properties\":{\"third\":\"lower\"}}]," : "";
+>>>>
+regex DDGeneratedData\.java$ ::: \\"condition\\":\{\\"type\\":\\"minecraft:survives_explosion\\"\} ::: \\"conditions\\":[{\\"condition\\":\\"minecraft:survives_explosion\\"}]
+
+in DDGeneratedData.java
+<<<<
+				files.put(id("advancement/recipes/redstone/" + recipe), advancement);
+====
+				JsonObject conditions = advancement.getAsJsonObject("criteria").getAsJsonObject("has_the_recipe").getAsJsonObject("conditions");
+				conditions.add("recipe", conditions.remove("recipes"));
+				files.put(id("advancement/recipes/redstone/" + recipe), advancement);
+>>>>
+
+# Fuels were a list made by the game, see Fuels
+regex (FuelItemBlock|ToolTip|DDRegistry)\.java$ ::: ^import .*ContextIntProviders;\n ::: 
+regex FuelItemBlock\.java$ ::: super\(block, properties\.cookingFuel\(.*\)\); ::: super(block, properties);\n\t\tultimatedoors.registry.Fuels.add(this, 300);
+regex ToolTip\.java$ ::: super\(properties\.cookingFuel\(.*\)\); ::: super(properties);\n\t\tultimatedoors.registry.Fuels.add(this, 300);
+in DDRegistry.java
+<<<<
+			if (type == BlockSetType.OAK || type == BlockSetType.CHERRY || type == BlockSetType.BAMBOO) {
+				properties.cookingFuel(tall ? ContextIntProviders.COOKING_TIME_WOOD_BLOCKS : ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL);
+			}
+			DOOR_ITEMS.add(new Pair<String, Item>(pair.getA(), new BlockItem(pair.getB(), properties)));
+====
+			Item item = new BlockItem(pair.getB(), properties);
+			if (type == BlockSetType.OAK || type == BlockSetType.CHERRY || type == BlockSetType.BAMBOO) {
+				ultimatedoors.registry.Fuels.add(item, tall ? 300 : 100);
+			}
+			DOOR_ITEMS.add(new Pair<String, Item>(pair.getA(), item));
+>>>>
+regex ultimatedoors\.mixins\.json$ ::: "FenceGateBlockAccessor", ::: "FenceGateBlockAccessor",\n    "FuelValuesMixin",
+
+# Pistons
+regex \.java$ ::: PushReaction\.POPPED ::: PushReaction.DESTROY
+regex \.java$ ::: PushReaction\.IMMOVEABLE ::: PushReaction.BLOCK
+regex \.java$ ::: PushReaction\.PUSH_PULL ::: PushReaction.NORMAL
+
+# Axes were not block transformers
+delete ^data/neoforge/data_maps/block_transformer/
+delete BlockTransformerMixin\.java$
+regex vanilla\.mixins\.json$ ::: "BlockTransformerMixin",\s* ::: 
+regex DoorAppearance\.java$ ::: ^import .*BlockTransformers?;\n ::: 
+in DoorAppearance.java
+<<<<
+			Holder<BlockTransformer> transformer = stack.get(DataComponents.BLOCK_TRANSFORMER);
+			return transformer != null && transformer.is(BlockTransformers.AXE)
+====
+			return stack.is(net.minecraft.tags.ItemTags.AXES)
+>>>>
+
+# Codecs of the blocks
+regex DoorFactoryBlock\.java$ ::: ^\tpublic DoorFactoryBlock\(Properties ::: \t@Override\n\tprotected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec()\n\t{\n\t\treturn simpleCodec(DoorFactoryBlock::new);\n\t}\n\n\tpublic DoorFactoryBlock(Properties
+regex PlayerSensorBlock\.java$ ::: ^\tpublic PlayerSensorBlock\(Properties ::: \t@Override\n\tprotected com.mojang.serialization.MapCodec<? extends DirectionalBlock> codec()\n\t{\n\t\treturn simpleCodec(PlayerSensorBlock::new);\n\t}\n\n\tpublic PlayerSensorBlock(Properties
+
+# Packs
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: ^import .*PackMetadataResources;\n ::: 
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: PackMetadataResources openMetadata ::: PackResources openPrimary
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: Stream<PackResources> openResources ::: PackResources openFull
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: return Stream\.of\((.*)\); ::: return $1;
+
+# Rendering
+regex \.java$ ::: poseStack\.rotate\( ::: poseStack.mulPose(
+regex platform/ClientPlatform\.java$ ::: info\.itemGlintRenderType\(\), info\.itemGlintSpecialRenderType\(\),  ::: 
+regex platform/ClientPlatform\.java$ ::: info\.shadeDirectionOverride\(\) ::: info.shade()
+regex RecordingBufferSource\.java$ ::: (?s)\t\t@Override\n\t\tpublic VertexConsumer setUv3.*?\n\t\t}\n\n ::: 

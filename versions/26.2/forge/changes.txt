@@ -1,0 +1,22 @@
+in platform/DoorPathExtension.java
+<<<<
+	PathType getDoorPathType(BlockState state);
+====
+	PathType getDoorPathType(BlockState state);
+
+	@Override
+	default @Nullable BlockState getToolModifiedState(BlockState state, net.minecraft.world.item.context.UseOnContext context, net.minecraftforge.common.ToolAction action, boolean simulate)
+	{
+		if (context.getItemInHand().canPerformAction(action))
+		{
+			net.minecraft.world.level.block.Block block = null;
+			if (action == net.minecraftforge.common.ToolActions.AXE_SCRAPE)
+				block = ultimatedoors.vanilla.CopperDoors.getPrevious(state.getBlock());
+			else if (action == net.minecraftforge.common.ToolActions.AXE_WAX_OFF)
+				block = ultimatedoors.vanilla.CopperDoors.getUnwaxed(state.getBlock());
+			if (block != null)
+				return block.withPropertiesOf(state);
+		}
+		return IForgeBlock.super.getToolModifiedState(state, context, action, simulate);
+	}
+>>>>

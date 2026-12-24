@@ -3,11 +3,13 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.147'
 }
 
-version = "${minecraft_version}-${mod_version}"
+apply from: 'gradle/versions.gradle'
+
+version = "${findProperty("jar_minecraft_version") ?: minecraft_version}-${mod_version}"
 group = mod_group_id
 base.archivesName = 'UltimateDoors-NeoForge'
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java.toolchain.languageVersion = JavaLanguageVersion.of((findProperty("java_version") ?: 25) as int)
 
 // Every module is compiled into ONE source set, and so into ONE jar.
 def onlyModules = findProperty('onlyModules')?.split(',') as List
@@ -37,9 +39,23 @@ sourceSets {
     }
 }
 
+// Another version of Minecraft: the sources are assembled first.
+if (oldVersion) {
+    def baseDirs = moduleDirs.collectMany { ["$it/src/main/java", "$it/src/main/resources", "$it/src/generated/resources"] }
+    def assembled = assembleVersion('assembleMain', baseDirs, ['common', 'neoforge'])
+    def assembledTests = assembleVersion('assembleTests', ['tests/common/java', 'tests/common/resources', 'tests/neoforge/java', 'tests/neoforge/resources'], ['tests-common', 'tests-neoforge'])
+    [main: assembled, gametest: assembledTests].each { name, task ->
+        sourceSets[name].java.srcDirs = [task]
+        sourceSets[name].resources.srcDirs = [task]
+        sourceSets[name].resources.exclude '**/*.java', 'tags-*/**'
+    }
+}
+
+if (oldVersion) tasks.configureEach { if (name == 'createMinecraftArtifacts') dependsOn 'assembleMain', 'assembleTests' }
+
 neoForge {
     version = neo_version
-    accessTransformers.from file('platforms/neoforge/src/main/resources/META-INF/accesstransformer.cfg')
+    accessTransformers.from versionedFile('platforms/neoforge/src/main/resources', 'neoforge', 'META-INF/accesstransformer.cfg')
 
     mods {
         ultimatedoors { sourceSet sourceSets.main }
@@ -53,23 +69,23 @@ neoForge {
         }
         client {
             client()
-            gameDirectory = file('runs/client')
+            gameDirectory = file("$runsDir/client")
         }
         server {
             server()
-            gameDirectory = file('runs/server')
+            gameDirectory = file("$runsDir/server")
             programArgument '--nogui'
         }
         gameTestServer {
             type = 'gameTestServer'
             sourceSet = sourceSets.gametest
-            gameDirectory = file('runs/gametest')
+            gameDirectory = file("$runsDir/gametest")
             loadedMods = [mods.ultimatedoors, mods.ultimatedoors_tests]
         }
         clientTest {
             client()
             sourceSet = sourceSets.gametest
-            gameDirectory = file('runs/clienttest')
+            gameDirectory = file("$runsDir/clienttest")
             systemProperty 'ultimatedoors.clientTest', 'true'
             systemProperty 'ultimatedoors.firstRow', findProperty('firstRow') ?: '0'
             programArguments.addAll '--quickPlaySingleplayer', 'test', '--width', '1280', '--height', '720'
@@ -88,11 +104,11 @@ repositories {
 }
 
 dependencies {
-    compileOnly "mezz.jei:jei-26.4-neoforge-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:${rei_version}"
     compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:${rei_version}"
-    compileOnly "maven.modrinth:jade:${jade_version}"
-    compileOnly 'maven.modrinth:wthit:neo-21.1.0'
+    compileOnly "maven.modrinth:jade:${neo_jade_version}"
+    compileOnly "maven.modrinth:wthit:${neo_wthit_version}"
 }
 
 // Several modules add blocks to the same tags (minecraft:doors, mineable/axe...): there can only be one file of each in the jar, so the
@@ -108,13 +124,14 @@ abstract class MergeTags extends DefaultTask {
         def merged = new TreeMap<String, Map>()
         sources.asFileTree.visit { details ->
             if (details.directory) return
+            def path = details.path.replaceFirst('^tags-[^/]*/', '')
             def json = new groovy.json.JsonSlurper().parse(details.file, 'UTF-8')
-            def values = merged.computeIfAbsent(details.path) { [replace: false, values: new LinkedHashSet()] }
+            def values = merged.computeIfAbsent(path) { [replace: false, values: new LinkedHashSet()] }
             if (json.replace) throw new GradleException("${details.file} replaces a tag")
             values.values.addAll(json.values)
         }
-        merged.each { path, json ->
-            def file = new File(out, path)
+        merged.each { name, json ->
+            def file = new File(out, name)
             file.parentFile.mkdirs()
             file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json)), 'UTF-8')
         }
@@ -123,7 +140,8 @@ abstract class MergeTags extends DefaultTask {
 
 def resourceDirs = moduleDirs.collectMany { ["$it/src/main/resources", "$it/src/generated/resources"] }
 def mergeTags = tasks.register('mergeTags', MergeTags) {
-    resourceDirs.each { dir -> sources.from(fileTree(dir) { include 'data/*/tags/**/*.json' }) }
+    if (oldVersion) sources.from(tasks.named('assembleMain').map { it.output.asFileTree.matching { include 'tags-*/data/**/*.json' } })
+    else resourceDirs.each { dir -> sources.from(fileTree(dir) { include 'data/*/tags/**/*.json' }) }
     output = layout.buildDirectory.dir('mergedTags')
 }
 

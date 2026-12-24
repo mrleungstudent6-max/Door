@@ -3,8 +3,8 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
-ext.versions = ['forge_version_range', 'forge_minecraft_version_range'].collectEntries { [it, project.property(it)] }
 apply from: '../../gradle/other-loaders.gradle'
+ext.versions = ['forge_version_range', 'forge_minecraft_version_range'].collectEntries { [it, project.property(it)] }
 
 def mixinConfigs = ['dramaticdoors.mixins.json', 'ultimatedoors.mixins.json', 'ultimatedoors.vanilla.mixins.json', 'ultimatedoors.forge.mixins.json']
 
@@ -17,34 +17,37 @@ sourceSets.main {
 // The in-game tests are only added to the mod for "runGameTestServer" and "runClient", with -PwithTests: never build the jar with it.
 def withTests = project.hasProperty('withTests')
 if (withTests) {
-    sourceSets.main.java.srcDirs('../../tests/common/java', '../../tests/forge/java')
+    layout.buildDirectory = file("${layout.buildDirectory.get().asFile}-tests") // the jar must not find the classes of the tests
+    if (oldVersion) sourceSets.main.java.srcDirs(tasks.named('assembleTests'))
+    else sourceSets.main.java.srcDirs('../../tests/common/java', '../../tests/forge/java')
     tasks.named('processResources', ProcessResources) {
-        from('../../tests/common/resources')
+        if (oldVersion) from(tasks.named('assembleTests')) { exclude '**/*.java' }
+        else from('../../tests/common/resources')
         filesMatching('META-INF/mods.toml') { filter { it.startsWith('license = ') ? it + '\n[[mods]]\nmodId = "ultimatedoors_tests"\nversion = "1.0.0"\ndisplayName = "Ultimate Doors tests"\n' : it } }
     }
     tasks.named('jar') { enabled = false }
 }
 
 minecraft {
-    accessTransformers = files('src/main/resources/META-INF/accesstransformer.cfg')
+    accessTransformers = files(versionedFile('platforms/forge/src/main/resources', 'forge', 'META-INF/accesstransformer.cfg'))
 
     runs {
         configureEach {
             systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
             mixinConfigs.each { args '--mixin.config', it }
         }
-        register('client') { workingDir = layout.projectDirectory.dir('runs/client') }
+        register('client') { workingDir = layout.projectDirectory.dir("$runsDir/client") }
         register('server') {
-            workingDir = layout.projectDirectory.dir('runs/server')
+            workingDir = layout.projectDirectory.dir("$runsDir/server")
             args '--nogui'
         }
         if (withTests) {
             register('gameTestServer') {
-                workingDir = layout.projectDirectory.dir('runs/gametest')
+                workingDir = layout.projectDirectory.dir("$runsDir/gametest")
                 systemProperty 'forge.enabledGameTestNamespaces', 'ultimatedoors_tests'
             }
             named('client') {
-                workingDir = layout.projectDirectory.dir('runs/clienttest')
+                workingDir = layout.projectDirectory.dir("$runsDir/clienttest")
                 systemProperty 'ultimatedoors.clientTest', 'true'
                 systemProperty 'ultimatedoors.firstRow', findProperty('firstRow') ?: '0'
                 args '--quickPlaySingleplayer', 'test', '--width', '1280', '--height', '720'

@@ -1,0 +1,74 @@
+# The sounds of the blocks were not in a registry
+regex \.java$ ::: ^import net\.minecraft\.world\.level\.block\.sounds\.BlockSoundSets; ::: import net.minecraft.world.level.block.SoundType;
+regex \.java$ ::: ^import net\.minecraft\.world\.level\.block\.sounds\.BlockSoundSet;\n ::: 
+regex \.java$ ::: \bBlockSoundSets\. ::: SoundType.
+regex \.java$ ::: \.blockSoundSet\(\) ::: .soundType()
+regex \.java$ ::: \bBlockSetType\.DEFAULT_WOOD\b ::: BlockSetType.OAK
+regex \.java$ ::: SoundEvents\.NETHERITE_BLOCK\.stepSound\(\)\.ifPresent\(sound -> level\.playSound\(player, pos, sound\.value\(\), SoundSource\.BLOCKS, 1, 1\)\) ::: level.playSound(player, pos, SoundEvents.NETHERITE_BLOCK_STEP, SoundSource.BLOCKS, 1, 1)
+regex platform/MultiBlockPartExtension\.java$ ::: import java\.util\.Optional; ::: import net.minecraft.world.level.block.SoundType;
+
+# Menus, liquids, saving
+regex \.java$ ::: , Slot\.Section\.\w+\) ::: )
+regex \.java$ ::: (canPlaceLiquid\(.*), FluidState (\w+)\) ::: $1, net.minecraft.world.level.material.Fluid $2)
+regex \.java$ ::: Fluids\.WATER\.getSource\(\) ::: Fluids.WATER.getSource(false)
+regex \.java$ ::: getUpdateTag\(HolderGetter\.Provider ::: getUpdateTag(net.minecraft.core.HolderLookup.Provider
+regex ModBlocks\.java$ ::: MapColor\.DYE_TO_DEFAULT_COLOR\.pick\(color\) ::: color.getMapColor()
+regex ModDataComponents\.java$ ::: net\.minecraft\.world\.level\.block\.Block\.BLOCK_STATE_REGISTRY_STREAM_CODEC ::: net.minecraft.network.codec.ByteBufCodecs.idMapper(net.minecraft.world.level.block.Block.BLOCK_STATE_REGISTRY)
+
+# Honeycombs were not block transformers
+in DoorAppearance.java
+<<<<
+			Holder<BlockTransformer> transformer = stack.get(DataComponents.BLOCK_TRANSFORMER);
+			if (transformer == null)
+				return false;
+			if (transformer.is(BlockTransformers.HONEYCOMB))
+				return Platform.canBeWaxed(original);
+			return transformer.is(BlockTransformers.AXE)
+====
+			if (stack.is(net.minecraft.world.item.Items.HONEYCOMB))
+				return Platform.canBeWaxed(original);
+			Holder<BlockTransformer> transformer = stack.get(DataComponents.BLOCK_TRANSFORMER);
+			return transformer != null && transformer.is(BlockTransformers.AXE)
+>>>>
+
+in DoorFactoryScreen.java
+<<<<
+	public void extractBackground(GuiGraphicsExtractor graphics)
+	{
+		super.extractBackground(graphics);
+====
+	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
+	{
+		super.extractBackground(graphics, mouseX, mouseY, partialTick);
+>>>>
+
+# There were no client registries, see ClientRegistries
+regex \.java$ ::: net\.minecraft\.client\.core\.registries\.ClientRegistries ::: ultimatedoors.registry.ClientRegistries
+in UltimateDoorsNeoForgeClient.java
+<<<<
+		modEventBus.addListener(UltimateDoorsNeoForgeClient::changeModels);
+====
+		modEventBus.addListener(UltimateDoorsNeoForgeClient::changeModels);
+		modEventBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) -> ultimatedoors.registry.ClientRegistries.fill());
+>>>>
+in UltimateDoorsForgeClient.java
+<<<<
+		ModelEvent.ModifyBakingResult.BUS.addListener(event -> changeModels(event.getResults().blockStateModels()));
+====
+		ModelEvent.ModifyBakingResult.BUS.addListener(event -> changeModels(event.getResults().blockStateModels()));
+		net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers.BUS.addListener(event -> ultimatedoors.registry.ClientRegistries.fill());
+>>>>
+regex UltimateDoorsFabricClient\.java$ ::: ^import net\.minecraft\.client\.core\.registries\.BuiltInClientRegistries;\n ::: 
+regex UltimateDoorsFabricClient\.java$ ::: REGISTRIES\.forEach\(.*\); ::: ClientRegistries.fill();
+regex UltimateDoorsFabricClient\.java$ ::: private static final List<ResourceKey<\? extends Registry<\?>>> REGISTRIES = [^;]*; ::: 
+
+
+# (only Forge)
+regex platform/MultiBlockPartExtension\.java$ ::: (?s)\t@Override\n\tdefault Optional<Holder<BlockSoundSet>>.*?\n\t}\n ::: 
+regex platform/MultiBlockPartExtension\.java$ ::: default (Optional<ResourceKey<BlockSoundSet>>|BlockSoundSet) getSounds\( ::: default SoundType getSoundType(
+regex platform/MultiBlockPartExtension\.java$ ::: \.getSounds(Key)?\( ::: .getSoundType(
+
+regex DoorFactoryScreen\.java$ ::: extractLabels\(GuiGraphicsExtractor graphics\) ::: extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
+
+# Tests
+regex DoorTests\.java$ ::: helper\.setBlock\((pos|new BlockPos\([^()]*\)), (.*?), (Block\.UPDATE_.*)\); ::: helper.getLevel().setBlock(helper.absolutePos($1), $2, $3);

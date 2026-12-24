@@ -1,0 +1,185 @@
+// "-Pmc=26.3" builds for another version of Minecraft. The code of the repository is the one of the newest version : versions/<version>
+// has what is different, see versions/README.md. Without the property, nothing here changes anything.
+
+def root = file("$projectDir/settings.gradle").text.contains("'UltimateDoors'") ? projectDir : file("$projectDir/../..")
+def mc = findProperty('mc')
+ext.oldVersion = mc
+ext.runsDir = mc ? "runs/$mc" : 'runs'
+if (mc) {
+    def properties = new Properties()
+    def file = file("$root/versions/$mc/version.properties")
+    if (!file.exists()) throw new GradleException("Unknown version $mc")
+    providers.fileContents(layout.projectDirectory.file(file.path)).asText.get().with { properties.load(new StringReader(it)) }
+    properties.each { key, value -> ext.set(key.toString(), value.toString()) }
+    layout.buildDirectory = layout.projectDirectory.dir("build/$mc")
+}
+
+/**
+ * Copies the files of the base folders, then applies the versions, from the newest to the oldest one. For each version :
+ * the changes of changes.txt, then the files of its folders, which replace the others.
+ */
+abstract class AssembleVersion extends DefaultTask {
+    @Input abstract ListProperty<String> getBase()
+    @Input abstract Property<String> getVersions()
+    @Input abstract ListProperty<String> getOverlays()
+    @Internal String root
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE) abstract ConfigurableFileCollection getFiles()
+    @OutputDirectory abstract DirectoryProperty getOutput()
+
+    protected Map<String, File> content = new TreeMap<>()
+    protected Map<String, String> texts = [:]
+
+    protected static boolean isText(String path) { return path =~ /\.(java|json|toml|cfg|accesswidener|mcmeta|txt)$/ }
+
+    protected String text(String path) { return texts.computeIfAbsent(path) { content[path].getText('UTF-8') } }
+
+    protected static Object withoutIds(Object json, java.util.regex.Pattern pattern) {
+        if (json instanceof Map) return json.collectEntries { key, value -> [key, withoutIds(value, pattern)] }
+        if (json instanceof List) return json.findAll { !((it instanceof Map ? it.id : it) =~ pattern) }.collect { withoutIds(it, pattern) }
+        return json
+    }
+
+    /** Before 26.3 : "conditions" and "functions" were always lists, whose elements had other names. */
+    protected static Object oldLootTable(Object json) {
+        if (json instanceof List) return json.collect { oldLootTable(it) }
+        if (!(json instanceof Map)) return json
+        def result = [:]
+        json.each { key, value ->
+            if (key == 'condition') result.conditions = (value instanceof List ? value : [value]).collect {
+                if (it.type == 'minecraft:survives_explosion') return [condition: it.type]
+                if (it.type == 'minecraft:match_block') return [condition: 'minecraft:block_state_property', block: it.blocks, properties: it.state]
+                throw new GradleException("Unknown condition $it")
+            }
+            else if (key == 'modifier') result.functions = (value instanceof List ? value : [value]).collect {
+                def function = [function: it.type] + it
+                function.remove('type')
+                return function
+            }
+            else result[key] = oldLootTable(value)
+        }
+        return result
+    }
+
+    protected void add(File dir, boolean overwrite) {
+        if (!dir.exists()) return
+        def start = dir.toPath()
+        dir.eachFileRecurse(groovy.io.FileType.FILES) {
+            def path = start.relativize(it.toPath()).toString().replace('\\', '/')
+            if (path.startsWith('.cache/') || path == 'changes.txt') return
+            // the tags of several modules are merged later
+            if (path =~ '^data/[^/]*/tags/') path = 'tags-' + Integer.toHexString(dir.path.substring(root.length()).hashCode()) + '/' + path
+            if (!overwrite && content.containsKey(path)) throw new GradleException("Two files $path")
+            content[path] = it
+            texts.remove(path)
+        }
+    }
+
+    protected void change(File file) {
+        if (!file.exists()) return
+        def lines = file.readLines('UTF-8')
+        int i = 0
+        def errors = []
+        while (i < lines.size()) {
+            def line = lines[i++]
+            if (line.isBlank() || line.startsWith('#')) continue
+            if (line.startsWith('delete ')) {
+                def pattern = java.util.regex.Pattern.compile(line.substring(7))
+                def removed = content.keySet().findAll { it =~ pattern }
+                removed.each { content.remove(it); texts.remove(it) }
+            } else if (line.startsWith('drop-ids ')) {
+                // the blocks which don't exist: their files, and the elements of the tags and other lists
+                def pattern = java.util.regex.Pattern.compile(line.substring(9))
+                def data = content.keySet().findAll { it =~ '(^|/)data/' && it.endsWith('.json') }
+                def removed = data.findAll { (it.replaceAll('.*/', '') - '.json') =~ pattern }
+                removed.each { content.remove(it); texts.remove(it) }
+                (data - removed).findAll { text(it) =~ pattern }.each {
+                    def json = AssembleVersion.withoutIds(new groovy.json.JsonSlurper().parseText(text(it)), pattern)
+                    texts[it] = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
+                }
+            } else if (line == 'old-loot-tables') {
+                content.keySet().findAll { it =~ '^data/[^/]*/loot_table/' }.each {
+                    texts[it] = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(AssembleVersion.oldLootTable(new groovy.json.JsonSlurper().parseText(text(it)))))
+                }
+            } else if (line == 'old-recipe-triggers') {
+                content.keySet().findAll { it =~ '^data/[^/]*/advancement/' && text(it).contains('minecraft:recipe_unlocked') }.each {
+                    def json = new groovy.json.JsonSlurper().parseText(text(it))
+                    json.criteria.values().findAll { it.trigger == 'minecraft:recipe_unlocked' }.each {
+                        def recipes = it.conditions.recipes instanceof List ? it.conditions.recipes : [it.conditions.recipes]
+                        if (recipes.size() != 1) throw new GradleException("Several recipes $it")
+                        it.conditions = [recipe: recipes[0]]
+                    }
+                    texts[it] = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
+                }
+            } else if (line.startsWith('regex ')) {
+                // regex <paths> ::: <pattern> ::: <replacement>
+                def parts = line.substring(6).split(' ::: ?', -1)
+                def paths = java.util.regex.Pattern.compile(parts[0])
+                def pattern = java.util.regex.Pattern.compile(parts[1], java.util.regex.Pattern.MULTILINE)
+                def replacement = parts[2].replace('\\n', '\n').replace('\\t', '\t')
+                content.keySet().findAll { isText(it) && it =~ paths }.each {
+                    def old = text(it)
+                    def matcher = pattern.matcher(old)
+                    if (matcher.find()) texts[it] = matcher.replaceAll(replacement)
+                }
+            } else if (line.startsWith('in ')) {
+                def name = line.substring(3).trim()
+                def before = new StringBuilder(), after = new StringBuilder()
+                if (lines[i++] != '<<<<') throw new GradleException("$file:$i: <<<< expected")
+                while (lines[i] != '====') before << lines[i++] << '\n'
+                i++
+                while (lines[i] != '>>>>') after << lines[i++] << '\n'
+                i++
+                def paths = content.keySet().findAll { it == name || it.endsWith('/' + name) }
+                if (paths.size() > 1) throw new GradleException("$file:$i: several files $name: $paths")
+                paths.each {
+                    def old = text(it)
+                    def index = old.indexOf(before.toString())
+                    if (index < 0) errors << "$file:$i: not found in $name:\n$before"
+                    else texts[it] = old.substring(0, index) + after + old.substring(index + before.length())
+                }
+            } else throw new GradleException("$file:$i: $line")
+        }
+        if (errors) throw new GradleException(errors.join('\n'))
+    }
+
+    @TaskAction
+    void assembleVersion() {
+        base.get().each { add(new File(root, it), false) }
+        versions.get().split(',').each { version ->
+            def dir = new File(root, "versions/$version")
+            change(new File(dir, 'changes.txt'))
+            overlays.get().each { change(new File(dir, "$it/changes.txt")) }
+            overlays.get().each { add(new File(dir, it), true) }
+        }
+        def out = output.get().asFile
+        out.deleteDir()
+        content.each { path, file ->
+            def target = new File(out, path)
+            target.parentFile.mkdirs()
+            if (texts.containsKey(path)) target.setText(texts[path], 'UTF-8') else target.bytes = file.bytes
+        }
+    }
+}
+
+/** @param base the folders of the repository, "x/java" or "x/resources"; @param overlays the folders of versions/<version> */
+ext.assembleVersion = { String name, List<String> baseDirs, List<String> overlayDirs ->
+    def task = tasks.register(name, AssembleVersion) {
+        base = baseDirs
+        overlays = overlayDirs
+        versions = project.property('overlays')
+        it.root = root.canonicalPath
+        files.from(baseDirs.collect { "$root/$it" }, project.property('overlays').split(',').collect { "$root/versions/$it" })
+        output = layout.buildDirectory.dir("versions/$name")
+    }
+    return task
+}
+
+/** A file which is needed before the sources are assembled : always replaced as a whole. */
+ext.versionedFile = { String baseDir, String overlay, String path ->
+    def found = file("$root/$baseDir/$path")
+    if (mc) project.property('overlays').split(',').each { version ->
+        def other = file("$root/versions/$version/$overlay/$path")
+        if (other.exists()) found = other
+    }
+    return found
+}

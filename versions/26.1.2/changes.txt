@@ -1,0 +1,10 @@
+regex \.java$ ::: Blocks\.COPPER_(DOOR|TRAPDOOR)\.weathering\(\)\.unaffected\(\) ::: Blocks.COPPER_$1
+regex \.java$ ::: Blocks\.COPPER_(DOOR|TRAPDOOR)\.waxed\(\)\.unaffected\(\) ::: Blocks.WAXED_COPPER_$1
+regex \.java$ ::: Blocks\.COPPER_(DOOR|TRAPDOOR)\.weathering\(\)\.exposed\(\) ::: Blocks.EXPOSED_COPPER_$1
+regex \.java$ ::: Blocks\.COPPER_(DOOR|TRAPDOOR)\.weathering\(\)\.weathered\(\) ::: Blocks.WEATHERED_COPPER_$1
+regex \.java$ ::: Blocks\.COPPER_(DOOR|TRAPDOOR)\.weathering\(\)\.oxidized\(\) ::: Blocks.OXIDIZED_COPPER_$1
+regex \.java$ ::: Blocks\.COPPER_(DOOR|TRAPDOOR)\.waxed\(\)\.exposed\(\) ::: Blocks.WAXED_EXPOSED_COPPER_$1
+regex \.java$ ::: Blocks\.COPPER_(DOOR|TRAPDOOR)\.waxed\(\)\.weathered\(\) ::: Blocks.WAXED_WEATHERED_COPPER_$1
+regex \.java$ ::: Blocks\.COPPER_(DOOR|TRAPDOOR)\.waxed\(\)\.oxidized\(\) ::: Blocks.WAXED_OXIDIZED_COPPER_$1
+regex \.java$ ::: LightCoordsUtil\.getLightCoords\( ::: net.minecraft.client.renderer.LevelRenderer.getLightCoords(
+regex DoorBlockMixin\.java$ ::: setBlockAndUpdate\(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;\)Z ::: setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z
