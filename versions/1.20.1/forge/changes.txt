@@ -1,0 +1,41 @@
+regex DoorIntegration\.java$ ::: BEHAVIOR_METHODS\.contains\(method\.getName\(\)\) ::: ultimatedoors.platform.ObfuscatedMethods.changesBehavior(method)
+regex DoorIntegration\.java$ ::: (?s)\tprivate static final Set<String> BEHAVIOR_METHODS.*?;\n\n ::: 
+regex DoorIntegration\.java$ ::: ^import java\.util\.Set;\n ::: 
+regex SyncedBlockEntityExtension\.java$ ::: ClientboundBlockEntityDataPacket packet, HolderLookup\.Provider registries\)\n\t\{\n\t\tif \(!packet\.getTag\(\)\.isEmpty\(\)\) ::: ClientboundBlockEntityDataPacket packet)\n\t{\n\t\tif (packet.getTag() != null && !packet.getTag().isEmpty())
+regex platform/Platform\.java$ ::: player\.openMenu\(provider, pos\); ::: net.minecraftforge.network.NetworkHooks.openScreen(player, provider, pos);
+regex UltimateDoorsForge\.java$ ::: public UltimateDoorsForge\(FMLJavaModLoadingContext context\)\n\t\{ ::: public UltimateDoorsForge()\n\t{\n\t\tFMLJavaModLoadingContext context = FMLJavaModLoadingContext.get();
+regex UltimateDoorsForge\.java$ ::: public Malisis\(FMLJavaModLoadingContext context\) ::: public Malisis()
+regex UltimateDoorsForge\.java$ ::: context\.registerConfig\( ::: net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
+in UltimateDoorsForgeClient.java
+<<<<
+		MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent.Post event) -> InPlaceDoorAnimator.tick());
+====
+		MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
+			if (event.phase == TickEvent.Phase.END)
+				InPlaceDoorAnimator.tick();
+		});
+>>>>
+regex UltimateDoorsForgeClient\.java$ ::: ^\t+//the rotation of the camera is already.*\n ::: 
+regex UltimateDoorsForgeClient\.java$ ::: InPlaceDoorAnimator\.render\(new PoseStack\(\) ::: InPlaceDoorAnimator.render(event.getPoseStack()
+regex SyncedBlockEntityExtension\.java$ ::: packet\.getTag\(\), registries\) ::: packet.getTag())
+regex SyncedBlockEntityExtension\.java$ ::: ^import net\.minecraft\.core\.HolderLookup;\n ::: 
+in ModBlocks.java
+<<<<
+										((FenceGateBlockAccessor) gate).ultimatedoors$getType(),
+====
+										new WoodType(	id.toString(), BlockSetType.OAK, gate.defaultBlockState().getSoundType(), net.minecraft.world.level.block.SoundType.HANGING_SIGN,
+														((FenceGateBlockAccessor) gate).ultimatedoors$getCloseSound(), ((FenceGateBlockAccessor) gate).ultimatedoors$getOpenSound()),
+>>>>
+# The method has its other name (SRG) in the real game: the annotation processor doesn't know this class of Forge
+regex NamespacedWrapperMixin\.java$ ::: method = "getHolder\(Lnet/minecraft/resources/ResourceLocation;\)Ljava/util/Optional;" ::: remap = false, method = { "getHolder(Lnet/minecraft/resources/ResourceKey;)Ljava/util/Optional;", "m_203636_(Lnet/minecraft/resources/ResourceKey;)Ljava/util/Optional;" }
+regex NamespacedWrapperMixin\.java$ ::: Optional<Holder\.Reference<T>> holder, ResourceLocation id\) ::: Optional<Holder.Reference<T>> holder, net.minecraft.resources.ResourceKey<T> key)
+regex NamespacedWrapperMixin\.java$ ::: registry\.getOptional\(id\) ::: registry.getOptional(key)
+
+# This Forge asks the blocks what an axe scrapes, see DoorPathExtension
+delete ultimatedoors/forge/mixin/AxeItemMixin\.java$
+regex ultimatedoors\.forge\.mixins\.json$ ::: "AxeItemMixin",\s* ::: 
+
+# In the development environment, the version of the loader is only "47"
+regex META-INF/mods\.toml$ ::: loaderVersion = ".*" ::: loaderVersion = "[47,48)"
+
+regex ^data/malisisdoors/recipes/.*\.json$ ::: c:glass_blocks/colorless ::: forge:glass/colorless

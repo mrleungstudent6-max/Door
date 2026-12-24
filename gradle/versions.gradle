@@ -11,7 +11,7 @@ if (mc) {
     if (!file.exists()) throw new GradleException("Unknown version $mc")
     providers.fileContents(layout.projectDirectory.file(file.path)).asText.get().with { properties.load(new StringReader(it)) }
     properties.each { key, value -> ext.set(key.toString(), value.toString()) }
-    layout.buildDirectory = layout.projectDirectory.dir("build/$mc")
+    layout.buildDirectory = layout.projectDirectory.dir(findProperty('fml') ? "build/$mc/$fml" : "build/$mc")
 }
 
 /**
@@ -98,6 +98,55 @@ abstract class AssembleVersion extends DefaultTask {
         files.each { content.remove(it); texts.remove(it) }
     }
 
+    /** Before 1.20.5 : no components, and other formats for the results of the recipes and the predicates of the items. */
+    protected static Object oldPredicates(Object json) {
+        if (json instanceof List) return json.collect { oldPredicates(it) }
+        if (!(json instanceof Map)) return json
+        if (json.trigger == 'minecraft:inventory_changed') {
+            return json + [conditions: [items: json.conditions.items.collect {
+                if (it.keySet() != ['items'] as Set) throw new GradleException("Unknown predicate $it")
+                if (it.items instanceof String && it.items.startsWith('#')) return [tag: it.items.substring(1)]
+                return [items: it.items instanceof List ? it.items : [it.items]]
+            }]]
+        }
+        if (json.function == 'minecraft:copy_components') {
+            // the names in the data of the block entities, see DoorBlockEntity
+            def names = ['malisisdoors:door_settings': 'settings', 'malisisdoors:door_materials': 'materials', 'malisisdoors:frame_state': 'frame']
+            return [function: 'minecraft:copy_nbt', source: json.source, ops: json.include.collect {
+                if (!names[it]) throw new GradleException("Unknown component $it")
+                return [source: names[it], target: '"' + it + '"', op: 'replace']
+            }]
+        }
+        return json.collectEntries { key, value -> [key, oldPredicates(value)] }
+    }
+
+    protected void oldData() {
+        def folders = [recipe: 'recipes', advancement: 'advancements', loot_table: 'loot_tables', structure: 'structures', 'tags/block': 'tags/blocks', 'tags/item': 'tags/items']
+        content.keySet().findAll { it =~ '^(tags-[^/]*/)?data/' }.each { path ->
+            def matcher = path =~ '^((?:tags-[^/]*/)?data/[^/]*/)(recipe|advancement|loot_table|structure|tags/block|tags/item)(/.*)$'
+            if (!matcher) return
+            def renamed = (matcher[0][1] + folders[matcher[0][2]] + matcher[0][3]).toString()
+            if (renamed =~ '^data/' && matcher[0][2] in ['recipe', 'advancement', 'loot_table']) {
+                def json = new groovy.json.JsonSlurper().parseText(text(path))
+                if (matcher[0][2] == 'recipe') {
+                    def result = json.result
+                    if (result instanceof String) {
+                        json.count = json.count ?: 1
+                    } else if (json.type in ['minecraft:stonecutting', 'woodworks:sawmill']) {
+                        json.result = result.id
+                        json.count = result.count ?: 1
+                    } else {
+                        if (result.keySet() - ['id', 'count']) throw new GradleException("$path: $result")
+                        json.result = [item: result.id, count: result.count ?: 1]
+                    }
+                } else json = oldPredicates(json)
+                writeText(path, json)
+            }
+            content[renamed] = content.remove(path)
+            if (texts.containsKey(path)) texts[renamed] = texts.remove(path)
+        }
+    }
+
     protected void add(File dir, boolean overwrite) {
         if (!dir.exists()) return
         def start = dir.toPath()
@@ -155,6 +204,8 @@ abstract class AssembleVersion extends DefaultTask {
                     ['ingredients', 'ingredient', 'door'].findAll { key -> json[key] }.each { key -> json[key] = AssembleVersion.oldIngredient(json[key]) }
                     writeText(it, json)
                 }
+            } else if (line == 'old-data') {
+                oldData()
             } else if (line == 'old-item-models') {
                 oldItemModels()
             } else if (line.startsWith('regex ')) {

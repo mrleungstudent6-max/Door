@@ -6,7 +6,7 @@ plugins {
 
 apply from: '../../gradle/other-loaders.gradle'
 // Before 26.1 the names of the game were obfuscated
-def remap = findProperty('java_version') == '21'
+def remap = ((findProperty('java_version') ?: 25) as int) < 25
 apply plugin: remap ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
 ext.versions = ['fabric_loader_version', 'fabric_api_min_version', 'fabric_minecraft_version_range'].collectEntries { [it, project.property(it)] }
 

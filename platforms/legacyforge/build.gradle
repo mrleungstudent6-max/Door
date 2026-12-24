@@ -1,0 +1,122 @@
+// Forge and NeoForge for 1.20.1, whose jars need the names of that time (SRG): "-Pmc=1.20.1 -Pfml=forge" or "-Pfml=neoforge".
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.147'
+}
+
+if (!project.hasProperty('mc')) throw new GradleException('This project is only for the old versions: -Pmc=1.20.1')
+def neo = fml == 'neoforge'
+ext.archive_loader_name = neo ? 'NeoForge' : 'Forge'
+
+apply from: '../../gradle/other-loaders.gradle'
+ext.versions = ['forge_version_range', 'forge_minecraft_version_range'].collectEntries { [it, project.property(it)] }
+
+def mixinConfigs = ['dramaticdoors.mixins.json', 'ultimatedoors.mixins.json', 'ultimatedoors.vanilla.mixins.json', 'ultimatedoors.forge.mixins.json']
+
+// In-game tests: never part of the distributed jar.
+sourceSets {
+    gametest {
+        java.srcDirs = [tasks.named('assembleTests')]
+        resources.srcDirs = [tasks.named('assembleTests')]
+        resources.exclude '**/*.java', 'tags-*/**'
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+}
+
+tasks.configureEach { if (name == 'createMinecraftArtifacts') dependsOn 'assembleMain', 'assembleTests' }
+
+legacyForge {
+    enable {
+        if (neo) neoForgeVersion = neo_version
+        else forgeVersion = "$minecraft_version-$forge_version"
+    }
+    accessTransformers.from versionedFile('platforms/forge/src/main/resources', 'forge', 'META-INF/accesstransformer.cfg')
+
+    mods {
+        ultimatedoors { sourceSet sourceSets.main }
+        ultimatedoors_tests { sourceSet sourceSets.gametest }
+    }
+
+    runs {
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+            loadedMods = [mods.ultimatedoors]
+        }
+        client {
+            client()
+            gameDirectory = file("$runsDir/$fml/client")
+        }
+        server {
+            server()
+            gameDirectory = file("$runsDir/$fml/server")
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = file("$runsDir/$fml/gametest")
+            systemProperty 'forge.enabledGameTestNamespaces', 'ultimatedoors_tests'
+            loadedMods = [mods.ultimatedoors, mods.ultimatedoors_tests]
+        }
+        clientTest {
+            client()
+            sourceSet = sourceSets.gametest
+            gameDirectory = file("$runsDir/$fml/clienttest")
+            systemProperty 'ultimatedoors.clientTest', 'true'
+            systemProperty 'ultimatedoors.firstRow', findProperty('firstRow') ?: '0'
+            programArguments.addAll '--quickPlaySingleplayer', 'test', '--width', '1280', '--height', '720'
+            loadedMods = [mods.ultimatedoors, mods.ultimatedoors_tests]
+        }
+    }
+}
+
+// The tests are done in a flat world: what falls from a natural one could be counted with what the doors drop.
+def gameTestDirectory = file("$runsDir/$fml/gametest")
+tasks.configureEach {
+    if (name == 'runGameTestServer') doFirst {
+        new File(gameTestDirectory, 'world').deleteDir()
+        gameTestDirectory.mkdirs()
+        new File(gameTestDirectory, 'server.properties').text = 'level-type=minecraft\\:flat\ngenerate-structures=false\nspawn-monsters=false\n'
+    }
+}
+
+mixin {
+    add sourceSets.main, 'ultimatedoors.refmap.json'
+    mixinConfigs.each { config it }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+    maven {
+        url = 'https://maven.shedaniel.me'
+        content { includeGroupByRegex 'me\\.shedaniel.*'; includeGroup 'dev.architectury' }
+    }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+}
+
+dependencies {
+    modCompileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    modCompileOnly "mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-forge:${rei_version}") { transitive = false }
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-default-plugin-forge:${rei_version}") { transitive = false }
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-forge:${rei_version}") { transitive = false }
+    modCompileOnly("dev.architectury:architectury-forge:${architectury_version}") { transitive = false }
+    modCompileOnly "maven.modrinth:jade:${forge_jade_version}"
+    modCompileOnly "maven.modrinth:wthit:${forge_wthit_version}"
+
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // This Forge doesn't have MixinExtras: it's in the jar, and Forge takes the newest one of all the mods.
+    compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
+    annotationProcessor "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
+    implementation "io.github.llamalad7:mixinextras-forge:${mixinextras_version}"
+    jarJar("io.github.llamalad7:mixinextras-forge:${mixinextras_version}") { version { strictly "[${mixinextras_version},)"; prefer mixinextras_version } }
+}
+
+tasks.named('jar', Jar) {
+    // The names of the real game (SRG) are in the refmap; the runs of the development environment don't need it.
+    filesMatching('*.mixins.json') { filter { line -> line.replaceFirst(/^(\s*)"package"/, '$1"refmap": "ultimatedoors.refmap.json",\n$1"package"') } }
+    manifest.attributes 'MixinConfigs': mixinConfigs.join(','), 'Specification-Title': 'Ultimate Doors', 'Implementation-Version': version
+    from('../../versions/1.21.1/LICENSE-mixinextras.txt') { into 'META-INF/licenses' }
+}

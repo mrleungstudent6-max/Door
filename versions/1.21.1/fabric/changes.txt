@@ -1,5 +1,5 @@
 # The renderer of the blocks which are being hit
-regex ultimatedoors\.fabric\.mixins\.json$ ::: "LevelEventHandlerMixin", ::: "LevelRendererMixin",
+regex ultimatedoors\.fabric\.mixins\.json$ ::: "LevelEventHandlerMixin", ::: "LevelRendererMixin",\n    "SectionCompilerMixin",
 delete ultimatedoors/fabric/mixin/LevelEventHandlerMixin\.java$
 regex MainMixin\.java$ ::: Lnet/minecraft/util/Util; ::: Lnet/minecraft/Util;
 regex fabric\.mod\.json$ ::: "java": ">=25" ::: "java": ">=21"
@@ -55,3 +55,8 @@ regex platform/Platform\.java$ ::: \bExtendedMenuType\b ::: ExtendedScreenHandle
 regex UltimateDoorsFabric\.java$ ::: registerWaxable\( ::: registerWaxableBlockPair(
 regex UltimateDoorsFabric\.java$ ::: registerNextStage\( ::: registerOxidizableBlockPair(
 regex UltimateDoorsFabric\.java$ ::: registries\.getValue\( ::: registries.get(
+
+# The names of the methods are not the same in the jar
+regex DoorIntegration\.java$ ::: BEHAVIOR_METHODS\.contains\(method\.getName\(\)\) ::: ultimatedoors.platform.ObfuscatedMethods.changesBehavior(method)
+regex DoorIntegration\.java$ ::: (?s)\tprivate static final Set<String> BEHAVIOR_METHODS.*?;\n\n ::: 
+regex DoorIntegration\.java$ ::: ^import java\.util\.Set;\n ::: 

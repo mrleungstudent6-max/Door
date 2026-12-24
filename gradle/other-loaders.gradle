@@ -21,6 +21,8 @@ abstract class PrepareData extends DefaultTask {
     @InputFiles @PathSensitive(PathSensitivity.RELATIVE) abstract ConfigurableFileCollection getSources()
     @InputFile @Optional @PathSensitive(PathSensitivity.NONE) abstract RegularFileProperty getBlockTransforms()
     @Input abstract Property<String> getLoader()
+    /** Before 1.20.5, Forge had a list in "conditions". */
+    @Input abstract Property<Boolean> getOldConditions()
     @OutputDirectory abstract DirectoryProperty getOutput()
 
     protected Map convert(Map condition) {
@@ -58,6 +60,7 @@ abstract class PrepareData extends DefaultTask {
             def conditions = json.remove('neoforge:conditions')?.collect { convert(it) }
             if (conditions) {
                 if (loader.get() == 'fabric') json['fabric:load_conditions'] = conditions
+                else if (oldConditions.get()) json['conditions'] = conditions
                 else json['forge:condition'] = conditions.size() == 1 ? conditions[0] : [type: 'forge:and', values: conditions]
             }
             def file = new File(out, "data/$path")
@@ -91,6 +94,7 @@ def prepareData = tasks.register('prepareData', PrepareData) {
     else resourceDirs.each { dir -> sources.from(fileTree("$dir/data") { include '**/*.json' }) }
     if (!project.hasProperty('no_block_transformers')) blockTransforms = file("$root/platforms/neoforge/src/main/resources/data/neoforge/data_maps/block_transformer/block_transform_appenders.json")
     loader = project.property('loader')
+    oldConditions = project.hasProperty('fml')
     output = layout.buildDirectory.dir('preparedData')
 }
 
@@ -107,8 +111,8 @@ tasks.named('processResources', ProcessResources) {
     }
 }
 
-// Minecraft 1.21.1 doesn't have these annotations
-if (findProperty('java_version') == '21') dependencies {
+// The older versions of Minecraft don't have these annotations
+if (((findProperty('java_version') ?: 25) as int) < 25) dependencies {
     compileOnly 'org.jspecify:jspecify:1.0.0'
 }
 

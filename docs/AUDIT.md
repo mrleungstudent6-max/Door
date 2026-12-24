@@ -64,6 +64,8 @@ NeoForge 同 Forge 嘅 `mods.toml` 有六個 `[[mods]]`：`ultimatedoors`、`mal
 - Dramatic Doors：部分矮門用咗高門 class；紅石狀態冇變都會播聲；`toggleDoor` 會將底格寫成中格。
 - NeoForge 同 Forge 會同時建立幾個 mod，佢哋一齊寫入共用嘅登記表，間中會令遊戲開唔到（`ConcurrentModificationException`）：登記表已上鎖。模擬 5,000 次：之前 14 次出錯、7 次漏登記，之後 0 次。
 - 加入原版新木材 poplar 嘅動畫門、高門、矮門。
+- Fabric 1.21.11 或之前嘅 jar 入面，原版 method 嘅名同 source 唔同，所以用名去判斷其他 mod 嘅門有冇自己嘅行為永遠判斷錯：改為睇參數類型。
+- Fabric 1.21.1 或之前，原版會將 Hi-tech 門同 Forcefield 畫兩次（MC-112730，Forge 同 NeoForge 自己修咗），玻璃近乎唔透明：改為只畫一次。
 
 ## 測試
 
@@ -96,9 +98,12 @@ Client 測試檢查 93,690 個 block state 同 625 件物品嘅 model、貼圖�
 | 26.1.2 | 三個 loader 34/34 | 90,362 個 state、601 件物品、0 個問題 | 三個 loader 通過 |
 | 1.21.11 | 三個 loader 34/34 | 90,362 個 state、601 件物品、0 個問題 | 三個 loader 通過 |
 | 1.21.1 | 三個 loader 33/33 | 87,026 個 state、576 件物品、0 個問題 | 三個 loader 通過 |
+| 1.20.1 | 三個 loader 32/32 | 83,442 個 state、560 件物品、0 個問題 | 三個 loader 通過，另外 Forge 47.1.0 同 Fabric API 0.92.0 |
 | 26.1、26.1.1 | 冇跑 | 冇跑 | 用同一個 26.1 jar，三個 loader 通過 |
 
 26.2 或之前少一項，係原版 poplar 門（嗰陣未有）。1.21.1 嘅遊戲冇新版嘅 test 資料，所以測試改用嗰陣嘅 GameTest API 登記。
+
+1.20.1 冇銅門，所以銅門測試換成物品資料測試：合成馬車門，放低再拆，框架材料同設定要保留；同時檢查冇配方因為材料唔存在而整唔到。
 
 1.21.11 或之前要自己指定方塊嘅 render layer（之後嘅版本由貼圖自動判斷），client 測試會檢查冇方塊用咗唔透明嗰層。
 

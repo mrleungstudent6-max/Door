@@ -24,3 +24,8 @@ regex UltimateDoorsFabricClient\.java$ ::: ^\t\tLevelRenderEvents.*\n :::
 regex ClientPacketListenerMixin\.java$ ::: lambda\$handleBlockEntityData\$0 ::: method_38542
 regex ultimatedoors\.fabric\.mixins\.json$ ::: "LevelEventHandlerMixin", ::: "LevelEventHandlerMixin",\n    "LevelRendererMixin",
 regex UltimateDoorsFabricClient\.java$ ::: ^\t\tClientRegistries\.fill\(\);\n ::: \t\tClientRegistries.fill();\n\t\tultimatedoors.client.RenderLayers.register(BlockRenderLayerMap::putBlock);\n
+
+# The names of the methods are not the same in the jar
+regex DoorIntegration\.java$ ::: BEHAVIOR_METHODS\.contains\(method\.getName\(\)\) ::: ultimatedoors.platform.ObfuscatedMethods.changesBehavior(method)
+regex DoorIntegration\.java$ ::: (?s)\tprivate static final Set<String> BEHAVIOR_METHODS.*?;\n\n ::: 
+regex DoorIntegration\.java$ ::: ^import java\.util\.Set;\n ::: 

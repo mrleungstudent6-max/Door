@@ -1,0 +1,307 @@
+# ---- Names
+regex \.java$ ::: ResourceLocation\.fromNamespaceAndPath\( ::: new ResourceLocation(
+regex \.java$ ::: ResourceLocation\.(parse|withDefaultNamespace)\( ::: new ResourceLocation(
+regex \.java$ ::: ResourceLocation::parse ::: ResourceLocation::new
+regex \.java$ ::: Math\.clamp\( ::: net.minecraft.util.Mth.clamp(
+regex \.java$ ::: isSameItemSameComponents ::: isSameItemSameTags
+regex \.mixins\.json$ ::: JAVA_21 ::: JAVA_17
+
+# ---- No switches with patterns in Java 17
+in AnimatedCopiesPack.java
+<<<<
+			switch (copy.animated())
+			{
+				case DoorBlock door -> {
+					tags.computeIfAbsent("doors", k -> new ArrayList<>()).add(copy.id());
+					if (wooden)
+						tags.computeIfAbsent("wooden_doors", k -> new ArrayList<>()).add(copy.id());
+				}
+				case TrapDoorBlock trapDoor -> {
+					tags.computeIfAbsent("trapdoors", k -> new ArrayList<>()).add(copy.id());
+					if (wooden)
+						tags.computeIfAbsent("wooden_trapdoors", k -> new ArrayList<>()).add(copy.id());
+				}
+				case FenceGateBlock gate -> tags.computeIfAbsent("fence_gates", k -> new ArrayList<>()).add(copy.id());
+				default -> {}
+			}
+====
+			String tag = copy.animated() instanceof DoorBlock ? "doors" : copy.animated() instanceof TrapDoorBlock ? "trapdoors" : null;
+			if (tag != null)
+			{
+				tags.computeIfAbsent(tag, k -> new ArrayList<>()).add(copy.id());
+				if (wooden)
+					tags.computeIfAbsent("wooden_" + tag, k -> new ArrayList<>()).add(copy.id());
+			}
+			else if (copy.animated() instanceof FenceGateBlock)
+				tags.computeIfAbsent("fence_gates", k -> new ArrayList<>()).add(copy.id());
+>>>>
+regex AnimatedCopiesPack\.java$ ::: "tags/block/" ::: "tags/blocks/"
+in ModBlocks.java
+<<<<
+		return switch (original)
+		{
+			case DoorBlock door -> animatedDoor(supplier, door.type(), withId(id, copyProperties(original, Kind.DOOR).noLootTable()));
+			case TrapDoorBlock trapDoor -> animatedTrapDoor(supplier,
+															((TrapDoorBlockAccessor) trapDoor).ultimatedoors$getType(),
+															withId(id, copyProperties(original, Kind.TRAPDOOR).noLootTable()));
+			case FenceGateBlock gate -> animatedFenceGate(	supplier,
+															((FenceGateBlockAccessor) gate).ultimatedoors$getType(),
+															withId(id, copyProperties(original, Kind.FENCE_GATE).noLootTable()));
+			default -> throw new IllegalArgumentException(original + " is not a door, a trapdoor or a fence gate");
+		};
+====
+		if (original instanceof DoorBlock door)
+			return animatedDoor(supplier, door.type(), withId(id, copyProperties(original, Kind.DOOR).noLootTable()));
+		if (original instanceof TrapDoorBlock trapDoor)
+			return animatedTrapDoor(supplier,
+									((TrapDoorBlockAccessor) trapDoor).ultimatedoors$getType(),
+									withId(id, copyProperties(original, Kind.TRAPDOOR).noLootTable()));
+		if (original instanceof FenceGateBlock gate)
+			return animatedFenceGate(	supplier,
+										((FenceGateBlockAccessor) gate).ultimatedoors$getType(),
+										withId(id, copyProperties(original, Kind.FENCE_GATE).noLootTable()));
+		throw new IllegalArgumentException(original + " is not a door, a trapdoor or a fence gate");
+>>>>
+in ModBlocks.java
+<<<<
+		switch (block)
+		{
+			case MalisisDoorBlock door -> DOORS.add((BlockEntry<MalisisDoorBlock>) animated);
+			case MalisisTrapDoorBlock trapDoor -> TRAPDOORS.add((BlockEntry<MalisisTrapDoorBlock>) animated);
+			case MalisisFenceGateBlock gate -> FENCE_GATES.add((BlockEntry<MalisisFenceGateBlock>) animated);
+			default -> throw new IllegalArgumentException(block + " is not an animated door, trapdoor or fence gate");
+		}
+====
+		if (block instanceof MalisisDoorBlock)
+			DOORS.add((BlockEntry<MalisisDoorBlock>) animated);
+		else if (block instanceof MalisisTrapDoorBlock)
+			TRAPDOORS.add((BlockEntry<MalisisTrapDoorBlock>) animated);
+		else if (block instanceof MalisisFenceGateBlock)
+			FENCE_GATES.add((BlockEntry<MalisisFenceGateBlock>) animated);
+		else
+			throw new IllegalArgumentException(block + " is not an animated door, trapdoor or fence gate");
+>>>>
+in DoorRenderer.java
+<<<<
+		switch (door.getAppearance())
+		{
+			case DoorAppearance.Obj obj -> renderObj(be, obj, poseStack, buffer, Math.max(packedLight, topLight), packedOverlay, partialTick);
+			case DoorAppearance.Custom custom -> {
+				renderCustom(be, DoorPart.BOTTOM, poseStack, buffer, packedLight, packedOverlay, partialTick);
+				renderCustom(be, DoorPart.TOP, poseStack, buffer, topLight, packedOverlay, partialTick);
+			}
+			default -> {
+====
+		if (door.getAppearance() instanceof DoorAppearance.Obj obj)
+			renderObj(be, obj, poseStack, buffer, Math.max(packedLight, topLight), packedOverlay, partialTick);
+		else if (door.getAppearance() instanceof DoorAppearance.Custom)
+		{
+			renderCustom(be, DoorPart.BOTTOM, poseStack, buffer, packedLight, packedOverlay, partialTick);
+			renderCustom(be, DoorPart.TOP, poseStack, buffer, topLight, packedOverlay, partialTick);
+		}
+		else
+		{
+			{
+>>>>
+
+# ---- No copper doors
+regex recipe/print_chevron\.json$ ::: minecraft:copper_door ::: minecraft:copper_ingot
+drop-ids (?<![a-z_])(short_|tall_|animated_)?(waxed_)?((exposed|weathered|oxidized)_)?copper_(trap)?door(_[a-z_]+)?(?![a-z_])
+regex ModBlocks\.java$ ::: ^\t\tvanilla(Door|TrapDoor)\(".*BlockSetType\.COPPER\);\n ::: 
+regex DDContent\.java$ ::: "iron",\n\s*"copper".*"waxed_oxidized_copper"\) ::: "iron")
+regex DDRegistry\.java$ ::: ^.*Blocks\.\w*COPPER_DOOR.*\n ::: 
+
+# ---- The data of the items, see ItemData
+regex \.java$ ::: (\w+)\.(getOrDefault|set)\(ModDataComponents\.(\w+)\.get\(\),\s* ::: ModDataComponents.$3.$2($1, 
+regex \.java$ ::: (\w+)\.(get|remove)\(ModDataComponents\.(\w+)\.get\(\)\) ::: ModDataComponents.$3.$2($1)
+regex MalisisDoors\.java$ ::: ^.*ModDataComponents.*\n ::: 
+regex \.java$ ::: protected void applyImplicitComponents\(DataComponentInput input\)\n\t\{\n\t\tsuper\.applyImplicitComponents\(input\); ::: public void applyItemData(net.minecraft.world.item.ItemStack input)\n\t{\n\t\tsuper.applyItemData(input);
+regex blockentity/DoorBlockEntity\.java$ ::: @Override\n\tpublic void applyItemData\(net\.minecraft\.world\.item\.ItemStack input\)\n\t\{\n.*\n ::: /** Called when the item is placed. */\n\tpublic void applyItemData(net.minecraft.world.item.ItemStack input)\n\t{\n
+regex \.java$ ::: (?s)\t@Override\n\tprotected void collectImplicitComponents\(.*?\n\t}\n\n ::: 
+regex \.java$ ::: (?s)(\t@SuppressWarnings\("deprecation"\)\n)?\t@Override\n\tpublic void removeComponentsFromTag\(.*?\n\t}\n ::: 
+regex \.java$ ::: ^import net\.minecraft\.core\.component\..*\n ::: 
+regex Door(Materials|Settings)\.java$ ::: ^\n?\tpublic static final StreamCodec.*\n ::: 
+regex ForcefieldItem\.java$ ::: (?s)\t\tpublic static final StreamCodec.*?Selection::new\);\n ::: 
+regex \.java$ ::: ^import (net\.minecraft\.network\.codec\..*|io\.netty\.buffer\.ByteBuf);\n ::: 
+regex \.java$ ::: ItemStack stack, (?:Item\.)?TooltipContext context, ::: ItemStack stack, net.minecraft.world.level.@org.jspecify.annotations.Nullable Level context, 
+
+# ---- Data of the block entities
+regex \.java$ ::: (net\.minecraft\.nbt\.CompoundTag savedTag), net\.minecraft\.core\.HolderLookup\.Provider registries\) ::: $1)
+regex \.java$ ::: new Value(Input|Output)\((\w+), (registries|null)\) ::: new Value$1($2)
+regex \.java$ ::: ^import net\.minecraft\.network\.RegistryFriendlyByteBuf;\n ::: 
+regex \.java$ ::: ContainerHelper\.(load|save)AllItems\((\w+), items, registries\) ::: ContainerHelper.$1AllItems($2, items)
+regex \.java$ ::: super\.(load|save)Additional\(savedTag, registries\); ::: super.$1Additional(savedTag);
+regex \.java$ ::: super\.loadAdditional\( ::: super.load(
+regex \.java$ ::: (protected|public) void loadAdditional\( ::: public void load(
+regex \.java$ ::: CompoundTag getUpdateTag\(net\.minecraft\.core\.HolderLookup\.Provider registries\) ::: CompoundTag getUpdateTag()
+regex \.java$ ::: saveWithoutMetadata\(registries\) ::: saveWithoutMetadata()
+regex Value(Input|Output)\.java$ ::: CompoundTag tag, HolderLookup\.@Nullable Provider registries ::: CompoundTag tag
+regex Value(Input|Output)\.java$ ::: return registries != null.*; ::: return NbtOps.INSTANCE;
+regex Value(Input|Output)\.java$ ::: new Value(Input|Output)\((.*), registries\) ::: new Value$1($2)
+
+# ---- Using the blocks: one method for the hand and the items
+regex \.java$ ::: net\.minecraft\.world\.ItemInteractionResult\.PASS_TO_DEFAULT_BLOCK_INTERACTION ::: net.minecraft.world.InteractionResult.PASS
+regex \.java$ ::: net\.minecraft\.world\.ItemInteractionResult ::: net.minecraft.world.InteractionResult
+
+# ---- Data
+old-data
+regex DDGeneratedData\.java$ ::: id\("recipe/" ::: id("recipes/"
+regex DDGeneratedData\.java$ ::: id\("advancement/ ::: id("advancements/
+regex DDGeneratedData\.java$ ::: id\("loot_table/ ::: id("loot_tables/
+in DDCompatRecipe.java
+<<<<
+        result.addProperty("id", output.toString());
+        result.addProperty("count", 2);
+        json.add("result", result);
+ 
+====
+        result.addProperty("item", output.toString());
+        result.addProperty("count", 2);
+        json.add("result", result);
+ 
+>>>>
+regex DDCompatRecipe\.java$ ::: JsonObject result = new JsonObject\(\);\n\s*result\.addProperty\("id", output\.toString\(\)\);\n\s*result\.addProperty\("count", 2\);\n\s*json\.add\("result", result\); ::: json.addProperty("result", output.toString());\n        json.addProperty("count", 2);
+regex DDGeneratedData\.java$ ::: path\(recipe\.getAsJsonObject\("result"\)\.get\("id"\)\.getAsString\(\)\) ::: path(recipe.get("result").isJsonObject() ? recipe.getAsJsonObject("result").get("item").getAsString() : recipe.get("result").getAsString())
+
+# ---- The methods of the blocks were public, with other parameters
+regex \.java$ ::: protected (\S+ (?:use|onRemove|rotate|mirror|getRenderShape|propagatesSkylightDown|neighborChanged|getShape|getCollisionShape|getVisualShape|getShadeBrightness|canSurvive|updateShape|onPlace|tick|randomTick|isSignalSource|getSignal|getDirectSignal|getDestroyProgress|entityInside|isRandomlyTicking|getFluidState|isPathfindable|useWithoutItem|useItemOn)\((?:BlockState|ItemStack) ) ::: public $1
+regex \.java$ ::: protected List<ItemStack> getDrops\( ::: public List<ItemStack> getDrops(
+regex \.java$ ::: (?s)[ \t]*@Override\n[ \t]*(?:protected|public) com\.mojang\.serialization\.MapCodec<[^\n]*> codec\(\)\s*\{.*?\n(?:\t|    )\}\n ::: 
+regex \.java$ ::: (?s)[ \t]*@Override\n[ \t]*protected void onExplosionHit\(.*?\n(?:\t|    )\}\n ::: 
+regex \.java$ ::: isPathfindable\(BlockState state, PathComputationType type\) ::: isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type)
+regex \.java$ ::: getCloneItemStack\(LevelReader level, BlockPos pos, BlockState state\) ::: getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state)
+regex \.java$ ::: canPlaceLiquid\(@Nullable Player\s+\w+, ::: canPlaceLiquid(
+regex \.java$ ::: public BlockState playerWillDestroy\( ::: public void playerWillDestroy(
+regex \.java$ ::: return super\.playerWillDestroy\( ::: super.playerWillDestroy(
+regex \.java$ ::: super\(type, properties(\.dynamicShape\(\))?\); ::: super(properties$1, type);
+regex BlockInit\.java$ ::: new DoorBlock\(type, properties\) ::: new DoorBlock(properties, type)
+regex DoorBlockMixin\.java$ ::: <init>\(Lnet/minecraft/world/level/block/state/properties/BlockSetType;Lnet/minecraft/world/level/block/state/BlockBehaviour\$Properties;\) ::: <init>(Lnet/minecraft/world/level/block/state/BlockBehaviour\$Properties;Lnet/minecraft/world/level/block/state/properties/BlockSetType;)
+regex \.java$ ::: Properties\.ofFullCopy\( ::: Properties.copy(
+regex \.java$ ::: import net\.minecraft\.world\.level\.pathfinder\.PathType; ::: import net.minecraft.world.level.pathfinder.BlockPathTypes;
+regex \.java$ ::: \bPathType\b ::: BlockPathTypes
+regex \.java$ ::: this\.changeOverTime\( ::: this.onRandomTick(
+regex \.java$ ::: (this\.weatherState|WeatherState\.values\(\)\[[^\]]*\])\.getSerializedName\(\) ::: $1.name().toLowerCase(java.util.Locale.ROOT)
+
+# ---- Using the blocks: one method, with the item in the hand
+regex Malisis(Trap)?DoorBlock\.java$ ::: (?s)\t@Override\n\tpublic net\.minecraft\.world\.InteractionResult useItemOn\(.*?\n\t\}\n\n ::: 
+in MalisisDoorBlock.java
+<<<<
+	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit)
+	{
+====
+	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit)
+	{
+		if (appearance instanceof DoorAppearance.Copy copy && copy.isChangedBy(player.getItemInHand(hand)))
+		{
+			//the original block for the item
+			BlockPos target = isTop(state) ? pos.below() : pos;
+			for (BlockPos half : List.of(target, target.above()))
+			{
+				if (level.getBlockState(half).is(this))
+					level.setBlock(half, copy.copyState(level.getBlockState(half)), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+			}
+			return InteractionResult.PASS;
+		}
+>>>>
+in MalisisTrapDoorBlock.java
+<<<<
+	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit)
+	{
+====
+	public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit)
+	{
+		if (appearance instanceof DoorAppearance.Copy copy && copy.isChangedBy(player.getItemInHand(hand)))
+		{
+			//the original block for the item
+			level.setBlock(pos, copy.copyState(level.getBlockState(pos)), Block.UPDATE_ALL);
+			return InteractionResult.PASS;
+		}
+>>>>
+regex MultiBlockPartBlock\.java$ ::: (?s)\t@Override\n\tpublic InteractionResult useWithoutItem\(.*?\n\t\}\n\n ::: 
+regex \.java$ ::: public InteractionResult useWithoutItem\(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit\) ::: public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit)
+regex \.java$ ::: public net\.minecraft\.world\.InteractionResult useItemOn\(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit\)\n\t\{ ::: public net.minecraft.world.InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit)\n\t{\n\t\tItemStack stack = player.getItemInHand(hand);
+regex IMultiBlockController\.java$ ::: (?s)\t/\*\*\n\t \* Called when a part is right-clicked with an empty hand\..*?\n\t\}\n\n ::: 
+regex IMultiBlockController\.java$ ::: originState\.useItemOn\(stack, level, ::: originState.use(level,
+regex IMultiBlockController\.java$ ::: right-clicked with an item\. ::: right-clicked.
+regex VanillaDoorReplacer\.java$ ::: newState\.useWithoutItem\(level, player, hit\) ::: newState.use(level, player, hand, hit)
+regex DoorIntegration\.java$ ::: "useWithoutItem",\n\s*"useItemOn" ::: "use"
+
+# A half of a door breaks when the other one is another block
+regex VanillaDoorReplacer\.java$ ::: //flag 2 : no neighbor updates, .* ::: //no neighbor nor shape updates : the halves of two different doors break each other
+regex VanillaDoorReplacer\.java$ ::: , Block\.UPDATE_CLIENTS\); ::: , Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+
+# ---- The items give their data to the block entity
+in MalisisDoorBlock.java
+<<<<
+		super.setPlacedBy(level, pos, state, placer, stack);
+		DoorBlockEntity be = getDoor(level, pos);
+		if (be != null && !level.isClientSide())
+			be.updateCentered();
+====
+		super.setPlacedBy(level, pos, state, placer, stack);
+		DoorBlockEntity be = getDoor(level, pos);
+		if (be != null)
+			be.applyItemData(stack);
+		if (be != null && !level.isClientSide())
+			be.updateCentered();
+>>>>
+in MultiBlockDoorBlock.java
+<<<<
+		super.setPlacedBy(level, pos, state, placer, stack);
+		if (!level.isClientSide())
+====
+		super.setPlacedBy(level, pos, state, placer, stack);
+		MultiBlockDoorBlockEntity be = getDoor(level, pos);
+		if (be != null)
+			be.applyItemData(stack);
+		if (!level.isClientSide())
+>>>>
+
+# ---- Packs
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: ^import net\.minecraft\.server\.packs\.(PackLocationInfo|PackSelectionConfig);\n ::: 
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: private final PackLocationInfo location; ::: private final String id;\n\tprivate final Component title;
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: \(PackLocationInfo location, PackType type ::: (String id, Component title, PackType type
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: this\.location = location; ::: this.id = id;\n\t\tthis.title = title;
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: new PackMetadataSection\(location\.title\(\), (.*), Optional\.empty\(\)\) ::: new PackMetadataSection(title, $1)
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: public PackLocationInfo location\(\)\n\t\{\n\t\treturn location;\n\t\} ::: public String packId()\n\t{\n\t\treturn id;\n\t}\n\n\t@Override\n\tpublic boolean isBuiltin()\n\t{\n\t\treturn true;\n\t}
+regex GeneratedPack\.java$ ::: (?s)\t\tPackLocationInfo location = .*?\n\t\t\};\n.*?;\n ::: \t\tPack pack = Pack.readMetaAndCreate(id, Component.literal(title), true, name -> new GeneratedPack(name, Component.literal(title), type, generator), type, Pack.Position.BOTTOM, PackSource.BUILT_IN);\n
+regex AnimatedCopiesPack\.java$ ::: (?s)\t\tPackLocationInfo location = .*?\n\t\t\};\n.*?;\n ::: \t\tComponent title = Component.literal("MalisisDoors animated copies");\n\t\treturn Pack.readMetaAndCreate(MalisisDoors.MODID + ":animated_copies_" + name, title, true, id -> new AnimatedCopiesPack(id, title, type), type, Pack.Position.BOTTOM, PackSource.BUILT_IN);\n
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: ^import java\.util\.Optional;\n ::: 
+
+# ---- Client
+regex \.java$ ::: \.addVertex\(pose, ::: .vertex(pose.pose(),
+regex \.java$ ::: \.setColor\((color|COLOR)\) ::: .color($1)
+regex \.java$ ::: \.setUv\( ::: .uv(
+regex \.java$ ::: \.setOverlay\( ::: .overlayCoords(
+regex \.java$ ::: \.setLight\( ::: .uv2(
+regex \.java$ ::: \.setNormal\(pose, (.*)\); ::: .normal(pose.normal(), $1).endVertex();
+regex \.java$ ::: getTimer\(\)\.getGameTimeDeltaPartialTick\(false\) ::: getFrameTime()
+regex GarageDoorAnimator\.java$ ::: clamp\(\(long\) length \* TICKS_PER_BLOCK, 1, MAX_TIME\) ::: clamp((int) Math.min((long) length * TICKS_PER_BLOCK, MAX_TIME), 1, MAX_TIME)
+regex BlockModels\.java$ ::: Map<ModelResourceLocation, BakedModel> ::: Map<net.minecraft.resources.ResourceLocation, BakedModel>
+regex BlockModels\.java$ ::: ^import net\.minecraft\.client\.resources\.model\.ModelResourceLocation;\n ::: 
+regex DoorFactoryScreen\.java$ ::: \t\tsuper\.render\(graphics, mouseX ::: \t\trenderBackground(graphics);\n\t\tsuper.render(graphics, mouseX
+
+# ---- Recipe viewers: the recipes knew their id
+regex MalisisDoorsJeiPlugin\.java$ ::: ^import net\.minecraft\.world\.item\.crafting\.RecipeHolder;\n ::: 
+regex MalisisDoorsJeiPlugin\.java$ ::: List<RecipeHolder<CraftingRecipe>> ::: List<CraftingRecipe>
+regex MalisisDoorsJeiPlugin\.java$ ::: (?s)new RecipeHolder<CraftingRecipe>\(\s*example\.id\(\),\s*new ShapelessRecipe\("", (.*?)example\.inputs\(\)\)\)\) ::: (CraftingRecipe) new ShapelessRecipe(example.id(), "", $1example.inputs()))
+
+in DDCompatAdvancement.java
+<<<<
+        jsonHasItemsListEntry.addProperty("items", triggeringItem.toString());
+====
+        JsonArray jsonHasItemsListEntryItems = new JsonArray();
+        jsonHasItemsListEntryItems.add(triggeringItem.toString());
+        jsonHasItemsListEntry.add("items", jsonHasItemsListEntryItems);
+>>>>
+
+# ---- Tests
+regex (DoorTests|ClientTest)\.java$ ::: \.getFirst\(\) ::: .get(0)
+regex (DoorTests|ClientTest)\.java$ ::: (\w+)\.getLast\(\) ::: $1.get($1.size() - 1)
+regex DoorTests\.java$ ::: \.getOrThrow\(\) ::: .getOrThrow(false, message -> {})
+regex DoorTests\.java$ ::: reloadableRegistries\(\)\.getLootTable ::: getLootData().getLootTable
+regex DoorTests\.java$ ::: recipe\.id\(\) ::: recipe.getId()
+regex DoorTests\.java$ ::: helper\.assertValueEqual\((.*), (\d), (".*")\); ::: helper.assertTrue($1 == $2, "not $2 " + $3);
+regex DoorTests\.java$ ::: , "minecraft:copper_door" ::: 
+regex DoorTests\.java$ ::: add\("copper", 20, DoorTests::copper\) ::: add("item_data", 20, DoorTests::itemData)
+regex DoorTests\.java$ ::: (?s)\tprivate static void copper\(.*?\n\t\}\n ::: \t/** What was a data component later is in the tag of the item, goes to the block entity, and comes back. */\n\tprivate static void itemData(GameTestHelper helper)\n\t{\n\t\tclear(helper);\n\t\tList<String> impossible = helper.getLevel().getRecipeManager().getRecipes().stream().filter(recipe -> recipe.getIngredients().stream().anyMatch(ingredient -> ingredient != net.minecraft.world.item.crafting.Ingredient.EMPTY && ingredient.getItems().length == 0)).map(recipe -> recipe.getId().toString()).toList();\n\t\thelper.assertTrue(impossible.isEmpty(), "impossible recipes: " + impossible);\n\t\tvar grid = new net.minecraft.world.inventory.TransientCraftingContainer(new net.minecraft.world.inventory.AbstractContainerMenu(null, 0)\n\t\t{\n\t\t\t@Override\n\t\t\tpublic ItemStack quickMoveStack(net.minecraft.world.entity.player.Player player, int slot)\n\t\t\t{\n\t\t\t\treturn ItemStack.EMPTY;\n\t\t\t}\n\n\t\t\t@Override\n\t\t\tpublic boolean stillValid(net.minecraft.world.entity.player.Player player)\n\t\t\t{\n\t\t\t\treturn true;\n\t\t\t}\n\t\t}, 3, 3);\n\t\tfor (int i = 0; i < 9; i++)\n\t\t\tgrid.setItem(i, i == 4 ? new ItemStack(Items.OAK_DOOR) : i < 6 ? new ItemStack(Items.STONE_BRICKS) : ItemStack.EMPTY);\n\t\tItemStack carriage = helper.getLevel().getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, grid, helper.getLevel()).map(recipe -> recipe.assemble(grid, helper.getLevel().registryAccess())).orElse(ItemStack.EMPTY);\n\t\thelper.assertTrue(name(Block.byItem(carriage.getItem())).equals("malisisdoors:carriage_door") && nadiendev.malisisdoorsrevived.registry.ModDataComponents.FRAME_STATE.get(carriage) == Blocks.STONE_BRICKS.defaultBlockState(), "crafted " + carriage + " " + carriage.getTag());\n\t\tkeepsItsData(helper, new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation("malisisdoors:medieval_door"))), nadiendev.malisisdoorsrevived.registry.ModDataComponents.FRAME_STATE, Blocks.STONE_BRICKS.defaultBlockState());\n\t\tkeepsItsData(helper, new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation("malisisdoors:custom_door"))), nadiendev.malisisdoorsrevived.registry.ModDataComponents.DOOR_MATERIALS, new nadiendev.malisisdoorsrevived.door.DoorMaterials(Blocks.BRICKS.defaultBlockState(), Blocks.GLASS.defaultBlockState(), Blocks.STONE.defaultBlockState()));\n\t\tkeepsItsData(helper, new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation("malisisdoors:factory_door"))), nadiendev.malisisdoorsrevived.registry.ModDataComponents.DOOR_SETTINGS, new nadiendev.malisisdoorsrevived.door.DoorSettings("sliding_door", "vanilla_door", 20, 40, nadiendev.malisisdoorsrevived.door.RedstoneBehavior.STANDARD, false, false));\n\t\thelper.succeed();\n\t}\n\n\tprivate static <T> void keepsItsData(GameTestHelper helper, ItemStack stack, ultimatedoors.platform.ItemData<T> data, T value)\n\t{\n\t\tclear(helper);\n\t\tdata.set(stack, value);\n\t\tServerPlayer player = player(helper, GameType.SURVIVAL);\n\t\thold(player, stack.copy());\n\t\tplayer.gameMode.useItemOn(player, helper.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit(helper, DOOR.below(), Direction.UP));\n\t\thold(player, new ItemStack(Items.NETHERITE_PICKAXE));\n\t\tplayer.gameMode.destroyBlock(helper.absolutePos(DOOR));\n\t\tList<ItemEntity> items = items(helper);\n\t\thelper.assertTrue(items.size() == 1, items.size() + " dropped for " + stack);\n\t\thelper.assertTrue(value.equals(data.get(items.get(0).getItem())), stack + " came back with " + items.get(0).getItem().getTag());\n\t}\n
