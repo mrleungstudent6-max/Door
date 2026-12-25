@@ -8,6 +8,7 @@ Everything bundled here is under the MIT License. Each file of this folder is th
 | Malisis Doors Revived / MalisisDoors | Modern Mods, NadienDev / Ordinastie | LICENSE-malisis-doors-revived.txt |
 | Malisis Core Revived / MalisisCore | Modern Mods / PaleoCrafter, Ordinastie | LICENSE-malisis-core-revived.txt |
 | Dramatic Doors | FizzWare, Kitteh6660, WenXin2 | LICENSE-dramatic-doors.txt |
+| Extra Doors | ExtraCrafTX | LICENSE-extra-doors.txt |
 | Door Knocking | Blodhgarm | LICENSE-door-knocking.txt |
 | Door Knocker (original of Door Knocking) | froyo4u, MeowMC | LICENSE-door-knocker-original.txt (its copyright line names nobody) |
 

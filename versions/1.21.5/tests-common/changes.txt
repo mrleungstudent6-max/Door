@@ -1,0 +1,1 @@
+regex ClientTest\.java$ ::: getMainRenderTarget\(\), 1, ::: getMainRenderTarget(), 

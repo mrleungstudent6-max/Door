@@ -19,6 +19,7 @@ def moduleDirs = [
         'modules/macaws_doors',
         'modules/malisis_doors',
         'modules/dramatic_doors',
+        'modules/extra_doors',
         'modules/door_knocking',
         'integrations',
         'platforms/neoforge',
@@ -94,6 +95,28 @@ neoForge {
     }
 }
 
+// NeoForge 20.2 was published without the metadata this plugin needs, see gradle/maven/README.md
+if (neo_version.startsWith('20.2.')) {
+    repositories {
+        exclusiveContent {
+            forRepository {
+                ivy {
+                    url = 'https://maven.neoforged.net/releases/net/neoforged/neoforge'
+                    patternLayout { artifact '[revision]/[module]-[revision]-[classifier].[ext]' }
+                    metadataSources { artifact() }
+                }
+            }
+            filter { includeGroup 'neoforge-files' }
+        }
+    }
+    repositories {
+        exclusiveContent {
+            forRepository { maven { name = 'neoforge202'; url = file("build/$mc/neoforge") } }
+            filter { includeVersion 'net.neoforged', 'neoforge', neo_version }
+        }
+    }
+}
+
 repositories {
     maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
     maven {
@@ -103,11 +126,23 @@ repositories {
     maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
 }
 
+if (neo_version.startsWith('20.2.')) {
+    def repository = file("build/$mc/neoforge")
+    def files = configurations.detachedConfiguration(*['userdev', 'sources', 'universal'].collect { dependencies.create("neoforge-files:neoforge:$neo_version:$it@jar") })
+    copy {
+        from('gradle/maven') { exclude '*.md' }
+        from(files) { into "net/neoforged/neoforge/$neo_version" }
+        into repository
+    }
+}
+
 dependencies {
-    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    // "-" : JEI does not exist for this version, whose changes.txt removes the plugin
+    def jei = findProperty('neo_jei_version') ?: jei_version
+    if (jei != '-') compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:$jei"
     compileOnly "me.shedaniel:RoughlyEnoughItems-api-neoforge:${rei_version}"
     compileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-neoforge:${rei_version}"
-    if (findProperty('java_version') == '21') compileOnly("dev.architectury:architectury-neoforge:${architectury_version}") { transitive = false }
+    if (findProperty('java_version')) compileOnly("dev.architectury:architectury-neoforge:${architectury_version}") { transitive = false }
     compileOnly "maven.modrinth:jade:${neo_jade_version}"
     compileOnly "maven.modrinth:wthit:${neo_wthit_version}"
 }
@@ -148,15 +183,22 @@ def mergeTags = tasks.register('mergeTags', MergeTags) {
 
 tasks.named('processResources', ProcessResources) {
     def props = ['minecraft_version_range', 'neo_version_range', 'mod_version', 'macaws_version', 'malisiscore_version',
-                 'malisisdoors_version', 'dramaticdoors_version', 'doorknocking_version'].collectEntries { [it, project.property(it)] }
+                 'malisisdoors_version', 'dramaticdoors_version', 'extradoors_version', 'doorknocking_version'].collectEntries { [it, project.property(it)] }
     inputs.properties props
     duplicatesStrategy = DuplicatesStrategy.FAIL
     filesMatching('META-INF/neoforge.mods.toml') { expand props }
     from(mergeTags) { into '' }
 }
 
-// Minecraft 1.21.1 doesn't have these annotations
-if (findProperty('java_version') == '21') dependencies {
+// The name of the file before 1.20.5
+if (findProperty('neo_mods_toml')) tasks.withType(ProcessResources).configureEach {
+    def name = neo_mods_toml
+    inputs.property 'neo_mods_toml', name
+    filesMatching('META-INF/neoforge.mods.toml') { path = "META-INF/$name" }
+}
+
+// The old versions don't have these annotations
+if (findProperty('java_version')) dependencies {
     compileOnly 'org.jspecify:jspecify:1.0.0'
     if (sourceSets.findByName('gametest')) gametestCompileOnly 'org.jspecify:jspecify:1.0.0'
 }
@@ -170,4 +212,18 @@ tasks.named('jar', Jar) {
     // The notices of every bundled project travel with the binary.
     from('licensing') { into 'META-INF/licenses' }
     from('LICENSE') { into 'META-INF/licenses' }
+}
+
+// Before 1.20.5, the server of the tests reads its options: what falls from a natural world could be counted with what the doors drop.
+if (findProperty('neo_mods_toml')) {
+    def directory = file("$runsDir/gametest")
+    def options = 'level-type=minecraft\\:flat\ngenerate-structures=false\nspawn-monsters=false\n'
+    if (findProperty('test_data_packs')) options += "initial-enabled-packs=$test_data_packs\n"
+    tasks.configureEach {
+        if (name == 'runGameTestServer') doFirst {
+            new File(directory, 'world').deleteDir()
+            directory.mkdirs()
+            new File(directory, 'server.properties').text = options
+        }
+    }
 }

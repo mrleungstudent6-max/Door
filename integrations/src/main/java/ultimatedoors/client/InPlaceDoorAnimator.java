@@ -6,6 +6,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.jspecify.annotations.Nullable;
 
+import com.extracraftx.minecraft.extradoors.block.ExtraDoorBlock;
+import com.extracraftx.minecraft.extradoors.block.ExtraTrapdoorBlock;
 import com.fizzware.dramaticdoors.DramaticDoors;
 import com.fizzware.dramaticdoors.blocks.ShortDoorBlock;
 import com.fizzware.dramaticdoors.blocks.TallDoorBlock;
@@ -36,7 +38,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Plays the animations of Malisis Doors on the doors of Macaw's Doors and Dramatic Doors, without touching the blocks : no copies, no
+ * Plays the animations of Malisis Doors on the doors of Macaw's Doors, Extra Doors and Dramatic Doors, without touching the blocks : no copies, no
  * block entities, nothing saved in the world and nothing sent by the server.<br>
  * When a door is seen opening or closing, its model is taken out of the chunk for the time of the animation, and a moving one is drawn
  * instead.<br>
@@ -85,12 +87,14 @@ public class InPlaceDoorAnimator
 	{
 		if (block instanceof TallDoorBlock || block instanceof ShortDoorBlock)
 			return MalisisDoorsConfig.isAnimatedInPlace(DramaticDoors.MOD_ID);
-		return isMacawDoor(block) && MalisisDoorsConfig.isAnimatedInPlace(MacawsDoors.MOD_ID);
+		return isSimpleDoor(block) && MalisisDoorsConfig.isAnimatedInPlace(BuiltInRegistries.BLOCK.getKey(block).getNamespace());
 	}
 
-	private static boolean isMacawDoor(Block block)
+	/** The doors and the trapdoors of the other mods, which extend the vanilla ones. */
+	private static boolean isSimpleDoor(Block block)
 	{
-		return block instanceof DoorBlock && BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(MacawsDoors.MOD_ID);
+		return block instanceof DoorBlock && BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(MacawsDoors.MOD_ID)
+				|| block instanceof ExtraDoorBlock || block instanceof ExtraTrapdoorBlock;
 	}
 
 	public static boolean isAnimating(BlockPos pos)
@@ -225,7 +229,7 @@ public class InPlaceDoorAnimator
 	 */
 	public static boolean canBeHidden(Block block)
 	{
-		return block instanceof TallDoorBlock || block instanceof ShortDoorBlock || block instanceof GarageDoor || isMacawDoor(block);
+		return block instanceof TallDoorBlock || block instanceof ShortDoorBlock || block instanceof GarageDoor || isSimpleDoor(block);
 	}
 
 	/**

@@ -3,9 +3,6 @@ regex DoorIntegration\.java$ ::: (?s)\tprivate static final Set<String> BEHAVIOR
 regex DoorIntegration\.java$ ::: ^import java\.util\.Set;\n ::: 
 regex SyncedBlockEntityExtension\.java$ ::: ClientboundBlockEntityDataPacket packet, HolderLookup\.Provider registries\)\n\t\{\n\t\tif \(!packet\.getTag\(\)\.isEmpty\(\)\) ::: ClientboundBlockEntityDataPacket packet)\n\t{\n\t\tif (packet.getTag() != null && !packet.getTag().isEmpty())
 regex platform/Platform\.java$ ::: player\.openMenu\(provider, pos\); ::: net.minecraftforge.network.NetworkHooks.openScreen(player, provider, pos);
-regex UltimateDoorsForge\.java$ ::: public UltimateDoorsForge\(FMLJavaModLoadingContext context\)\n\t\{ ::: public UltimateDoorsForge()\n\t{\n\t\tFMLJavaModLoadingContext context = FMLJavaModLoadingContext.get();
-regex UltimateDoorsForge\.java$ ::: public Malisis\(FMLJavaModLoadingContext context\) ::: public Malisis()
-regex UltimateDoorsForge\.java$ ::: context\.registerConfig\( ::: net.minecraftforge.fml.ModLoadingContext.get().registerConfig(
 in UltimateDoorsForgeClient.java
 <<<<
 		MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent.Post event) -> InPlaceDoorAnimator.tick());
@@ -36,6 +33,6 @@ delete ultimatedoors/forge/mixin/AxeItemMixin\.java$
 regex ultimatedoors\.forge\.mixins\.json$ ::: "AxeItemMixin",\s* ::: 
 
 # In the development environment, the version of the loader is only "47"
-regex META-INF/mods\.toml$ ::: loaderVersion = ".*" ::: loaderVersion = "[47,48)"
+regex META-INF/mods\.toml$ ::: loaderVersion = ".*" ::: loaderVersion = "[46,48)"
 
 regex ^data/malisisdoors/recipes/.*\.json$ ::: c:glass_blocks/colorless ::: forge:glass/colorless

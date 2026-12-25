@@ -1,0 +1,57 @@
+# ---- Blocks
+regex \.java$ ::: \.isDarkOutside\(\) ::: .isNight()
+regex \.java$ ::: \.isBrightOutside\(\) ::: .isDay()
+regex \.java$ ::: , (InsideBlockEffectApplier effectApplier, boolean isPrecise|effectApplier, isPrecise)\) ::: )
+regex \.java$ ::: ^import net\.minecraft\.world\.entity\.InsideBlockEffectApplier;\n ::: 
+regex PlayerSensorBlock\.java$ ::: void affectNeighborsAfterRemoval\(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston\)\n\t\{ ::: void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston)\n\t{\n\t\tsuper.onRemove(state, level, pos, newState, movedByPiston);\n\t\tif (state.is(newState.getBlock()))\n\t\t\treturn;
+regex GarageDoor\.java$ ::: void affectNeighborsAfterRemoval\(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston\)\n\t\{\n.*\n ::: void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston)\n\t{\n\t\tsuper.onRemove(state, level, pos, newState, movedByPiston);\n\t\tif (state.is(newState.getBlock()))\n\t\t\treturn;\n
+regex MultiBlockDoorBlock\.java$ ::: void affectNeighborsAfterRemoval\(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston\)\n\t\{ ::: void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston)\n\t{\n\t\tsuper.onRemove(state, level, pos, newState, movedByPiston);\n\t\tif (state.is(newState.getBlock()))\n\t\t\treturn;
+regex DoorFactoryBlock\.java$ ::: void affectNeighborsAfterRemoval\(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston\)\n\t\{ ::: void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston)\n\t{\n\t\tif (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof DoorFactoryBlockEntity factory)\n\t\t\tfactory.dropContents();\n\t\tsuper.onRemove(state, level, pos, newState, movedByPiston);\n\t\tif (state.is(newState.getBlock()))\n\t\t\treturn;
+regex (MultiBlockPart|DoorFactory|Forcefield)BlockEntity\.java$ ::: (?s)\n\t@Override\n\tpublic void preRemoveSideEffects\(.*?\n\t}\n ::: \n
+regex ForcefieldBlock\.java$ ::: ^\t@Override\n\tprotected ItemStack getCloneItemStack ::: \t@Override\n\tprotected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston)\n\t{\n\t\tif (!state.is(newState.getBlock()))\n\t\t{\n\t\t\tForcefieldBlockEntity be = getForcefield(level, pos);\n\t\t\tif (be != null)\n\t\t\t\tMultiBlockHelper.removeParts(level, pos, be.getPositions());\n\t\t}\n\t\tsuper.onRemove(state, level, pos, newState, movedByPiston);\n\t}\n\n\t@Override\n\tprotected ItemStack getCloneItemStack
+regex MultiBlockPartBlock\.java$ ::: ^\t@Override\n\tprotected ItemStack getCloneItemStack ::: \t@Override\n\tprotected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston)\n\t{\n\t\tif (!state.is(newState.getBlock()))\n\t\t{\n\t\t\tBlockPos origin = getControllerPos(level, pos);\n\t\t\tif (origin != null)\n\t\t\t\tlevel.destroyBlock(origin, true);\n\t\t}\n\t\tsuper.onRemove(state, level, pos, newState, movedByPiston);\n\t}\n\n\t@Override\n\tprotected ItemStack getCloneItemStack
+regex \.java$ ::: , InsideBlockEffectApplier effectApplier\) ::: )
+regex \.java$ ::: (entityInside\(.*), effectApplier\) ::: $1)
+
+# ---- Items
+regex \.java$ ::: ^import net\.minecraft\.world\.item\.component\.TooltipDisplay;\n ::: 
+regex \.java$ ::: TooltipDisplay display, Consumer<Component> ::: java.util.List<Component>
+regex (ToolTip|DoorItem|DoorItemTooltips|ForcefieldItem)\.java$ ::: \b(tooltip|builder)\.accept\( ::: $1.add(
+regex DoorItemTooltips\.java$ ::: Consumer<Component> tooltip ::: java.util.List<Component> tooltip
+regex \.java$ ::: super\.appendHoverText\((\w+), (\w+), display, ::: super.appendHoverText($1, $2,
+regex ForcefieldItem\.java$ ::: inventoryTick\(ItemStack stack, ServerLevel level, Entity entity, @Nullable EquipmentSlot slot\)\n\t\{ ::: inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected)\n\t{\n\t\tif (level.isClientSide())\n\t\t\treturn;
+
+# ---- Data
+regex \.java$ ::: ^import net\.minecraft\.core\.component\.DataComponentGetter;\n ::: 
+regex \.java$ ::: \bDataComponentGetter\b ::: DataComponentInput
+use 1.21.1/common/ultimatedoors/platform/ValueInput.java
+regex AABBUtils\.java$ ::: tag\.getDoubleOr\((".*?"), 0\) ::: tag.getDouble($1)
+
+# ---- Rendering
+use 1.21.1/common/ultimatedoors/client/BlockModels.java
+delete animated/AnimatedCopiesClient\.java$
+regex \.java$ ::: import net\.minecraft\.client\.renderer\.block\.model\.BlockStateModel; ::: import net.minecraft.client.resources.model.BakedModel;
+regex \.java$ ::: \bBlockStateModel\b ::: BakedModel
+regex \.java$ ::: ^import .*\.BlockModelPart;\n ::: 
+regex RenderUtils\.java$ ::: (?s)\t\tList<BlockModelPart> parts = .*?return quads;\n ::: \t\tBakedModel model = getModel(state);\n\t\tRandomSource random = RandomSource.create();\n\t\tList<BakedQuad> quads = new ArrayList<>();\n\t\tfor (Direction direction : DIRECTIONS_AND_NULL)\n\t\t{\n\t\t\trandom.setSeed(42L);\n\t\t\tquads.addAll(model.getQuads(state, direction, random));\n\t\t}\n\t\treturn quads;\n
+regex \.java$ ::: \.particleIcon\(\) ::: .getParticleIcon()
+regex Quads\.java$ ::: quad\.vertices\(\) ::: quad.getVertices()
+regex \.java$ ::: \bquad\.tintIndex\(\) ::: quad.getTintIndex()
+regex \.java$ ::: \bquad\.direction\(\) ::: quad.getDirection()
+regex \.java$ ::: \bquad\.sprite\(\) ::: quad.getSprite()
+regex \.java$ ::: \bquad\.lightEmission\(\) ::: quad.getLightEmission()
+regex \.java$ ::: \bquad\.shade\(\) ::: quad.isShade()
+
+# ---- Tests
+regex DoorTests\.java$ ::: (?s)\t\tRegistration\.on\(Registries\.TEST_FUNCTION.*?(\n\t}\n).*?\n\t}\n ::: $1\n\t/** The game calls it, see DoorTestFunctions. */\n\tstatic List<net.minecraft.gametest.framework.TestFunction> functions()\n\t{\n\t\tList<net.minecraft.gametest.framework.TestFunction> functions = new ArrayList<>();\n\t\tTESTS.forEach((name, test) -> functions.add(new net.minecraft.gametest.framework.TestFunction("ultimatedoors_tests", id(name).toString(), id("room").toString(), TICKS.get(name), 0, true, test)));\n\t\treturn functions;\n\t}\n
+regex DoorTests\.java$ ::: \.snapTo\( ::: .moveTo(
+regex DoorTests\.java$ ::: , (net\.minecraft\.world\.entity\.)?InsideBlockEffectApplier\.NOOP\) ::: )
+regex SimpleBlockEntityRenderer\.java$ ::: , Vec3 cameraPosition\) ::: )
+regex SimpleBlockEntityRenderer\.java$ ::: ^import net\.minecraft\.world\.phys\.Vec3;\n ::: 
+regex BlockStateUtils\.java$ ::: tag\.store\( ::: new ultimatedoors.platform.ValueOutput(tag, null).store(
+regex BlockStateUtils\.java$ ::: tag\.read\( ::: new ultimatedoors.platform.ValueInput(tag, null).read(
+regex \.java$ ::: canPlaceLiquid\((@Nullable )?LivingEntity ::: canPlaceLiquid(net.minecraft.world.entity.player.@Nullable Player 
+regex \.java$ ::: \.preventsBlockDrops\(\) ::: .isCreative()
+
+# ---- Extra Doors
+regex PurpurTeleport\.java$ ::: \.snapTo\( ::: .moveTo(

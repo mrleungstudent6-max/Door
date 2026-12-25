@@ -1,0 +1,2 @@
+use 1.21.1/tests-forge/ultimatedoors/tests/RenderLayerCheck.java
+regex TestPlatform\.java$ ::: public TestPlatform\(\)\n\t\{ ::: public TestPlatform(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext context)\n\t{\n\t\tcontext.getModEventBus().addListener((net.minecraftforge.event.RegisterGameTestsEvent event) -> event.register(DoorTestFunctions.class));

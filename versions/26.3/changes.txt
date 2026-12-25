@@ -72,3 +72,8 @@ regex DoorFactoryScreen\.java$ ::: extractLabels\(GuiGraphicsExtractor graphics\
 
 # Tests
 regex DoorTests\.java$ ::: helper\.setBlock\((pos|new BlockPos\([^()]*\)), (.*?), (Block\.UPDATE_.*)\); ::: helper.getLevel().setBlock(helper.absolutePos($1), $2, $3);
+
+# ---- Extra Doors
+regex extradoors/block/DoorTypes\.java$ ::: new BlockSetType\(openedByHand, ::: new BlockSetType("extradoors_" + name, openedByHand,
+regex extradoors/block/DoorTypes\.java$ ::: ResourceKey<BlockSoundSet> ::: SoundType
+regex extradoors/block/DoorTypes\.java$ ::: ^import net\.minecraft\.(resources\.ResourceKey|world\.level\.block\.sounds\.BlockSoundSet);\n ::: 

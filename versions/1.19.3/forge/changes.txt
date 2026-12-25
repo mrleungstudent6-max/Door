@@ -1,0 +1,3 @@
+regex META-INF/mods\.toml$ ::: loaderVersion = ".*" ::: loaderVersion = "[44,45)"
+regex platform/Platform\.java$ ::: \(\(ForgeRegistry<(\w+)>\) (ForgeRegistries\.\w+)\)\.addAlias\(oldId, newId\); ::: ultimatedoors.forge.Aliases.add($2, oldId, newId);
+regex platform/Platform\.java$ ::: ^import net\.minecraftforge\.registries\.ForgeRegistry;\n ::: 

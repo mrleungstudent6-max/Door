@@ -1,0 +1,2 @@
+regex TestPlatform\.java$ ::: (?s)addListener\(\(TickEvent\.ClientTickEvent\.Post event\) -> test\.run\(\)\); ::: addListener((TickEvent.ClientTickEvent event) -> {\n\t\t\t\t\tif (event.phase == TickEvent.Phase.END)\n\t\t\t\t\t\ttest.run();\n\t\t\t\t});
+regex TestPlatform\.java$ ::: public TestPlatform\(net\.minecraftforge\.fml\.javafmlmod\.FMLJavaModLoadingContext context\)\n\t\{\n\t\tcontext ::: public TestPlatform()\n\t{\n\t\tnet.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get()

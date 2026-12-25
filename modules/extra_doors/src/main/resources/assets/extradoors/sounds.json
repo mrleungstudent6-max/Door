@@ -1,0 +1,8 @@
+{
+    "locked": {
+        "subtitle": "subtitles.extradoors.locked",
+        "sounds": [
+            "extradoors:locked"
+        ]
+    }
+}

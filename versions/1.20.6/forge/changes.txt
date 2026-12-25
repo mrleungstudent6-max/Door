@@ -1,0 +1,4 @@
+regex ^data/malisisdoors/recipes/.*\.json$ ::: c:glass_blocks/colorless ::: forge:glass/colorless
+
+# The mixins of this Forge do not know Java 21
+regex \.mixins\.json$ ::: JAVA_21 ::: JAVA_17

@@ -1,0 +1,4 @@
+use 1.21.1/tests-common/ultimatedoors/tests/DoorTestFunctions.java
+regex Checks\.java$ ::: Component\.literal\(message\) ::: message
+regex Checks\.java$ ::: ^import net\.minecraft\.network\.chat\.Component;\n ::: 
+regex ClientTest\.java$ ::: ItemDisplayContext\.GUI, null, null, 0\) ::: ItemDisplayContext.GUI, false, null, null, 0)

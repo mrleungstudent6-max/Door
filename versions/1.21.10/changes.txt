@@ -1,0 +1,14 @@
+regex \.java$ ::: \bIdentifier\b ::: ResourceLocation
+regex \.java$ ::: \.identifier\(\) ::: .location()
+regex \.java$ ::: net\.minecraft\.client\.renderer\.rendertype\.RenderTypes? ::: net.minecraft.client.renderer.RenderType
+regex \.java$ ::: \bRenderTypes\. ::: RenderType.
+regex (DoorMaterials|DoorSettings)\.java$ ::: , net\.minecraft\.nbt\.NbtAccounter::defaultQuota\) ::: )
+
+# ---- Quads
+regex (RenderUtils|GarageDoorAnimator|DoorMotion)\.java$ ::: quad\.(position|packedUV)\( ::: ultimatedoors.client.Quads.$1(quad, 
+regex (RenderUtils|GarageDoorAnimator)\.java$ ::: \bUVPair\. ::: ultimatedoors.client.Quads.
+regex (RenderUtils|GarageDoorAnimator)\.java$ ::: ^import .*\.UVPair;\n ::: 
+regex RecordingBufferSource\.java$ ::: (?s)\t\t@Override\n\t\tpublic VertexConsumer setLineWidth.*?\n\t\t}\n\n ::: 
+regex MalisisItemSpecialRenderer\.java$ ::: getExtents\(Consumer<Vector3fc> output\) ::: getExtents(java.util.Set<Vector3f> output)
+regex MalisisItemSpecialRenderer\.java$ ::: output\.accept\( ::: output.add(
+regex MalisisItemSpecialRenderer\.java$ ::: ^import (java\.util\.function\.Consumer|org\.joml\.Vector3fc);\n ::: 

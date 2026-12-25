@@ -1,0 +1,12 @@
+use 1.21.1/fabric/ultimatedoors/fabric/UltimateDoorsFabricClient.java
+regex UltimateDoorsFabricClient\.java$ ::: ^\t\tWorldRenderEvents.*\n ::: 
+regex UltimateDoorsFabricClient\.java$ ::: ^import (.*WorldRenderEvents|net\.minecraft\.client\.Minecraft);\n ::: 
+use 1.21.1/fabric/ultimatedoors/fabric/mixin/ModelBakeryMixin.java
+
+# Fabric API for 1.21.2 has no aliases
+regex platform/Platform\.java$ ::: BuiltInRegistries\.BLOCK\.addAlias\(oldId, newId\); ::: BLOCK_ALIASES.put(oldId, newId);
+regex platform/Platform\.java$ ::: ^\t/\*\* The blocks saved with the old id ::: \t/** See MappedRegistryMixin. */\n\tpublic static final java.util.Map<ResourceLocation, ResourceLocation> BLOCK_ALIASES = new java.util.concurrent.ConcurrentHashMap<>();\n\n\t/** The blocks saved with the old id
+regex ultimatedoors\.fabric\.mixins\.json$ ::: "LivingEntityMixin", ::: "LivingEntityMixin",\n    "MappedRegistryMixin",
+use 1.21.1/fabric/ultimatedoors/fabric/mixin/MappedRegistryMixin.java
+regex MappedRegistryMixin\.java$ ::: \bget\((newId\)|ResourceLocation id\)|Lnet/minecraft/resources/ResourceLocation;\)) ::: getValue($1
+regex MappedRegistryMixin\.java$ ::: \bgetHolder\( ::: get(

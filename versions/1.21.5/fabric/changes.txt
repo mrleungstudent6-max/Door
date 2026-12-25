@@ -1,0 +1,5 @@
+use 1.21.1/fabric/ultimatedoors/fabric/mixin/SectionCompilerMixin.java
+regex ultimatedoors\.fabric\.mixins\.json$ ::: "LevelRendererMixin", ::: "LevelRendererMixin",\n    "SectionCompilerMixin",
+use 1.21.1/fabric/ultimatedoors/fabric/mixin/ClientPacketListenerMixin.java
+regex UltimateDoorsFabricClient\.java$ ::: api\.client\.rendering\.v1\.BlockRenderLayerMap; ::: api.blockrenderlayer.v1.BlockRenderLayerMap;
+regex UltimateDoorsFabricClient\.java$ ::: \(BlockRenderLayerMap::putBlock\) ::: (BlockRenderLayerMap.INSTANCE::putBlock)

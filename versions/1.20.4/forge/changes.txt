@@ -1,0 +1,27 @@
+# The names are not the same in the jar
+regex DoorIntegration\.java$ ::: BEHAVIOR_METHODS\.contains\(method\.getName\(\)\) ::: ultimatedoors.platform.ObfuscatedMethods.changesBehavior(method)
+regex DoorIntegration\.java$ ::: (?s)\tprivate static final Set<String> BEHAVIOR_METHODS.*?;\n\n ::: 
+regex DoorIntegration\.java$ ::: ^import java\.util\.Set;\n ::: 
+use 1.20.1/forge/ultimatedoors/platform/ObfuscatedMethods.java
+
+regex SyncedBlockEntityExtension\.java$ ::: ClientboundBlockEntityDataPacket packet, (?:net\.minecraft\.core\.)?HolderLookup\.Provider registries\)\n\t\{\n\t\tif \(!packet\.getTag\(\)\.isEmpty\(\)\) ::: ClientboundBlockEntityDataPacket packet)\n\t{\n\t\tif (packet.getTag() != null && !packet.getTag().isEmpty())
+regex SyncedBlockEntityExtension\.java$ ::: packet\.getTag\(\), registries\) ::: packet.getTag())
+regex SyncedBlockEntityExtension\.java$ ::: ^import net\.minecraft\.core\.HolderLookup;\n ::: 
+in UltimateDoorsForgeClient.java
+<<<<
+		MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent.Post event) -> InPlaceDoorAnimator.tick());
+====
+		MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
+			if (event.phase == TickEvent.Phase.END)
+				InPlaceDoorAnimator.tick();
+		});
+>>>>
+regex UltimateDoorsForgeClient\.java$ ::: ^\t+//the rotation of the camera is already.*\n ::: 
+regex UltimateDoorsForgeClient\.java$ ::: InPlaceDoorAnimator\.render\(new PoseStack\(\) ::: InPlaceDoorAnimator.render(event.getPoseStack()
+regex NamespacedWrapperMixin\.java$ ::: method = "getHolder\(Lnet/minecraft/resources/ResourceLocation;\)Ljava/util/Optional;" ::: remap = false, method = { "getHolder(Lnet/minecraft/resources/ResourceKey;)Ljava/util/Optional;", "m_203636_(Lnet/minecraft/resources/ResourceKey;)Ljava/util/Optional;" }
+regex NamespacedWrapperMixin\.java$ ::: Optional<Holder\.Reference<T>> holder, ResourceLocation id\) ::: Optional<Holder.Reference<T>> holder, net.minecraft.resources.ResourceKey<T> key)
+regex NamespacedWrapperMixin\.java$ ::: registry\.getOptional\(id\) ::: registry.getOptional(key)
+
+# The names of the real game (SRG): the annotation processor does not know the methods of Forge
+regex forge/mixin/AxeItemMixin\.java$ ::: method = METHODS, remap = false, at = @At\( ::: method = { "evaluateNewBlockState*", "m_304772_*" }, remap = false, at = @At(remap = true, 
+regex forge/mixin/AxeItemMixin\.java$ ::: (?s)\t/\*\* The method of the game.*?METHODS = .*?;\n\n ::: 

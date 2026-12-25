@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "glass_trapdoor",
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:glass_pane"
+  },
+  "result": {
+    "id": "extradoors:glass_trapdoor",
+    "count": 2
+  }
+}

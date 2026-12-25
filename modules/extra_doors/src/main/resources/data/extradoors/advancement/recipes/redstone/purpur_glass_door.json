@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "extradoors:purpur_glass_door"
+    ]
+  },
+  "criteria": {
+    "has_purpur_door": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:purpur_door"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": [
+          "extradoors:purpur_glass_door"
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_purpur_door",
+      "has_the_recipe"
+    ]
+  ]
+}

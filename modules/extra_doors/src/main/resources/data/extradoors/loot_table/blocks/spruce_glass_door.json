@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "extradoors:spruce_glass_door",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "extradoors:spruce_glass_door"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "extradoors:blocks/spruce_glass_door"
+}

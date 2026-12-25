@@ -1,0 +1,114 @@
+in neoforge.mods.toml
+<<<<
+config = "ultimatedoors.mixins.json"
+====
+config = "ultimatedoors.mixins.json"
+
+[[mixins]]
+config = "ultimatedoors.neoforge.mixins.json"
+>>>>
+
+# No event for the client extensions, see the mixins
+in UltimateDoorsNeoForgeClient.java
+<<<<
+	private static void registerExtensions(RegisterClientExtensionsEvent event)
+	{
+		event.registerBlock(new MultiBlockPartEffects(), MalisisCoreRegistries.MULTIBLOCK_PART.get());
+		event.registerItem(new IClientItemExtensions()
+		{
+			@Override
+			public BlockEntityWithoutLevelRenderer getCustomRenderer()
+			{
+				return MalisisItemRenderer.get();
+			}
+		}, MalisisDoorsClient.itemsWithRenderer().toArray(Item[]::new));
+	}
+====
+	/** The extensions of our blocks and items, once they are registered. */
+	public static volatile java.util.Map<Object, Object> EXTENSIONS = java.util.Map.of();
+
+	private static void registerExtensions()
+	{
+		java.util.Map<Object, Object> extensions = new java.util.IdentityHashMap<>();
+		extensions.put(MalisisCoreRegistries.MULTIBLOCK_PART.get(), new MultiBlockPartEffects());
+		IClientItemExtensions renderer = new IClientItemExtensions()
+		{
+			@Override
+			public BlockEntityWithoutLevelRenderer getCustomRenderer()
+			{
+				return MalisisItemRenderer.get();
+			}
+		};
+		for (Item item : MalisisDoorsClient.itemsWithRenderer())
+			extensions.put(item, renderer);
+		EXTENSIONS = extensions;
+	}
+>>>>
+regex UltimateDoorsNeoForgeClient\.java$ ::: ^\t\tmodEventBus\.addListener\(UltimateDoorsNeoForgeClient::registerExtensions\);\n ::: 
+regex UltimateDoorsNeoForgeClient\.java$ ::: ^(\t+)MalisisDoorsClient\.registerItemProperties\(\); ::: $1registerExtensions();\n$1MalisisDoorsClient.registerItemProperties();
+
+# No screen for the options
+regex UltimateDoorsNeoForgeClient\.java$ ::: ^.*(ConfigurationScreen|IConfigScreenFactory|RegisterClientExtensionsEvent;).*\n ::: 
+
+regex UltimateDoorsNeoForge\.java$ ::: getParentEntries\(\) ::: getEntries()
+regex UltimateDoorsNeoForge\.java$ ::: event\.insertBefore\( ::: event.getEntries().putBefore(
+regex UltimateDoorsNeoForge\.java$ ::: event\.insertAfter\( ::: event.getEntries().putAfter(
+
+regex platform/Platform\.java$ ::: DataMapHooks\.getBlockWaxed\(block\) != null ::: net.minecraft.world.item.HoneycombItem.getWaxed(block.defaultBlockState()).isPresent()
+regex platform/Platform\.java$ ::: DataMapHooks\.getBlockUnwaxed\(block\) != null \|\| DataMapHooks\.getPreviousOxidizedStage\(block\) != null ::: net.minecraft.world.item.HoneycombItem.WAX_OFF_BY_BLOCK.get().containsKey(block) || net.minecraft.world.level.block.WeatheringCopper.getPrevious(block).isPresent()
+regex platform/Platform\.java$ ::: ^import net\.neoforged\.neoforge\.common\.DataMapHooks;\n ::: 
+
+# No data maps for the wax and the oxidation
+in DoorPathExtension.java
+<<<<
+	PathType getDoorPathType(BlockState state);
+====
+	PathType getDoorPathType(BlockState state);
+
+	@Override
+	default @Nullable BlockState getToolModifiedState(BlockState state, net.minecraft.world.item.context.UseOnContext context, net.neoforged.neoforge.common.ToolAction action, boolean simulate)
+	{
+		if (context.getItemInHand().canPerformAction(action))
+		{
+			net.minecraft.world.level.block.Block block = null;
+			if (action == net.neoforged.neoforge.common.ToolActions.AXE_SCRAPE)
+				block = ultimatedoors.vanilla.CopperDoors.getPrevious(state.getBlock());
+			else if (action == net.neoforged.neoforge.common.ToolActions.AXE_WAX_OFF)
+				block = ultimatedoors.vanilla.CopperDoors.getUnwaxed(state.getBlock());
+			if (block != null)
+				return block.withPropertiesOf(state);
+		}
+		return IBlockExtension.super.getToolModifiedState(state, context, action, simulate);
+	}
+>>>>
+
+# A mod only had one entry point in 1.20.5
+regex UltimateDoorsNeoForgeClient\.java$ ::: ^\t?@Mod\(.*\)\n ::: 
+regex UltimateDoorsNeoForgeClient\.java$ ::: ^import (net\.neoforged\.fml\.common\.Mod|net\.neoforged\.fml\.ModContainer|net\.neoforged\.api\.distmarker\.Dist);\n ::: 
+in UltimateDoorsNeoForgeClient.java
+<<<<
+	public static class Malisis
+	{
+		public Malisis(ModContainer container)
+		{
+			MalisisDoorsClient.init();
+		}
+	}
+====
+>>>>
+in UltimateDoorsNeoForge.java
+<<<<
+		UltimateDoors.init();
+====
+		UltimateDoors.init();
+		if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT)
+			new UltimateDoorsNeoForgeClient(modEventBus);
+>>>>
+in UltimateDoorsNeoForge.java
+<<<<
+			MalisisDoors.init();
+====
+			MalisisDoors.init();
+			if (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT)
+				nadiendev.malisisdoorsrevived.client.MalisisDoorsClient.init();
+>>>>

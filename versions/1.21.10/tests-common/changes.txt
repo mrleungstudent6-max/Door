@@ -1,0 +1,1 @@
+regex DoorTests\.java$ ::: helper\.(assertTrue|assertFalse|assertValueEqual|fail)\( ::: Checks.$1(helper, 

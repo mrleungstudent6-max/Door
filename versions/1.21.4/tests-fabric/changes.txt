@@ -1,0 +1,3 @@
+regex TestPlatform\.java$ ::: \n.*Registries\.TEST_FUNCTION.*\n ::: \n\t\tnet.minecraft.gametest.framework.GameTestRegistry.register(DoorTestFunctions.class);\n
+regex ServerLevelMixin\.java$ ::: Lnet/minecraft/world/entity/Entity;DDD ::: Lnet/minecraft/world/entity/player/Player;DDD
+regex ServerLevelMixin\.java$ ::: @Nullable Entity except ::: net.minecraft.world.entity.player.Player except

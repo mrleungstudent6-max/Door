@@ -1,0 +1,24 @@
+# ---- Rendering : in buffers, there was no SubmitNodeCollector
+regex \.java$ ::: import net\.minecraft\.client\.renderer\.SubmitNodeCollector; ::: import net.minecraft.client.renderer.MultiBufferSource;
+regex \.java$ ::: \bSubmitNodeCollector\b ::: MultiBufferSource
+regex RecordingBufferSource\.java$ ::: collector\.submitCustomGeometry\(IDENTITY, type, recorder::replay\); ::: recorder.replay(IDENTITY.last(), collector.getBuffer(type));
+regex RenderUtils\.java$ ::: (?s)\tpublic static void submitQuads\(.*?\n\t}\n\n ::: \tpublic static void submitQuads(PoseStack poseStack, MultiBufferSource collector, List<BakedQuad> quads, @Nullable BlockState state, @Nullable BlockGetter level, @Nullable BlockPos pos, int light, int overlay, float alpha, @Nullable QuadHandler handler)\n\t{\n\t\tif (quads.isEmpty() || alpha <= 0)\n\t\t\treturn;\n\t\tVertexConsumer consumer = collector.getBuffer(blockAtlasType(alpha < 1 || state != null && ultimatedoors.client.RenderLayers.isTranslucent(state.getBlock())));\n\t\trenderQuads(poseStack.last(), consumer, quads, state, level, pos, light, overlay, alpha, handler);\n\t}\n\n
+regex RenderUtils\.java$ ::: collector\.submitCustomGeometry\(poseStack, renderType, \(pose, consumer\) -> renderBox\(pose, consumer, (.*)\)\); ::: renderBox(poseStack.last(), collector.getBuffer(renderType), $1);
+regex MalisisItemSpecialRenderer\.java$ ::: void submit\( ::: void render(
+regex MalisisItemSpecialRenderer\.java$ ::: boolean hasFoil, int outlineColor\) ::: boolean hasFoil)
+regex ForcefieldStateProperty\.java$ ::: \bItemOwner\b ::: LivingEntity
+regex (MalisisDoorsClient|ClientRegistries)\.java$ ::: , S extends BlockEntityRenderState> ::: >
+regex (MalisisDoorsClient|ClientRegistries)\.java$ ::: BlockEntityRendererProvider<R, S> ::: BlockEntityRendererProvider<R>
+regex \.java$ ::: BlockEntityRendererProvider<\?, \?> ::: BlockEntityRendererProvider<?>
+regex MalisisDoorsClient\.java$ ::: ^import .*BlockEntityRenderState;\n ::: 
+regex RenderUtils\.java$ ::: Minecraft\.getInstance\(\)\.getAtlasManager\(\)\.get\(new Material\(TextureAtlas\.LOCATION_BLOCKS, location\)\) ::: Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(location)
+regex RenderUtils\.java$ ::: ^import .*\.Material;\n ::: 
+regex MalisisItemSpecialRenderer\.java$ ::: SpecialModelRenderer\.BakingContext context ::: net.minecraft.client.model.geom.EntityModelSet models
+
+# ---- Others
+regex \.java$ ::: \.noCollision\(\) ::: .noCollission()
+regex SaloonDoorBlock\.java$ ::: InsideBlockEffectApplier effectApplier, boolean isPrecise\) ::: InsideBlockEffectApplier effectApplier)
+regex SaloonDoorBlock\.java$ ::: effectApplier, isPrecise\) ::: effectApplier)
+regex DoorTests\.java$ ::: InsideBlockEffectApplier\.NOOP, true\) ::: InsideBlockEffectApplier.NOOP)
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: new InclusiveRange<>\(SharedConstants\.getCurrentVersion\(\)\.packVersion\(type\)\) ::: SharedConstants.getCurrentVersion().packVersion(type), java.util.Optional.empty()
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: ^import .*InclusiveRange;\n ::: 

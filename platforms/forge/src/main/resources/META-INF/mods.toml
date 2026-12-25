@@ -9,9 +9,9 @@ showAsResourcePack = false
 modId = "ultimatedoors"
 version = "${mod_version}"
 displayName = "Ultimate Doors"
-authors = "Bundle of the works of Sketch Macaw & Peachy, Ordinastie, NadienDev, FizzWare, Kitteh6660, WenXin2, Blodhgarm, froyo4u and contributors"
+authors = "Bundle of the works of Sketch Macaw & Peachy, Ordinastie, NadienDev, FizzWare, Kitteh6660, WenXin2, ExtraCrafTX, Blodhgarm, froyo4u and contributors"
 description = '''Decorative, animated, tall and interactive doors.
-Macaw's Doors, Malisis Doors, Dramatic Doors and Door Knocking in one file, made to work together: the Macaw and tall doors are animated, and you can knock on all of them.'''
+Macaw's Doors, Malisis Doors, Dramatic Doors, Extra Doors and Door Knocking in one file, made to work together: the Macaw and tall doors are animated, and you can knock on all of them.'''
 
 [[mods]]
 modId = "malisiscore"
@@ -36,6 +36,14 @@ displayName = "Macaw's Doors"
 authors = "Sketch Macaw & Sketch Peachy"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/macaws-doors"
 description = '''Adds a lot of new doors, with vanilla and unique styles.'''
+
+[[mods]]
+modId = "extradoors"
+version = "${extradoors_version}"
+displayName = "Extra Doors"
+authors = "ExtraCrafTX"
+displayURL = "https://github.com/ExtraCrafTX/ExtraDoors"
+description = '''Gold, bamboo, glass and purpur doors and trapdoors which each have their own trick, and doors with a glass pane.'''
 
 [[mods]]
 modId = "dramaticdoors"
@@ -111,6 +119,20 @@ versionRange = "${forge_minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
+[[dependencies.extradoors]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.extradoors]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${forge_minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
 [[dependencies.dramaticdoors]]
 modId = "forge"
 mandatory = true
@@ -162,6 +184,13 @@ side = "BOTH"
 
 [[dependencies.ultimatedoors]]
 modId = "dramaticdoors"
+mandatory = true
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.ultimatedoors]]
+modId = "extradoors"
 mandatory = true
 versionRange = "[0,)"
 ordering = "AFTER"

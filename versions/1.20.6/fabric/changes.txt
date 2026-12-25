@@ -1,0 +1,2 @@
+regex SectionCompilerMixin\.java$ ::: @Mixin\(SectionCompiler\.class\) ::: @Mixin(targets = "net.minecraft.client.renderer.chunk.SectionRenderDispatcher\$RenderSection\$RebuildTask")
+regex SectionCompilerMixin\.java$ ::: ^import .*SectionCompiler;\n ::: 

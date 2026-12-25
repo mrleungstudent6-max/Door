@@ -1,0 +1,16 @@
+regex UltimateDoorsFabric\.java$ ::: ^\t\tItemGroupEvents\.MODIFY_ENTRIES_ALL.*\n ::: 
+regex UltimateDoorsFabric\.java$ ::: (?s)\tstatic void registerTabs\(\)\n.*?\n\t}\n\n ::: 
+regex UltimateDoorsFabric\.java$ ::: \bregisterTabs\(\); ::: ultimatedoors.registry.BundledTab.registerAll();
+regex UltimateDoorsFabric\.java$ ::: (?s)\n\tprivate record TabContents\(.*?\n\t}\n(?=}) ::: 
+regex UltimateDoorsFabric\.java$ ::: ^import (net\.fabricmc\.fabric\.api\.itemgroup\.v1\.\w+|ultimatedoors\.registry\.CreativeTabContents|net\.minecraft\.world\.item\.CreativeModeTab\.TabVisibility);\n ::: 
+regex MappedRegistryMixin\.java$ ::: ^\t@Shadow\n\t@Final\n\tResourceKey<\? extends Registry<T>> key;\n\n ::: 
+regex MappedRegistryMixin\.java$ ::: ^import org\.spongepowered\.asm\.mixin\.Final;\n ::: 
+regex MappedRegistryMixin\.java$ ::: \bkey\.equals\(Registries\.BLOCK\) ::: ((Registry<?>) (Object) this).key().equals(Registries.BLOCK)
+regex MappedRegistryMixin\.java$ ::: ResourceKey\.create\(key, newId\) ::: ResourceKey.create(((Registry<T>) (Object) this).key(), newId)
+regex ModelBakeryMixin\.java$ ::: "bakeModels" ::: "uploadTextures"
+regex ModelBakeryMixin\.java$ ::: \bCallbackInfo\b(?! info) ::: CallbackInfoReturnable
+regex ModelBakeryMixin\.java$ ::: \bCallbackInfo info ::: CallbackInfoReturnable<net.minecraft.client.renderer.texture.AtlasSet> info
+regex fabric\.mod\.json$ ::: "fabric-api": ">= ::: "fabric": ">=
+regex ultimatedoors\.fabric\.mixins\.json$ ::: "ServerPlayerGameModeMixin" ::: "ServerPlayerGameModeMixin",\n    "WalkNodeEvaluatorMixin"
+regex UltimateDoorsFabric\.java$ ::: ^\t\t\tif \(block instanceof DoorPathExtension door\)\n.*\n ::: 
+regex UltimateDoorsFabric\.java$ ::: ^import (net\.fabricmc\.fabric\.api\.registry\.LandPathNodeTypesRegistry|ultimatedoors\.platform\.DoorPathExtension);\n ::: 

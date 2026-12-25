@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_glass_door",
+  "ingredients": [
+    "minecraft:warped_door",
+    "minecraft:glass_pane"
+  ],
+  "result": {
+    "id": "extradoors:warped_glass_door",
+    "count": 1
+  }
+}

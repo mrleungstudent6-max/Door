@@ -1,0 +1,33 @@
+regex META-INF/mods\.toml$ ::: loaderVersion = ".*" ::: loaderVersion = "[40,41)"
+regex BigDoorRecipe\.java$ ::: SERIALIZER = new RecipeSerializer<>\(\) ::: SERIALIZER = new ultimatedoors.forge.ForgeSerializer<BigDoorRecipe>()
+regex platform/Platform\.java$ ::: NetworkHooks\.openScreen\( ::: NetworkHooks.openGui(
+
+# ---- The registries
+regex UltimateDoorsForge\.java$ ::: ^\t\tmodBus\.addListener\(EventPriority\.NORMAL, \(RegisterEvent event\).*\n ::: \t\tRegistryEvents.listen(modBus);\n
+regex UltimateDoorsForge\.java$ ::: ^\t\tmodBus\.addListener\(EventPriority\.\w+, \(RegisterEvent event\).*\n ::: 
+regex UltimateDoorsForge\.java$ ::: (?s)\t@SuppressWarnings\(\{ "unchecked", "rawtypes" }\)\n\tprivate static void register\(RegisterEvent.*?\n\t}\n\n ::: 
+regex UltimateDoorsForge\.java$ ::: ^import (net\.minecraftforge\.registries\.RegisterEvent|net\.minecraftforge\.eventbus\.api\.EventPriority|net\.minecraft\.resources\.ResourceKey|ultimatedoors\.registry\.Registration);\n ::: 
+
+# ---- The events
+regex UltimateDoorsForge\.java$ ::: net\.minecraftforge\.event\.level\. ::: net.minecraftforge.event.world.
+regex UltimateDoorsForge\.java$ ::: event\.getLevel\(\) ::: event.getWorld()
+regex UltimateDoorsForge\.java$ ::: event\.getEntity\(\) ::: event.getPlayer()
+regex UltimateDoorsForge\.java$ ::: event\.getItemStack\(\) ::: event.getItemStack()
+
+# ---- The client
+regex UltimateDoorsForgeClient\.java$ ::: \(ModelEvent\.BakingCompleted event\) -> BlockModels\.change\(event\.getModels\(\) ::: (net.minecraftforge.client.event.ModelBakeEvent event) -> BlockModels.change(event.getModelRegistry()
+regex UltimateDoorsForgeClient\.java$ ::: ^import net\.minecraftforge\.client\.event\.ModelEvent;\n ::: 
+regex UltimateDoorsForgeClient\.java$ ::: ModelData\.builder\(\)\.with\(HIDDEN, true\) ::: new net.minecraftforge.client.model.data.ModelDataMap.Builder().withInitial(HIDDEN, true)
+regex UltimateDoorsForgeClient\.java$ ::: \bModelData\b(?!Map) ::: IModelData
+regex UltimateDoorsForgeClient\.java$ ::: IModelData data, @Nullable RenderType renderType\) ::: IModelData data)
+regex UltimateDoorsForgeClient\.java$ ::: random, data, renderType\) ::: random, data)
+regex UltimateDoorsForgeClient\.java$ ::: data\.has\(HIDDEN\) ::: data.hasProperty(HIDDEN)
+regex UltimateDoorsForgeClient\.java$ ::: ^import net\.minecraft\.client\.renderer\.RenderType;\n ::: 
+regex SpecialItems\.java$ ::: net\.minecraftforge\.client\.extensions\.common\.IClientItemExtensions ::: net.minecraftforge.client.IItemRenderProperties
+regex SpecialItems\.java$ ::: IClientItemExtensions ::: IItemRenderProperties
+regex SpecialItems\.java$ ::: getCustomRenderer\(\) ::: getItemStackRenderer()
+
+# The Jade of this version has the packages of WTHIT on Forge, which is supported
+delete .*MalisisDoorsJadePlugin.*
+regex DoorPathExtension\.java$ ::: BlockPathTypes getBlockPathType\( ::: BlockPathTypes getAiPathNodeType(
+regex ServerPlayerGameModeMixin\.java$ ::: int maxY, int sequence, ::: int maxY, 

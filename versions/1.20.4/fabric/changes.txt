@@ -1,0 +1,42 @@
+regex fabric\.mod\.json$ ::: "java": ">=21" ::: "java": ">=17"
+regex UltimateDoorsFabric\.java$ ::: Registries\.DATA_COMPONENT_TYPE,\s* ::: 
+regex ClientPacketListenerMixin\.java$ ::: loadWithComponents\(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup\$Provider;\)V ::: load(Lnet/minecraft/nbt/CompoundTag;)V
+regex ClientPacketListenerMixin\.java$ ::: CompoundTag tag, HolderLookup\.Provider registries, ::: CompoundTag tag,
+regex ClientPacketListenerMixin\.java$ ::: \(tag, registries\) ::: (tag)
+regex ClientPacketListenerMixin\.java$ ::: original\.call\(blockEntity, tag, registries\) ::: original.call(blockEntity, tag)
+regex ClientPacketListenerMixin\.java$ ::: ^import net\.minecraft\.core\.HolderLookup;\n ::: 
+regex platform/Platform\.java$ ::: new ExtendedScreenHandlerType<T, BlockPos>\(factory::create, BlockPos\.STREAM_CODEC\) ::: new ExtendedScreenHandlerType<T>((id, inventory, buffer) -> factory.create(id, inventory, buffer.readBlockPos()))
+regex platform/Platform\.java$ ::: new ExtendedScreenHandlerFactory<BlockPos>\(\) ::: new ExtendedScreenHandlerFactory()
+regex platform/Platform\.java$ ::: public BlockPos getScreenOpeningData\(ServerPlayer player\)\n\t\t\t\{\n\t\t\t\treturn pos; ::: public void writeScreenOpeningData(ServerPlayer player, net.minecraft.network.FriendlyByteBuf buffer)\n\t\t\t{\n\t\t\t\tbuffer.writeBlockPos(pos);
+regex platform/Platform\.java$ ::: ^import net\.minecraft\.core\.registries\.BuiltInRegistries;\n ::: 
+regex ^data/malisisdoors/recipes/.*\.json$ ::: "tag":\s*"c:glass_blocks/colorless" ::: "item": "minecraft:glass"
+# The packets were buffers with an id
+regex FabricConfig\.java$ ::: (?s)\t/\*\* The options of the server\. \*/\n\tpublic record Sync\(.*?\n\t\}\n ::: \t/** The packet with the options of the server. */\n\tpublic static final net.minecraft.resources.ResourceLocation SYNC = MalisisDoors.id("config");\n
+in FabricConfig.java
+<<<<
+		PayloadTypeRegistry.playS2C().register(Sync.TYPE, Sync.CODEC);
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> sender.sendPacket(new Sync(local)));
+====
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			FriendlyByteBuf buffer = net.fabricmc.fabric.api.networking.v1.PacketByteBufs.create();
+			buffer.writeMap(local, FriendlyByteBuf::writeUtf, FriendlyByteBuf::writeBoolean);
+			sender.sendPacket(SYNC, buffer);
+		});
+>>>>
+regex FabricConfig\.java$ ::: ^import net\.(fabricmc\.fabric\.api\.networking\.v1\.PayloadTypeRegistry|minecraft\.network\.protocol\.common\.custom\.CustomPacketPayload);\n ::: 
+in UltimateDoorsFabricClient.java
+<<<<
+		ClientPlayNetworking.registerGlobalReceiver(FabricConfig.Sync.TYPE, (sync, context) -> {
+			if (!context.client().hasSingleplayerServer())
+				FabricConfig.setRemote(sync.values());
+		});
+====
+		ClientPlayNetworking.registerGlobalReceiver(FabricConfig.SYNC, (minecraft, handler, buffer, sender) -> {
+			Map<String, Boolean> values = buffer.readMap(net.minecraft.network.FriendlyByteBuf::readUtf, net.minecraft.network.FriendlyByteBuf::readBoolean);
+			if (!minecraft.hasSingleplayerServer())
+				FabricConfig.setRemote(values);
+		});
+>>>>
+regex RenderUtils\.java$ ::: consumer\.putBulkData\(pose, quad, brightness, (.*), \(color >>> 24\) / 255F, lights ::: ultimatedoors.fabric.FadedConsumer.of(consumer, (color >>> 24) / 255F).putBulkData(pose, quad, brightness, $1, lights
+use 1.20.1/fabric/ultimatedoors/fabric/FadedConsumer.java
+use 1.20.1/fabric/ultimatedoors/fabric/mixin/MappedRegistryMixin.java

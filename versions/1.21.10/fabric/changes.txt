@@ -1,0 +1,1 @@
+regex MainMixin\.java$ ::: Lnet/minecraft/util/Util; ::: Lnet/minecraft/Util;

@@ -5,7 +5,7 @@ apply from: "$projectDir/../../gradle/versions.gradle"
 
 def root = file("$projectDir/../..")
 def moduleDirs = ['common', 'libraries/malisis_core', 'modules/macaws_doors', 'modules/malisis_doors', 'modules/dramatic_doors',
-                  'modules/door_knocking', 'integrations', 'platforms/vanilla', "platforms/$loader"].collect { "$root/$it" }
+                  'modules/extra_doors', 'modules/door_knocking', 'integrations', 'platforms/vanilla', "platforms/$loader"].collect { "$root/$it" }
 def resourceDirs = moduleDirs.collectMany { ["$it/src/main/resources", "$it/src/generated/resources"] }
 
 def rootProperties = new Properties()

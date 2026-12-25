@@ -1,0 +1,100 @@
+# ---- No bamboo wood
+drop-ids (?<![a-z_])(?<!extradoors:)((short|tall|animated)_(macaw_)?bamboo_|bamboo_|big_door_bamboo_)
+regex ModBlocks\.java$ ::: ^\t\tvanilla(Door|TrapDoor|FenceGate)\("bamboo".*\n ::: 
+regex ModBlocks\.java$ ::: ^\tpublic static final .*door3x3\("bamboo".*\n ::: 
+regex BlockInit\.java$ ::: ^\tpublic static final .*"bamboo_.*\n ::: 
+regex TabInit\.java$ ::: "bamboo_\w+",? ? ::: 
+regex DDRegistry\.java$ ::: ^.*Blocks\.BAMBOO_DOOR.*\n ::: 
+regex MacawCompat\.java$ ::: ^.*(TALL|SHORT)_MACAW_BAMBOO_.*\n ::: 
+regex compat/registries/.*\.java$ ::: Blocks\.BAMBOO_DOOR ::: Blocks.OAK_DOOR
+regex (DDContent|DoorTests)\.java$ ::: "(minecraft:bamboo_door|bamboo)", ? ::: 
+regex vanilla/(BlockSetType|WoodType)\.java$ ::: (?s)\tpublic static final \w+ BAMBOO = .*?\);\n ::: 
+regex DDRegistry\.java$ ::: \|\| type == BlockSetType\.BAMBOO ::: 
+regex compat/registries/.*\.java$ ::: BlockSetType\.BAMBOO ::: BlockSetType.OAK
+
+# ---- The registries
+regex \.java$ ::: net\.minecraft\.core\.registries\.(BuiltInRegistries|Registries)\b ::: ultimatedoors.vanilla.$1
+
+# ---- The creative tabs
+regex DDContent\.java$ ::: (?s)\tif \(tab == CreativeModeTabs\.BUILDING_BLOCKS\) \{(.*?)\n    \t}\n    \tif \(tab == CreativeModeTabs\.REDSTONE_BLOCKS\) \{.*?\n    \t}\n ::: \tif (tab == CreativeModeTab.TAB_REDSTONE) {$1\n    \t}\n
+regex DDContent\.java$ ::: ^import net\.minecraft\.world\.item\.CreativeModeTabs;\n ::: 
+
+# ---- The packs are streams
+regex pack/\w+Pack\.java$|AnimatedCopiesPack\.java$ ::: Platform\.addPack\(type, consumer -> \{ ::: Platform.addPack(type, (consumer, constructor) -> {
+regex GeneratedPack\.java$ ::: Pack\.readMetaAndCreate\(id, Component\.literal\(title\), true, name -> new GeneratedPack\(name, (.*?)\), type, Pack ::: new Pack(id, true, () -> new GeneratedPack(id, $1), Component.literal(title), Component.literal(title), net.minecraft.server.packs.repository.PackCompatibility.COMPATIBLE, Pack
+regex GeneratedPack\.java$ ::: Pack\.Position\.BOTTOM, PackSource ::: Pack.Position.BOTTOM, false, PackSource
+regex AnimatedCopiesPack\.java$ ::: Pack\.readMetaAndCreate\((.*?), title, true, id -> new AnimatedCopiesPack\(id, title, type\), type, Pack\.Position\.BOTTOM, ::: new Pack($1, true, () -> new AnimatedCopiesPack($1, title, type), title, title, net.minecraft.server.packs.repository.PackCompatibility.COMPATIBLE, Pack.Position.BOTTOM, false, 
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: (@Nullable )?IoSupplier<InputStream> getRootResource\(String\.\.\. elements\) ::: InputStream getRootResource(String element)
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: (?s)public (@Nullable )?IoSupplier<InputStream> getResource\(.*?\n\t} ::: public InputStream getResource(PackType type, ResourceLocation location) throws java.io.IOException\n\t{\n\t\tbyte[] bytes = type == this.type ? files().get(location) : null;\n\t\tif (bytes == null)\n\t\t\tthrow new java.io.FileNotFoundException(location.toString());\n\t\treturn new ByteArrayInputStream(bytes);\n\t}\n\n\t@Override\n\tpublic boolean hasResource(PackType type, ResourceLocation location)\n\t{\n\t\treturn type == this.type && files().containsKey(location);\n\t}
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: (?s)public void listResources\(.*?\n\t} ::: public java.util.Collection<ResourceLocation> getResources(PackType type, String namespace, String path, java.util.function.Predicate<ResourceLocation> filter)\n\t{\n\t\tif (type != this.type)\n\t\t\treturn Set.of();\n\t\treturn files().keySet().stream().filter(location -> location.getNamespace().equals(namespace) && location.getPath().startsWith(path + "/") && filter.test(location)).toList();\n\t}
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: public String packId\(\) ::: public String getName()
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: (?s)\t@Override\n\tpublic boolean isBuiltin\(\)\n\t\{.*?\n\t}\n\n ::: 
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: ^import net\.minecraft\.server\.packs\.resources\.IoSupplier;\n ::: 
+
+# ---- The behavior of the villagers is a class
+delete com/fizzware/dramaticdoors/entity/ai/goal/AnyDoorBehavior.java
+delete com/fizzware/dramaticdoors/entity/ai/goal/OpenTallDoorsTask.java
+delete com/fizzware/dramaticdoors/entity/ai/goal/OpenShortDoorsTask.java
+
+# ---- Names
+regex \.java$ ::: com\.mojang\.math\.Axis\b ::: com.mojang.math.Vector3f
+regex \.java$ ::: \bAxis\.([XYZ][PN])\b ::: Vector3f.$1
+regex ultimatedoors\.vanilla\.mixins\.json$ ::: "DoorBlockAccessor", ::: "CreativeModeTabMixin",\n    "DoorBlockAccessor",
+regex ultimatedoors\.vanilla\.mixins\.json$ ::: "HoneycombItemMixin" ::: "HoneycombItemMixin",\n    "ItemSearchMixin"
+
+# ---- The math is of the game, not JOML
+regex Transformable\.java$ ::: poseStack\.mulPose\(new Quaternionf\(\)\.rotateAxis\(\(float\) Math\.toRadians\(angle\), x, y, z\)\); ::: Vector3f axis = new Vector3f(x, y, z);\n\t\taxis.normalize();\n\t\tposeStack.mulPose(axis.rotationDegrees(angle));
+regex Transformable\.java$ ::: ^import org\.joml\.Quaternionf; ::: import com.mojang.math.Vector3f;
+regex ObjModel\.java$ ::: Vector3f normal = a\.cross\(b\); ::: a.cross(b);\n\t\t\tVector3f normal = a;
+regex \.java$ ::: ^import org\.joml\.Vector3f; ::: import com.mojang.math.Vector3f;
+regex ObjModel\.java$ ::: ^\t\t\tif \(normal\.lengthSquared\(\) > 0\)\n\t ::: 
+regex ObjModel\.java$ ::: \bnormal\.([xyz]); ::: normal.$1();
+regex TestPlatform\.java$ ::: new ServerPlayer\(level\.getServer\(\), level, profile\) ::: new ServerPlayer(level.getServer(), level, profile, null)
+
+# ---- The doors have no sounds of their own: they come from the material
+delete ultimatedoors/mixin/FenceGateBlockAccessor\.java$
+delete ultimatedoors/mixin/TrapDoorBlockAccessor\.java$
+delete ultimatedoors/vanilla/mixin/DoorBlockAccessor\.java$
+regex ultimatedoors\.mixins\.json$ ::: (?s)"mixins": \[.*?\],\s*"client" ::: "client"
+regex ultimatedoors\.vanilla\.mixins\.json$ ::: "DoorBlockAccessor",\s* ::: 
+regex vanilla/Materials\.java$ ::: : BlockSetType\.of(Trap)?Door\(.*\); ::: : BlockSetType.OAK;
+regex vanilla/Materials\.java$ ::: ^import ultimatedoors\..*(TrapDoorBlockAccessor|DoorBlockAccessor);\n ::: 
+regex vanilla/BlockSetType\.java$ ::: (?s)\n\t/\*\* The type of a door of another mod.*\z ::: }\n
+regex vanilla/(BlockSetType|WoodType)\.java$ ::: SoundEvents\.NETHER_WOOD_FENCE ::: SoundEvents.FENCE
+regex vanilla/BlockSetType\.java$ ::: SoundEvents\.NETHER_WOOD_ ::: SoundEvents.WOODEN_
+regex vanilla/BlockSetType\.java$ ::: SoundType\.NETHER_WOOD ::: SoundType.WOOD
+regex ModBlocks\.java$ ::: new WoodType\(id\.toString\(\), .*\), ::: WoodType.OAK,
+regex ModBlocks\.java$ ::: ^import ultimatedoors\.mixin\.FenceGateBlockAccessor;\n ::: 
+regex DoorBlockMixin\.java$ ::: Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundEvent;\)V ::: )V
+regex (MalisisDoorBlock|MalisisTrapDoorBlock|MalisisFenceGateBlock)\.java$ ::: \.dynamicShape\(\), type\.\w+\(\), type\.\w+\(\)\); ::: .dynamicShape());
+regex objects/JapaneseDoors\.java$ ::: super\(properties, type\.\w+\(\), type\.\w+\(\)\); ::: super(properties);
+regex BlockInit\.java$ ::: new DoorBlock\((.*), type\.doorClose\(\), type\.doorOpen\(\)\)\); ::: new DoorBlock($1));
+
+# ---- The recipes have no category
+regex BigDoorRecipe\.java$ ::: ^\t+CraftingBookCategory\.CODEC\.byName.*\n ::: 
+regex BigDoorRecipe\.java$ ::: buffer\.readEnum\(CraftingBookCategory\.class\),  ::: 
+regex BigDoorRecipe\.java$ ::: ^\t+buffer\.writeEnum\(recipe\.category\(\)\);\n ::: 
+regex BigDoorRecipe\.java$ ::: CraftingBookCategory category,  ::: 
+regex BigDoorRecipe\.java$ ::: super\(id, category\); ::: super(id);
+regex MalisisDoorsJeiPlugin\.java$ ::: CraftingBookCategory\.REDSTONE,  ::: 
+regex \.java$ ::: ^import net\.minecraft\.(core\.HolderGetter|world\.flag\.FeatureFlag|world\.item\.crafting\.CraftingBookCategory);\n ::: 
+
+# ---- Methods
+regex \.java$ ::: SoundEvent\.createVariableRangeEvent\( ::: new SoundEvent(
+regex ForcefieldItem\.java$ ::: SoundEvents\.NOTE_BLOCK_BASS\.value\(\) ::: SoundEvents.NOTE_BLOCK_BASS
+regex ModBlocks\.java$ ::: SoundType\.NETHER_WOOD ::: SoundType.WOOD
+regex DoorFactoryScreen\.java$ ::: \bButton\s*\.builder\( ::: ultimatedoors.client.Buttons.builder(
+regex (JapaneseDoors|ShortDoorBlock|TallDoorBlock)\.java$ ::: level\.playSound\(entity, pos, ::: level.playSound(entity instanceof net.minecraft.world.entity.player.Player player ? player : null, pos,
+regex AnimatedCopiesPack\.java$ ::: copy\.id\(\)\.withPath\(path -> "blockstates/" \+ path \+ "\.json"\) ::: new ResourceLocation(copy.id().getNamespace(), "blockstates/" + copy.id().getPath() + ".json")
+regex (WeatheringDoorBlock|CopperDoors)\.java$ ::: \bid\.withPath\( ::: new ResourceLocation(id.getNamespace(), 
+regex EasyJsonConfig\.java$ ::: mixedObject\.asMap\(\)\.putAll\(configObject\.asMap\(\)\); ::: configObject.entrySet().forEach(entry -> mixedObject.add(entry.getKey(), entry.getValue()));
+
+# ---- The tests
+regex DoorTests\.java$ ::: \bhelper\.assertTrue\( ::: assertTrue(helper, 
+regex DoorTests\.java$ ::: (?s)}\s*\z ::: \n\tprivate static void assertTrue(GameTestHelper helper, boolean condition, String message)\n\t{\n\t\tif (!condition)\n\t\t\thelper.fail(message);\n\t}\n}\n
+regex DoorTests\.java$ ::: Level\.ExplosionInteraction\.TNT ::: net.minecraft.world.level.Explosion.BlockInteraction.DESTROY
+regex ClientTest\.java$ ::: \.contents\(\)\.name\(\) ::: .getName()
+regex ClientTest\.java$ ::: CreativeModeInventoryScreen\(minecraft\.player, minecraft\.level\.enabledFeatures\(\), false\) ::: CreativeModeInventoryScreen(minecraft.player)
+
+# ---- Extra Doors
+regex Extra(Door|Trapdoor)Block\.java$ ::: type\), type\.\w+\(\), type\.\w+\(\)\); ::: type));

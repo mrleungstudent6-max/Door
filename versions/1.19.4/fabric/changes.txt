@@ -1,0 +1,14 @@
+# ---- The creative tabs
+in UltimateDoorsFabric.java
+<<<<
+		ItemGroupEvents.MODIFY_ENTRIES_ALL.register((tab, output) -> BuiltInRegistries.CREATIVE_MODE_TAB	.getResourceKey(tab)
+																												.ifPresent(key -> DDContent.assignItemsToTabs(key, new TabContents(output))));
+====
+		ItemGroupEvents.MODIFY_ENTRIES_ALL.register((tab, output) -> DDContent.assignItemsToTabs(tab, new TabContents(output)));
+>>>>
+regex UltimateDoorsFabric\.java$ ::: ^(\t@SuppressWarnings\(\{ "unchecked", "rawtypes" \}\)\n\tstatic void register\() ::: \tstatic void registerTabs()\n\t{\n\t\tfor (int phase = Registration.NORMAL; phase <= Registration.LAST; phase++)\n\t\t\tRegistration.run(ultimatedoors.registry.CreativeTab.REGISTRY, phase, (id, value) -> {\n\t\t\t\tultimatedoors.registry.CreativeTab tab = (ultimatedoors.registry.CreativeTab) value;\n\t\t\t\tnet.minecraft.world.item.CreativeModeTab.Builder builder = net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup.builder(id);\n\t\t\t\ttab.configure(builder);\n\t\t\t\ttab.set(builder.build());\n\t\t\t});\n\t}\n\n$1
+regex platform/Platform\.java$ ::: ^import net\.fabricmc\.fabric\.api\.itemgroup\.v1\.FabricItemGroup;\n ::: 
+regex UltimateDoorsFabric\.java$ ::: Registries\.RECIPE_SERIALIZER,\s*Registries\.CREATIVE_MODE_TAB\) ::: Registries.RECIPE_SERIALIZER)
+regex UltimateDoorsFabric\.java$ ::: ^(\t\tREGISTRIES\.forEach\(.*\n) ::: $1\t\tregisterTabs();\n
+regex fabric/mixin/EntityMixin\.java$ ::: public abstract Level level\(\); ::: public Level level;
+regex fabric/mixin/EntityMixin\.java$ ::: getController\(level\(\), ::: getController(this.level,

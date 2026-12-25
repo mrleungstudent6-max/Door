@@ -1,0 +1,27 @@
+# ---- No copper doors
+drop-ids (?<![a-z_])(short_|tall_|animated_)?(waxed_)?((exposed|weathered|oxidized)_)?copper_(trap)?door(_[a-z_]+)?(?![a-z_])
+regex ModBlocks\.java$ ::: ^\t\tvanilla(Door|TrapDoor)\(".*BlockSetType\.COPPER\);\n ::: 
+regex DDContent\.java$ ::: "iron",\n\s*"copper".*"waxed_oxidized_copper"\) ::: "iron")
+regex DDRegistry\.java$ ::: ^.*Blocks\.\w*COPPER_DOOR.*\n ::: 
+regex \.java$ ::: (?s)[ \t]*@Override\n[ \t]*(?:protected|public) com\.mojang\.serialization\.MapCodec<[^\n]*> codec\(\)\s*\{.*?\n(?:\t|    )\}\n ::: 
+regex \.java$ ::: (?s)[ \t]*@Override\n[ \t]*(?:protected|public) void onExplosionHit\(.*?\n(?:\t|    )\}\n ::: 
+regex \.java$ ::: public BlockState playerWillDestroy\( ::: public void playerWillDestroy(
+regex \.java$ ::: return super\.playerWillDestroy\( ::: super.playerWillDestroy(
+regex \.java$ ::: super\(type, properties(\.dynamicShape\(\))?\); ::: super(properties$1, type);
+regex BlockInit\.java$ ::: new DoorBlock\(type, properties\) ::: new DoorBlock(properties, type)
+regex DoorBlockMixin\.java$ ::: <init>\(Lnet/minecraft/world/level/block/state/properties/BlockSetType;Lnet/minecraft/world/level/block/state/BlockBehaviour\$Properties;\) ::: <init>(Lnet/minecraft/world/level/block/state/BlockBehaviour\$Properties;Lnet/minecraft/world/level/block/state/properties/BlockSetType;)
+regex \.java$ ::: Properties\.ofFullCopy\( ::: Properties.copy(
+regex \.java$ ::: this\.changeOverTime\( ::: this.onRandomTick(
+regex \.java$ ::: (this\.weatherState|WeatherState\.values\(\)\[[^\]]*\])\.getSerializedName\(\) ::: $1.name().toLowerCase(java.util.Locale.ROOT)
+
+regex BigDoorRecipe\.java$ ::: ItemStack\.ITEM_WITH_COUNT_CODEC ::: net.minecraft.world.item.crafting.CraftingRecipeCodecs.ITEMSTACK_OBJECT_CODEC
+
+regex \.java$ ::: getCloneItemStack\(LevelReader level, BlockPos pos, BlockState state\) ::: getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state)
+
+# ---- Tests
+regex DoorTests\.java$ ::: , "minecraft:copper_door" ::: 
+regex DoorTests\.java$ ::: ^\t\tadd\("copper", 20, DoorTests::copper\);\n ::: 
+regex DoorTests\.java$ ::: (?s)\tprivate static void copper\(.*?\n\t\}\n ::: 
+
+# ---- Extra Doors
+regex extradoors/block/DoorTypes\.java$ ::: openedByHand, true, true, BlockSetType\.PressurePlateSensitivity\.EVERYTHING, ::: openedByHand,

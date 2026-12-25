@@ -1,0 +1,10 @@
+use 1.20.1/forge/ultimatedoors/mixin/FenceGateBlockAccessor.java
+in ModBlocks.java
+<<<<
+										((FenceGateBlockAccessor) gate).ultimatedoors$getType(),
+====
+										new WoodType(	id.toString(), BlockSetType.OAK, gate.defaultBlockState().getSoundType(), net.minecraft.world.level.block.SoundType.HANGING_SIGN,
+														((FenceGateBlockAccessor) gate).ultimatedoors$getCloseSound(), ((FenceGateBlockAccessor) gate).ultimatedoors$getOpenSound()),
+>>>>
+delete ultimatedoors/forge/mixin/AxeItemMixin\.java$
+regex ultimatedoors\.forge\.mixins\.json$ ::: "AxeItemMixin",\s* ::: 

@@ -1,0 +1,5 @@
+# The sounds were not in a holder
+regex ServerLevelMixin\.java$ ::: Lnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource; ::: Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;
+regex ServerLevelMixin\.java$ ::: Holder<SoundEvent> sound ::: SoundEvent sound
+regex ServerLevelMixin\.java$ ::: sound\.value\(\) ::: sound
+regex ServerLevelMixin\.java$ ::: ^import net\.minecraft\.core\.Holder;\n ::: 

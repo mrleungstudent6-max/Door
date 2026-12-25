@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "ultimatedoors.neoforge.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "HoneycombItemMixin",
+    "MappedRegistryMixin"
+  ],
+  "client": [
+    "BlockMixin",
+    "ItemMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

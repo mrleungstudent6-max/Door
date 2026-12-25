@@ -58,6 +58,7 @@ legacyForge {
             gameDirectory = file("$runsDir/$fml/gametest")
             systemProperty 'forge.enabledGameTestNamespaces', 'ultimatedoors_tests'
             loadedMods = [mods.ultimatedoors, mods.ultimatedoors_tests]
+            if (findProperty('forge_test_mixins')) programArguments.addAll '--mixin.config', forge_test_mixins
         }
         clientTest {
             client()
@@ -65,19 +66,23 @@ legacyForge {
             gameDirectory = file("$runsDir/$fml/clienttest")
             systemProperty 'ultimatedoors.clientTest', 'true'
             systemProperty 'ultimatedoors.firstRow', findProperty('firstRow') ?: '0'
-            programArguments.addAll '--quickPlaySingleplayer', 'test', '--width', '1280', '--height', '720'
+            // the older games can't start with a world: the test opens it
+            if (!(minecraft_version =~ /^1\.1[89]/)) programArguments.addAll '--quickPlaySingleplayer', 'test'
+            programArguments.addAll '--width', '1280', '--height', '720'
             loadedMods = [mods.ultimatedoors, mods.ultimatedoors_tests]
+            if (findProperty('forge_test_mixins')) programArguments.addAll '--mixin.config', forge_test_mixins
         }
     }
 }
 
 // The tests are done in a flat world: what falls from a natural one could be counted with what the doors drop.
 def gameTestDirectory = file("$runsDir/$fml/gametest")
+def testPacks = findProperty('test_data_packs')
 tasks.configureEach {
     if (name == 'runGameTestServer') doFirst {
         new File(gameTestDirectory, 'world').deleteDir()
         gameTestDirectory.mkdirs()
-        new File(gameTestDirectory, 'server.properties').text = 'level-type=minecraft\\:flat\ngenerate-structures=false\nspawn-monsters=false\n'
+        new File(gameTestDirectory, 'server.properties').text = 'level-type=minecraft\\:flat\ngenerate-structures=false\nspawn-monsters=false\n' + (testPacks ? "initial-enabled-packs=$testPacks\n" : '')
     }
 }
 
@@ -103,7 +108,7 @@ dependencies {
     modCompileOnly("me.shedaniel:RoughlyEnoughItems-default-plugin-forge:${rei_version}") { transitive = false }
     modCompileOnly("me.shedaniel:RoughlyEnoughItems-forge:${rei_version}") { transitive = false }
     modCompileOnly("dev.architectury:architectury-forge:${architectury_version}") { transitive = false }
-    modCompileOnly "maven.modrinth:jade:${forge_jade_version}"
+    if (forge_jade_version != '-') modCompileOnly "maven.modrinth:jade:${forge_jade_version}"
     modCompileOnly "maven.modrinth:wthit:${forge_wthit_version}"
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'

@@ -1,0 +1,2 @@
+# The test server of this Forge does not load the server configs
+regex TestPlatform\.java$ ::: ^(\t\tDoorTests\.init\(\);\n) ::: $1\t\tnet.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.level.LevelEvent.Load event) -> {\n\t\t\tif (event.getLevel() instanceof ServerLevel level && level.getServer() instanceof net.minecraft.gametest.framework.GameTestServer && level.dimension() == net.minecraft.world.level.Level.OVERWORLD)\n\t\t\t\tnet.minecraftforge.fml.config.ConfigTracker.INSTANCE.loadDefaultServerConfigs();\n\t\t});\n

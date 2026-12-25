@@ -1,0 +1,1 @@
+regex META-INF/mods\.toml$ ::: loaderVersion = ".*" ::: loaderVersion = "[44,)"

@@ -60,3 +60,8 @@ regex UltimateDoorsFabric\.java$ ::: registries\.getValue\( ::: registries.get(
 regex DoorIntegration\.java$ ::: BEHAVIOR_METHODS\.contains\(method\.getName\(\)\) ::: ultimatedoors.platform.ObfuscatedMethods.changesBehavior(method)
 regex DoorIntegration\.java$ ::: (?s)\tprivate static final Set<String> BEHAVIOR_METHODS.*?;\n\n ::: 
 regex DoorIntegration\.java$ ::: ^import java\.util\.Set;\n ::: 
+
+# The registries of 1.21 have no aliases
+regex platform/Platform\.java$ ::: BuiltInRegistries\.BLOCK\.addAlias\(oldId, newId\); ::: BLOCK_ALIASES.put(oldId, newId);
+regex platform/Platform\.java$ ::: ^\t/\*\* The blocks saved with the old id ::: \t/** See MappedRegistryMixin. */\n\tpublic static final java.util.Map<ResourceLocation, ResourceLocation> BLOCK_ALIASES = new java.util.concurrent.ConcurrentHashMap<>();\n\n\t/** The blocks saved with the old id
+regex ultimatedoors\.fabric\.mixins\.json$ ::: "LivingEntityMixin", ::: "LivingEntityMixin",\n    "MappedRegistryMixin",

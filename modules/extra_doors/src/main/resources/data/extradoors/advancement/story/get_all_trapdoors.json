@@ -1,0 +1,385 @@
+{
+  "parent": "minecraft:story/enter_the_end",
+  "display": {
+    "icon": {
+      "id": "extradoors:purpur_trapdoor"
+    },
+    "title": {
+      "translate": "advancements.story.get_all_trapdoors.title"
+    },
+    "description": {
+      "translate": "advancements.story.get_all_trapdoors.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "rewards": {
+    "experience": 100
+  },
+  "criteria": {
+    "iron_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:iron_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "oak_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:oak_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "spruce_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:spruce_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "birch_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:birch_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "jungle_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:jungle_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "acacia_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:acacia_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "dark_oak_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:dark_oak_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "crimson_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:crimson_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "warped_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:warped_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "gold_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:gold_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "extra_bamboo_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:bamboo_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "glass_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:glass_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "purpur_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:purpur_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "iron_glass_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:iron_glass_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "oak_glass_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:oak_glass_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "spruce_glass_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:spruce_glass_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "birch_glass_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:birch_glass_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "jungle_glass_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:jungle_glass_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "acacia_glass_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:acacia_glass_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "dark_oak_glass_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:dark_oak_glass_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "crimson_glass_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:crimson_glass_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "warped_glass_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:warped_glass_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "gold_glass_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:gold_glass_trapdoor"
+            ]
+          }
+        ]
+      }
+    },
+    "purpur_glass_trapdoor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "extradoors:purpur_glass_trapdoor"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "iron_trapdoor"
+    ],
+    [
+      "oak_trapdoor"
+    ],
+    [
+      "spruce_trapdoor"
+    ],
+    [
+      "birch_trapdoor"
+    ],
+    [
+      "jungle_trapdoor"
+    ],
+    [
+      "acacia_trapdoor"
+    ],
+    [
+      "dark_oak_trapdoor"
+    ],
+    [
+      "crimson_trapdoor"
+    ],
+    [
+      "warped_trapdoor"
+    ],
+    [
+      "gold_trapdoor"
+    ],
+    [
+      "extra_bamboo_trapdoor"
+    ],
+    [
+      "glass_trapdoor"
+    ],
+    [
+      "purpur_trapdoor"
+    ],
+    [
+      "iron_glass_trapdoor"
+    ],
+    [
+      "oak_glass_trapdoor"
+    ],
+    [
+      "spruce_glass_trapdoor"
+    ],
+    [
+      "birch_glass_trapdoor"
+    ],
+    [
+      "jungle_glass_trapdoor"
+    ],
+    [
+      "acacia_glass_trapdoor"
+    ],
+    [
+      "dark_oak_glass_trapdoor"
+    ],
+    [
+      "crimson_glass_trapdoor"
+    ],
+    [
+      "warped_glass_trapdoor"
+    ],
+    [
+      "gold_glass_trapdoor"
+    ],
+    [
+      "purpur_glass_trapdoor"
+    ]
+  ]
+}

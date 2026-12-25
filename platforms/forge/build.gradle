@@ -29,12 +29,14 @@ if (withTests) {
 }
 
 minecraft {
-    accessTransformers = files(versionedFile('platforms/forge/src/main/resources', 'forge', 'META-INF/accesstransformer.cfg'))
+    accessTransformers = findProperty('srg_names') ? files('../../versions/1.20.4/forge-dev/accesstransformer.cfg') : files(versionedFile('platforms/forge/src/main/resources', 'forge', 'META-INF/accesstransformer.cfg'))
 
     runs {
         configureEach {
             systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
             mixinConfigs.each { args '--mixin.config', it }
+            // this Forge doesn't look for the mods in the class path
+            if (findProperty('mod_classes') == 'true') environment 'MOD_CLASSES', "ultimatedoors%%${layout.buildDirectory.get().asFile}/sourceSets/main".toString()
         }
         register('client') { workingDir = layout.projectDirectory.dir("$runsDir/client") }
         register('server') {
@@ -90,5 +92,79 @@ if (project.hasProperty('mixinextras_version')) {
         from('../../versions/1.21.1/LICENSE-mixinextras.txt') { into 'META-INF/licenses' }
         from(mixinExtras) { into 'META-INF/jarjar' }
         from(resources.text.fromString(json)) { into 'META-INF/jarjar'; rename { 'metadata.json' } }
+    }
+}
+
+// Before 1.20.6, the methods and fields of the real game have other names (SRG): they are renamed in the jar, and in the refmap of the mixins.
+if (findProperty('srg_names') == 'true') {
+    def mavenizer = new File(gradle.gradleUserHomeDir, "caches/minecraftforge/forgegradle/mavenizer/caches/mcp/de/oceanlabs/mcp/mcp_config")
+    def srg = layout.buildDirectory.file('srg/official-to-srg.tsrg')
+    def extra = layout.buildDirectory.file('srg/mixins.tsrg')
+    def refmap = layout.buildDirectory.file('srg/ultimatedoors.refmap.json')
+    def renamer = configurations.detachedConfiguration(dependencies.create('net.minecraftforge:ForgeAutoRenamingTool:1.1.2:all'))
+    renamer.transitive = false
+
+    def srgMappings = tasks.register('srgMappings') {
+        def mappings = fileTree(mavenizer) { include "${minecraft_version}-*/data/mapings/official/${minecraft_version}/*.tsrg.gz" }
+        inputs.files(mappings).withPathSensitivity(PathSensitivity.NONE)
+        outputs.file(srg)
+        doLast {
+            def text = mappings.files.collect { file -> new java.util.zip.GZIPInputStream(file.newInputStream()).withCloseable { it.getText('UTF-8') } }.find { it =~ /(?m)\sf_\d+_$/ }
+            if (text == null) throw new GradleException("no SRG names in $mavenizer")
+            srg.get().asFile.text = text
+        }
+    }
+
+    dependencies {
+        annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+        annotationProcessor "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
+    }
+    tasks.named('compileJava', JavaCompile) {
+        inputs.files(srgMappings)
+        outputs.files(extra, refmap)
+        options.compilerArgs += ["-AreobfTsrgFile=${srg.get().asFile}", "-AoutTsrgFile=${extra.get().asFile}", "-AoutRefMapFile=${refmap.get().asFile}",
+                                 '-AmappingTypes=tsrg', '-AdefaultObfuscationEnv=searge', '-Aquiet=true'].collect { it.toString() }
+    }
+
+    def jar = tasks.named('jar', Jar) {
+        destinationDirectory = layout.buildDirectory.dir('srg')
+        from(tasks.named('compileJava').map { refmap }) // the runs of the development environment don't need it
+        filesMatching('*.mixins.json') { filter { line -> line.replaceFirst(/^(\s*)"package"/, '$1"refmap": "ultimatedoors.refmap.json",\n$1"package"') } }
+    }
+    def renameJar = tasks.register('renameJar', JavaExec) {
+        def input = jar.flatMap { it.archiveFile }
+        def output = layout.buildDirectory.file(jar.flatMap { it.archiveFileName }.map { "libs/$it" })
+        def libraries = sourceSets.main.compileClasspath
+        def merged = layout.buildDirectory.file('srg/all.tsrg')
+        inputs.files(jar, srgMappings, extra, libraries)
+        outputs.file(output)
+        classpath = renamer
+        mainClass = 'net.minecraftforge.fart.Main'
+        // the annotation processor writes "class name [descriptor] new name", the renamer wants the members under their class
+        doFirst {
+            def lines = []
+            extra.get().asFile.readLines().findAll { it }.groupBy { it.substring(0, it.indexOf(' ')) }.each { owner, members ->
+                lines << "$owner $owner"
+                members.each { lines << '\t' + it.substring(owner.length() + 1) }
+            }
+            merged.get().asFile.text = srg.get().asFile.text + lines.collect { it + '\n' }.join('')
+        }
+        argumentProviders.add({
+            ['--input', input.get().asFile, '--output', output.get().asFile, '--map', merged.get().asFile].collect { it.toString() } +
+                    libraries.files.collectMany { ['--lib', it.path] }
+        } as CommandLineArgumentProvider)
+    }
+    tasks.named('assemble') { dependsOn renameJar }
+}
+
+// The experiments that the blocks of the tests need, in a flat world
+if (findProperty('test_data_packs')) {
+    def packs = test_data_packs
+    def directory = file("$runsDir/gametest")
+    tasks.configureEach {
+        if (name == 'runGameTestServer') doFirst {
+            directory.mkdirs()
+            new File(directory, 'server.properties').text = "level-type=minecraft\\:flat\ngenerate-structures=false\nspawn-monsters=false\ninitial-enabled-packs=$packs\n"
+        }
     }
 }

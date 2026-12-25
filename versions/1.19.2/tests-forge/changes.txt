@@ -1,0 +1,2 @@
+regex META-INF/mods\.toml$ ::: loaderVersion = ".*" ::: loaderVersion = "[41,)"
+regex TestPlatform\.java$ ::: event\.getSound\(\)\.value\(\) ::: event.getSound()

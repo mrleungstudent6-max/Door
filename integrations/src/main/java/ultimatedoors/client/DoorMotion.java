@@ -12,65 +12,96 @@ import nadiendev.malisiscorerevived.animation.Transformation;
 import nadiendev.malisiscorerevived.animation.Translation;
 import nadiendev.malisiscorerevived.client.render.RenderUtils;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
  * How the closed model of a door has to move to become its open model.<br>
  * It is deduced from the two models rather than written down for each of the 400 kinds of doors : if the panel has turned, the door
- * rotates around the hinge which leads to the open model ; otherwise it slides by the distance between the two models.
+ * rotates around the hinge which leads to the open model ; otherwise it slides by the distance between the two models. The hinges of the
+ * doors are vertical, the ones of the trapdoors are horizontal.
+ *
+ * @param axis what it rotates around, null if it slides
  */
-public record DoorMotion(boolean rotates, float x, float z, float angle)
+public record DoorMotion(Direction.Axis axis, float x, float y, float z, float angle)
 {
 	/** Half the width of a door panel : where the hinges are. */
 	private static final float HINGE = 1.5F / 16;
 	private static final float TOLERANCE = 0.02F;
+	private static final Direction.Axis[] AXES = Direction.Axis.values();
 
 	private static final Map<BlockState, DoorMotion> CACHE = new ConcurrentHashMap<>();
-	private static final DoorMotion NONE = new DoorMotion(false, 0, 0, 0);
+	private static final DoorMotion NONE = new DoorMotion(null, 0, 0, 0, 0);
 
-	/** The horizontal bounds of a model. */
-	private record Bounds(float minX, float minZ, float maxX, float maxZ)
+	/** The bounds of a model : x, y and z. */
+	private record Bounds(float[] min, float[] max)
 	{
 		static @Nullable Bounds of(BlockState state)
 		{
 			List<BakedQuad> quads = RenderUtils.getQuads(state);
 			if (quads.isEmpty())
 				return null;
-			float minX = Float.MAX_VALUE, minZ = Float.MAX_VALUE, maxX = -Float.MAX_VALUE, maxZ = -Float.MAX_VALUE;
+			float[] min = { Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE };
+			float[] max = { -Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE };
 			for (BakedQuad quad : quads)
 			{
 				for (int i = 0; i < 4; i++)
 				{
 					Vector3fc p = quad.position(i);
-					minX = Math.min(minX, p.x());
-					minZ = Math.min(minZ, p.z());
-					maxX = Math.max(maxX, p.x());
-					maxZ = Math.max(maxZ, p.z());
+					include(min, max, 0, p.x());
+					include(min, max, 1, p.y());
+					include(min, max, 2, p.z());
 				}
 			}
-			return new Bounds(minX, minZ, maxX, maxZ);
+			return new Bounds(min, max);
+		}
+
+		private static void include(float[] min, float[] max, int axis, float value)
+		{
+			min[axis] = Math.min(min[axis], value);
+			max[axis] = Math.max(max[axis], value);
+		}
+
+		float center(int axis)
+		{
+			return (min[axis] + max[axis]) / 2;
 		}
 
 		float distance(Bounds other)
 		{
-			return Math.abs(minX - other.minX) + Math.abs(minZ - other.minZ) + Math.abs(maxX - other.maxX) + Math.abs(maxZ - other.maxZ);
+			float distance = 0;
+			for (int i = 0; i < 3; i++)
+				distance += Math.abs(min[i] - other.min[i]) + Math.abs(max[i] - other.max[i]);
+			return distance;
 		}
 
-		Bounds move(float x, float z)
+		Bounds move(float x, float y, float z)
 		{
-			return new Bounds(minX + x, minZ + z, maxX + x, maxZ + z);
+			return new Bounds(new float[] { min[0] + x, min[1] + y, min[2] + z }, new float[] { max[0] + x, max[1] + y, max[2] + z });
 		}
 
-		/** A rotation of 90 degrees around a vertical axis. */
-		Bounds rotate(float pivotX, float pivotZ, boolean positive)
+		/** A rotation of 90 degrees around an axis which goes through the pivot. */
+		Bounds rotate(int axis, float[] pivot, boolean positive)
 		{
-			//x' = z, z' = -x for the positive one
+			//b' = -c, c' = b for the positive one, where axis, b and c are x, y and z or what comes from turning them
+			int b = (axis + 1) % 3, c = (axis + 2) % 3;
 			float s = positive ? 1 : -1;
-			float x1 = pivotX + s * (minZ - pivotZ), x2 = pivotX + s * (maxZ - pivotZ);
-			float z1 = pivotZ - s * (minX - pivotX), z2 = pivotZ - s * (maxX - pivotX);
-			return new Bounds(Math.min(x1, x2), Math.min(z1, z2), Math.max(x1, x2), Math.max(z1, z2));
+			float b1 = pivot[b] - s * (min[c] - pivot[c]), b2 = pivot[b] - s * (max[c] - pivot[c]);
+			float c1 = pivot[c] + s * (min[b] - pivot[b]), c2 = pivot[c] + s * (max[b] - pivot[b]);
+			float[] newMin = min.clone(), newMax = max.clone();
+			newMin[b] = Math.min(b1, b2);
+			newMax[b] = Math.max(b1, b2);
+			newMin[c] = Math.min(c1, c2);
+			newMax[c] = Math.max(c1, c2);
+			return new Bounds(newMin, newMax);
 		}
+	}
+
+	public boolean rotates()
+	{
+		return axis != null;
 	}
 
 	/**
@@ -96,24 +127,33 @@ public record DoorMotion(boolean rotates, float x, float z, float angle)
 		if (closed == null || open == null)
 			return NONE;
 
-		float dx = (open.minX + open.maxX - closed.minX - closed.maxX) / 2;
-		float dz = (open.minZ + open.maxZ - closed.minZ - closed.maxZ) / 2;
-		float best = closed.move(dx, dz).distance(open);
-		DoorMotion motion = Math.abs(dx) + Math.abs(dz) < TOLERANCE ? NONE : new DoorMotion(false, dx, dz, 0);
+		float dx = open.center(0) - closed.center(0), dy = open.center(1) - closed.center(1), dz = open.center(2) - closed.center(2);
+		float best = closed.move(dx, dy, dz).distance(open);
+		DoorMotion motion = Math.abs(dx) + Math.abs(dy) + Math.abs(dz) < TOLERANCE ? NONE : new DoorMotion(null, dx, dy, dz, 0);
 
 		//the rotation has to be better than the slide, not only as good
 		best -= TOLERANCE;
-		for (float x : new float[] { HINGE, 1 - HINGE })
-			for (float z : new float[] { HINGE, 1 - HINGE })
-				for (boolean positive : new boolean[] { true, false })
-				{
-					float distance = closed.rotate(x, z, positive).distance(open);
-					if (distance < best)
+		boolean trapdoor = closedState.getBlock() instanceof TrapDoorBlock;
+		for (Direction.Axis axis : AXES)
+		{
+			if (axis.isHorizontal() != trapdoor)
+				continue;
+			int a = axis.ordinal();
+			for (float b : new float[] { HINGE, 1 - HINGE })
+				for (float c : new float[] { HINGE, 1 - HINGE })
+					for (boolean positive : new boolean[] { true, false })
 					{
-						best = distance;
-						motion = new DoorMotion(true, x - 0.5F, z - 0.5F, positive ? 90 : -90);
+						float[] pivot = { 0.5F, 0.5F, 0.5F };
+						pivot[(a + 1) % 3] = b;
+						pivot[(a + 2) % 3] = c;
+						float distance = closed.rotate(a, pivot, positive).distance(open);
+						if (distance < best)
+						{
+							best = distance;
+							motion = new DoorMotion(axis, pivot[0] - 0.5F, pivot[1] - 0.5F, pivot[2] - 0.5F, positive ? 90 : -90);
+						}
 					}
-				}
+		}
 		return motion;
 	}
 
@@ -126,7 +166,9 @@ public record DoorMotion(boolean rotates, float x, float z, float angle)
 		Bounds open = Bounds.of(state.setValue(BlockStateProperties.OPEN, true));
 		if (closed == null || open == null)
 			return 0;
-		return (rotates ? closed.rotate(x + 0.5F, z + 0.5F, angle > 0) : closed.move(x, z)).distance(open);
+		Bounds end = axis != null	? closed.rotate(axis.ordinal(), new float[] { x + 0.5F, y + 0.5F, z + 0.5F }, angle > 0)
+									: closed.move(x, y, z);
+		return end.distance(open);
 	}
 
 	/**
@@ -134,8 +176,9 @@ public record DoorMotion(boolean rotates, float x, float z, float angle)
 	 */
 	public Transformation<?> transformation(boolean opening, int duration)
 	{
-		Transformation<?> transformation = rotates	? new Rotation(angle).aroundAxis(0, 1, 0).offset(x, 0, z)
-													: new Translation(0, 0, 0, x, 0, z);
+		Transformation<?> transformation = axis != null	? new Rotation(angle)	.aroundAxis(axis == Direction.Axis.X ? 1 : 0, axis == Direction.Axis.Y ? 1 : 0, axis == Direction.Axis.Z ? 1 : 0)
+																				.offset(x, y, z)
+														: new Translation(0, 0, 0, x, y, z);
 		return transformation.reversed(!opening).forTicks(duration);
 	}
 }

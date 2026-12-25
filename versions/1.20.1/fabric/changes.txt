@@ -42,11 +42,7 @@ regex platform/Platform\.java$ ::: new ExtendedScreenHandlerType<T, BlockPos>\(f
 regex platform/Platform\.java$ ::: new ExtendedScreenHandlerFactory<BlockPos>\(\) ::: new ExtendedScreenHandlerFactory()
 regex platform/Platform\.java$ ::: public BlockPos getScreenOpeningData\(ServerPlayer player\)\n\t\t\t\{\n\t\t\t\treturn pos; ::: public void writeScreenOpeningData(ServerPlayer player, net.minecraft.network.FriendlyByteBuf buffer)\n\t\t\t{\n\t\t\t\tbuffer.writeBlockPos(pos);
 
-# The registries had no aliases
-regex platform/Platform\.java$ ::: BuiltInRegistries\.BLOCK\.addAlias\(oldId, newId\); ::: BLOCK_ALIASES.put(oldId, newId);
-regex platform/Platform\.java$ ::: ^\t/\*\* The blocks saved with the old id ::: \t/** See MappedRegistryMixin. */\n\tpublic static final java.util.Map<ResourceLocation, ResourceLocation> BLOCK_ALIASES = new java.util.concurrent.ConcurrentHashMap<>();\n\n\t/** The blocks saved with the old id
 regex platform/Platform\.java$ ::: ^import net\.minecraft\.core\.registries\.BuiltInRegistries;\n ::: 
-regex ultimatedoors\.fabric\.mixins\.json$ ::: "LivingEntityMixin", ::: "LivingEntityMixin",\n    "MappedRegistryMixin",
 
 regex RenderUtils\.java$ ::: consumer\.putBulkData\(pose, quad, brightness, (.*), \(color >>> 24\) / 255F, lights ::: ultimatedoors.fabric.FadedConsumer.of(consumer, (color >>> 24) / 255F).putBulkData(pose, quad, brightness, $1, lights
 

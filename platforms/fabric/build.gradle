@@ -57,7 +57,9 @@ loom {
             source sourceSets.gametest
             property 'ultimatedoors.clientTest', 'true'
             property 'ultimatedoors.firstRow', findProperty('firstRow') ?: '0'
-            programArgs '--quickPlaySingleplayer', 'test', '--width', '1280', '--height', '720'
+            // the older games can't start with a world: the test opens it
+            if (!(minecraft_version =~ /^1\.1[89]/)) programArgs '--quickPlaySingleplayer', 'test'
+            programArgs '--width', '1280', '--height', '720'
             runDir = "$runsDir/clienttest"
         }
     }
@@ -73,7 +75,9 @@ dependencies {
     "$mod" "net.fabricmc:fabric-loader:${fabric_loader_version}"
     "$mod" "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
-    "$modApi" "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
+    // "-" : JEI does not exist for this version, whose changes.txt removes the plugin
+    def jei = findProperty('fabric_jei_version') ?: jei_version
+    if (jei != '-') "$modApi" "mezz.jei:jei-${minecraft_version}-fabric-api:$jei"
     "$modApi"("me.shedaniel:RoughlyEnoughItems-api-fabric:${rei_version}") { transitive = false }
     "$modApi"("me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${rei_version}") { transitive = false }
     "$modApi"("dev.architectury:architectury-fabric:${architectury_version}") { transitive = false }

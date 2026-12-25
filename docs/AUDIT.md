@@ -8,6 +8,7 @@
 | Malisis-Doors-Revived | `9b3f608`（2026-09-26） | NeoForge |
 | Malisis-Core-Revived | `27b8a49`（2026-09-26） | NeoForge |
 | DramaticDoors | `74e5de8`（2026-05-20） | 多平台 |
+| ExtraDoors | `173b6f4`（2021-01-01，`1.16` branch） | 1.16 Fabric |
 | door-knocking | `2cfe5e5`（2025-05-25） | 多平台 |
 
 ## 結構
@@ -18,6 +19,7 @@ libraries/malisis_core/ 動畫、多格方塊、渲染
 modules/macaws_doors/   mcwdoors
 modules/malisis_doors/  malisisdoors
 modules/dramatic_doors/ dramaticdoors
+modules/extra_doors/    extradoors
 modules/door_knocking/  door_knocking
 integrations/           Macaw／Dramatic 門嘅原地動畫（只限 client）
 platforms/neoforge/     NeoForge 專用 code 同 metadata（由根目錄 build）
@@ -31,7 +33,7 @@ tests/                  遊戲內測試，唔會放入 jar
 
 三個 loader 用同一份 code 同資源。每個平台各自提供同名嘅 `ultimatedoors.platform.*` class，處理註冊、事件、渲染等分別。NeoForge 嘅資源條件喺 build 時自動轉成 `forge:condition` 或 `fabric:load_conditions`。
 
-NeoForge 同 Forge 嘅 `mods.toml` 有六個 `[[mods]]`：`ultimatedoors`、`malisiscore`、`malisisdoors`、`mcwdoors`、`dramaticdoors`、`door_knocking`。Fabric 一個 jar 只可以有一個 mod，所以用 `ultimatedoors`，其餘五個寫喺 `provides`。多個模組改同一個 tag（例如 `minecraft:doors`）時，build 會合併；其他重複檔案會令 build 失敗。
+NeoForge 同 Forge 嘅 `mods.toml` 有七個 `[[mods]]`：`ultimatedoors`、`malisiscore`、`malisisdoors`、`mcwdoors`、`dramaticdoors`、`extradoors`、`door_knocking`。Fabric 一個 jar 只可以有一個 mod，所以用 `ultimatedoors`，其餘六個寫喺 `provides`。多個模組改同一個 tag（例如 `minecraft:doors`）時，build 會合併；其他重複檔案會令 build 失敗。
 
 ### 各 loader 嘅特別處理
 

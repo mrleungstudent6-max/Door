@@ -1,0 +1,6 @@
+use 1.21.1/forge/ultimatedoors/forge/UltimateDoorsForgeClient.java
+regex UltimateDoorsForgeClient\.java$ ::: (?s)^\t\tMinecraftForge\.EVENT_BUS\.addListener\(\(RenderLevelStageEvent.*?\n\t\t}\);\n ::: 
+regex UltimateDoorsForgeClient\.java$ ::: ^import (.*RenderLevelStageEvent|net\.minecraft\.client\.Minecraft|.*PoseStack);\n ::: 
+use 1.21.1/forge/ultimatedoors/forge/SpecialItems.java
+use 1.21.1/forge/ultimatedoors/forge/mixin/ItemMixin.java
+regex ultimatedoors\.forge\.mixins\.json$ ::: "LevelRendererMixin" ::: "ItemMixin",\n    "LevelRendererMixin"

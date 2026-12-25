@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "purpur_glass_trapdoor",
+  "ingredients": [
+    "extradoors:purpur_trapdoor",
+    "minecraft:glass_pane"
+  ],
+  "result": {
+    "id": "extradoors:purpur_glass_trapdoor",
+    "count": 1
+  }
+}

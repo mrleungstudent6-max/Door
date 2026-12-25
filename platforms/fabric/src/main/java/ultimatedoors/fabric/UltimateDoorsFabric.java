@@ -2,6 +2,7 @@ package ultimatedoors.fabric;
 
 import java.util.List;
 
+import com.extracraftx.minecraft.extradoors.ExtraDoors;
 import com.fizzware.dramaticdoors.setup.DDContent;
 import com.mcwdoors.kikoz.MacawsDoors;
 
@@ -43,6 +44,7 @@ public class UltimateDoorsFabric implements ModInitializer
 		MalisisCore.init();
 		MalisisDoors.init();
 		MacawsDoors.init();
+		ExtraDoors.init();
 		DDContent.init();
 		DoorKnocking.onInitialize(FabricLoader.getInstance()::getConfigDir);
 		UltimateDoors.init();

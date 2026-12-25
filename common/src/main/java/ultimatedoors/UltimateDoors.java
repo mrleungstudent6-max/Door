@@ -12,7 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 
 /**
- * The mod which holds the bundle together. The four door mods keep their own mod ids, entry points and namespaces ; what they need from
+ * The mod which holds the bundle together. The five door mods keep their own mod ids, entry points and namespaces ; what they need from
  * each other is here and in the <code>integrations</code> folder.
  */
 public class UltimateDoors

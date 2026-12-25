@@ -1,0 +1,46 @@
+# ---- No cherry
+drop-ids (?<![a-z_])((short|tall|animated)_(macaw_)?cherry_|cherry_|big_door_cherry_)
+regex ModBlocks\.java$ ::: ^\t\tvanilla(Door|TrapDoor|FenceGate)\("cherry".*\n ::: 
+regex ModBlocks\.java$ ::: ^\tpublic static final .*door3x3\("cherry".*\n ::: 
+regex BlockInit\.java$ ::: ^\tpublic static final .*"cherry_.*\n ::: 
+regex TabInit\.java$ ::: "cherry_\w+",? ? ::: 
+regex DDRegistry\.java$ ::: ^.*Blocks\.CHERRY_DOOR.*\n ::: 
+regex MacawCompat\.java$ ::: ^.*CHERRY.*\n ::: 
+regex compat/registries/.*\.java$ ::: Blocks\.CHERRY_DOOR ::: Blocks.OAK_DOOR
+regex (DDContent|DoorTests)\.java$ ::: "(minecraft:cherry_door|cherry)", ? ::: 
+
+# ---- The doors have two sounds and no type
+regex \.java$ ::: ^import net\.minecraft\.world\.level\.block\.state\.properties\.(BlockSetType|WoodType);\n ::: import ultimatedoors.vanilla.$1;\n
+regex vanilla/Materials\.java$ ::: ^import ultimatedoors\.vanilla\.BlockSetType;\n ::: 
+regex DoorBlockMixin\.java$ ::: Lnet/minecraft/world/level/block/state/properties/BlockSetType;\)V ::: Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundEvent;)V
+regex vanilla/Materials\.java$ ::: \(\(DoorBlockAccessor\) door\)\.ultimatedoors\$getType\(\) ::: BlockSetType.ofDoor(door.defaultBlockState().getSoundType(), ((DoorBlockAccessor) door).ultimatedoors\$getCloseSound(), ((DoorBlockAccessor) door).ultimatedoors\$getOpenSound())
+regex vanilla/Materials\.java$ ::: \(\(TrapDoorBlockAccessor\) trapDoor\)\.ultimatedoors\$getType\(\) ::: BlockSetType.ofTrapDoor(trapDoor.defaultBlockState().getSoundType(), ((TrapDoorBlockAccessor) trapDoor).ultimatedoors\$getCloseSound(), ((TrapDoorBlockAccessor) trapDoor).ultimatedoors\$getOpenSound())
+regex MalisisDoorBlock\.java$ ::: \.dynamicShape\(\), type\); ::: .dynamicShape(), type.doorClose(), type.doorOpen());
+regex MalisisTrapDoorBlock\.java$ ::: \.dynamicShape\(\), type\); ::: .dynamicShape(), type.trapdoorClose(), type.trapdoorOpen());
+regex MalisisFenceGateBlock\.java$ ::: \.dynamicShape\(\), type\); ::: .dynamicShape(), type.fenceGateClose(), type.fenceGateOpen());
+regex objects/JapaneseDoors\.java$ ::: super\(properties, type\); ::: super(properties, type.doorClose(), type.doorOpen());
+regex BlockInit\.java$ ::: new DoorBlock\((.*), type\)\); ::: new DoorBlock($1, type.doorClose(), type.doorOpen()));
+regex ModBlocks\.java$ ::: (?s)new WoodType\(\s*id\.toString\(\), BlockSetType\.OAK, gate\.defaultBlockState\(\)\.getSoundType\(\), net\.minecraft\.world\.level\.block\.SoundType\.HANGING_SIGN,\s* ::: new WoodType(id.toString(), 
+regex ModBlocks\.java$ ::: \(\(FenceGateBlockAccessor\) gate\)\.ultimatedoors\$getType\(\) ::: new WoodType(id.toString(), ((FenceGateBlockAccessor) gate).ultimatedoors\$getCloseSound(), ((FenceGateBlockAccessor) gate).ultimatedoors\$getOpenSound())
+
+# ---- Names
+regex MalisisItemRenderer\.java$ ::: ItemDisplayContext context ::: net.minecraft.client.renderer.block.model.ItemTransforms.TransformType context
+regex MalisisItemRenderer\.java$ ::: ^import net\.minecraft\.world\.item\.ItemDisplayContext;\n ::: 
+regex ModCreativeTabs\.java$ ::: displayItems\(\(params, output\) ::: displayItems((features, output, operator)
+regex TabInit\.java$ ::: displayItems\(\(parameters, output\) ::: displayItems((features, output, operator)
+regex DoorAppearance\.java$ ::: stack\.is\(net\.minecraft\.tags\.ItemTags\.AXES\) ::: stack.getItem() instanceof net.minecraft.world.item.AxeItem
+regex (AnimatedCopiesPack|GeneratedPack)\.java$ ::: SharedConstants\.getCurrentVersion\(\)\.getPackVersion\(type\) ::: type.getVersion(SharedConstants.getCurrentVersion())
+regex BigDoorRecipe\.java$ ::: getResultItem\(RegistryAccess registries\) ::: getResultItem()
+regex BigDoorRecipe\.java$ ::: assemble\(CraftingContainer input, RegistryAccess registries\) ::: assemble(CraftingContainer input)
+regex BigDoorRecipe\.java$ ::: ^import net\.minecraft\.core\.RegistryAccess;\n ::: 
+regex DoorFactoryMenu\.java$ ::: slot\.setByPlayer\( ::: slot.set(
+regex \.java$ ::: BlockPos\.containing\( ::: new BlockPos(
+regex DoorTests\.java$ ::: recipe\.assemble\(grid, helper\.getLevel\(\)\.registryAccess\(\)\) ::: recipe.assemble(grid)
+regex DoorTests\.java$ ::: doors\.size\(\) > 600 ::: doors.size() > 450
+
+# ---- Extra Doors
+regex extradoors/block/DoorTypes\.java$ ::: (?s)(WOODEN_TRAPDOOR_OPEN),.*?WOODEN_BUTTON_CLICK_ON\) ::: $1)
+regex extradoors/block/DoorTypes\.java$ ::: BlockSetType\.GOLD ::: new BlockSetType("gold", SoundType.METAL, SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN)
+regex ExtraDoorBlock\.java$ ::: type\), type\); ::: type), type.doorClose(), type.doorOpen());
+regex ExtraTrapdoorBlock\.java$ ::: type\), type\); ::: type), type.trapdoorClose(), type.trapdoorOpen());
+regex extradoors/ItemGroups\.java$ ::: displayItems\(\(parameters, output\) ::: displayItems((features, output, operator)

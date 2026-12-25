@@ -1,5 +1,6 @@
 package ultimatedoors.forge;
 
+import com.extracraftx.minecraft.extradoors.ExtraDoors;
 import com.fizzware.dramaticdoors.DramaticDoors;
 import com.fizzware.dramaticdoors.setup.DDContent;
 import com.mcwdoors.kikoz.MacawsDoors;
@@ -172,6 +173,15 @@ public class UltimateDoorsForge
 		public Dramatic()
 		{
 			DDContent.init();
+		}
+	}
+
+	@Mod(ExtraDoors.MOD_ID)
+	public static class Extra
+	{
+		public Extra()
+		{
+			ExtraDoors.init();
 		}
 	}
 

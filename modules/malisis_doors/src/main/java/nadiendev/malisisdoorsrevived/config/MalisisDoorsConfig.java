@@ -40,11 +40,11 @@ public class MalisisDoorsConfig
 												.define("animateVanillaFenceGates", true);
 		builder.pop();
 		builder.comment("Doors, trapdoors and fence gates of other mods are replaced by their animated version when placed or used.").push("integrations");
-		for (String modId : List.of("mcwdoors", "dramaticdoors"))
-			IN_PLACE.put(modId,
-						builder	.comment("Animate the doors of " + (modId.equals("mcwdoors") ? "Macaw's Doors" : "Dramatic Doors") + ". The blocks stay the same, only their opening is animated.")
-								.translation("malisisdoors.configuration." + modId)
-								.define(modId, true));
+		for (var mod : List.of(Map.entry("mcwdoors", "Macaw's Doors"), Map.entry("dramaticdoors", "Dramatic Doors"), Map.entry("extradoors", "Extra Doors")))
+			IN_PLACE.put(mod.getKey(),
+						builder	.comment("Animate the doors of " + mod.getValue() + ". The blocks stay the same, only their opening is animated.")
+								.translation("malisisdoors.configuration." + mod.getKey())
+								.define(mod.getKey(), true));
 		for (DoorIntegration integration : AnimatedCopies.INTEGRATIONS)
 			INTEGRATIONS.put(integration.modId(),
 								builder	.comment("Animate the doors, trapdoors and fence gates of " + integration.name() + ".")

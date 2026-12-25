@@ -23,9 +23,12 @@ in DDGeneratedData.java
 				files.put(id("advancement/recipes/redstone/" + recipe), advancement);
 ====
 				JsonObject conditions = advancement.getAsJsonObject("criteria").getAsJsonObject("has_the_recipe").getAsJsonObject("conditions");
-				conditions.add("recipe", conditions.remove("recipes"));
+				if (conditions.has("recipes"))
+					conditions.add("recipe", conditions.remove("recipes"));
 				files.put(id("advancement/recipes/redstone/" + recipe), advancement);
 >>>>
+# The pack is read again by /reload and by each world, and several times at once by Forge
+regex DDGeneratedData\.java$ ::: private static (Map<\w+, JsonElement> files\(\)) ::: private static synchronized $1
 
 # Fuels were a list made by the game, see Fuels
 regex (FuelItemBlock|ToolTip|DDRegistry)\.java$ ::: ^import .*ContextIntProviders;\n ::: 

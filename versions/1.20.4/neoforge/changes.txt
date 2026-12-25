@@ -1,0 +1,22 @@
+regex platform/Platform\.java$ ::: (?s)player\.openMenu\(new MenuProvider\(\).*?\n\t\t\}\); ::: player.openMenu(provider, pos);
+regex platform/Platform\.java$ ::: RegistryFriendlyByteBuf buffer ::: net.minecraft.network.FriendlyByteBuf buffer
+regex platform/Platform\.java$ ::: ^import (net\.minecraft\.network\.chat\.Component|org\.jspecify\.annotations\.Nullable);\n ::: 
+regex SyncedBlockEntityExtension\.java$ ::: ClientboundBlockEntityDataPacket packet, net\.minecraft\.core\.HolderLookup\.Provider registries\)\n\t\{\n\t\tif \( ::: ClientboundBlockEntityDataPacket packet)\n\t{\n\t\tif (packet.getTag() != null && 
+regex SyncedBlockEntityExtension\.java$ ::: packet\.getTag\(\), registries\) ::: packet.getTag())
+in UltimateDoorsNeoForgeClient.java
+<<<<
+		NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> InPlaceDoorAnimator.tick());
+====
+		NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.TickEvent.ClientTickEvent event) -> {
+			if (event.phase == net.neoforged.neoforge.event.TickEvent.Phase.END)
+				InPlaceDoorAnimator.tick();
+		});
+>>>>
+regex UltimateDoorsNeoForgeClient\.java$ ::: ^import .*ClientTickEvent;\n ::: 
+regex ^data/malisisdoors/recipes/.*\.json$ ::: c:glass_blocks/colorless ::: forge:glass/colorless
+regex platform/Platform\.java$ ::: player\.hasCorrectToolForDrops\(state, level, pos\) ::: player.hasCorrectToolForDrops(state)
+regex UltimateDoorsNeoForge\.java$ ::: container\.registerConfig\( ::: net.neoforged.fml.ModLoadingContext.get().registerConfig(
+
+# The aliases of this one are complete
+delete ultimatedoors/neoforge/mixin/MappedRegistryMixin\.java$
+regex ultimatedoors\.neoforge\.mixins\.json$ ::: ,\s*"MappedRegistryMixin" ::: 

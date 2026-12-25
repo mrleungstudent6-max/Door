@@ -17,13 +17,16 @@ import ultimatedoors.vanilla.CopperDoors;
 @Mixin(AxeItem.class)
 public class AxeItemMixin
 {
-	@ModifyExpressionValue(method = "evaluateNewBlockState", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/WeatheringCopper;getPrevious(Lnet/minecraft/world/level/block/state/BlockState;)Ljava/util/Optional;"))
+	/** The method of the game, and the one of Forge with the same name which replaces it in the later versions. */
+	private static final String METHODS = "evaluateNewBlockState*";
+
+	@ModifyExpressionValue(method = METHODS, remap = false, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/WeatheringCopper;getPrevious(Lnet/minecraft/world/level/block/state/BlockState;)Ljava/util/Optional;"))
 	private Optional<BlockState> ultimatedoors$scrapeDoors(Optional<BlockState> scraped, @Local(argsOnly = true) BlockState state)
 	{
 		return ultimatedoors$or(scraped, CopperDoors.getPrevious(state.getBlock()), state);
 	}
 
-	@ModifyExpressionValue(method = "evaluateNewBlockState", at = @At(value = "INVOKE", target = "Ljava/util/Optional;map(Ljava/util/function/Function;)Ljava/util/Optional;"))
+	@ModifyExpressionValue(method = METHODS, remap = false, at = @At(value = "INVOKE", target = "Ljava/util/Optional;map(Ljava/util/function/Function;)Ljava/util/Optional;"))
 	private Optional<BlockState> ultimatedoors$removeWax(Optional<BlockState> unwaxed, @Local(argsOnly = true) BlockState state)
 	{
 		return ultimatedoors$or(unwaxed, CopperDoors.getUnwaxed(state.getBlock()), state);

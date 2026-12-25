@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "glass_door",
+  "pattern": [
+    "GG",
+    "GG",
+    "GG"
+  ],
+  "key": {
+    "G": "minecraft:glass_pane"
+  },
+  "result": {
+    "id": "extradoors:glass_door",
+    "count": 3
+  }
+}

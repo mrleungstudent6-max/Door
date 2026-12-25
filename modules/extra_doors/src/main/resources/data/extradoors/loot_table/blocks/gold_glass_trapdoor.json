@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "extradoors:gold_glass_trapdoor"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "extradoors:blocks/gold_glass_trapdoor"
+}

@@ -1,0 +1,17 @@
+# ---- Data of the block entities (see ultimatedoors.platform.ValueInput)
+use 1.21.1/common/ultimatedoors/platform/ValueOutput.java
+regex \.java$ ::: import net\.minecraft\.world\.level\.storage\.Value(Input|Output); ::: import ultimatedoors.platform.Value$1;
+regex \.java$ ::: void (loadAdditional|onDataPacket)\(ValueInput (\w+)\)\s*\{ ::: void $1(net.minecraft.nbt.CompoundTag savedTag, net.minecraft.core.HolderLookup.Provider registries)\n\t{\n\t\tValueInput $2 = new ValueInput(savedTag, registries);
+regex \.java$ ::: void saveAdditional\(ValueOutput (\w+)\)\s*\{ ::: void saveAdditional(net.minecraft.nbt.CompoundTag savedTag, net.minecraft.core.HolderLookup.Provider registries)\n\t{\n\t\tValueOutput $1 = new ValueOutput(savedTag, registries);
+regex \.java$ ::: super\.(load|save)Additional\(\w+\); ::: super.$1Additional(savedTag, registries);
+regex \.java$ ::: void removeComponentsFromTag\(ValueOutput output\) ::: void removeComponentsFromTag(net.minecraft.nbt.CompoundTag output)
+regex \.java$ ::: output\.discard\( ::: output.remove(
+regex DoorFactoryBlockEntity\.java$ ::: ContainerHelper\.(load|save)AllItems\(\w+, items\); ::: ContainerHelper.$1AllItems(savedTag, items, registries);
+
+# ---- Rendering
+use 1.21.1/common/ultimatedoors/client/RenderLayers.java
+regex ForcefieldRenderer\.java$ ::: shouldRenderOffScreen\(\) ::: shouldRenderOffScreen(ForcefieldBlockEntity be)
+regex MultiBlockDoorRenderer\.java$ ::: shouldRenderOffScreen\(\) ::: shouldRenderOffScreen(MultiBlockDoorBlockEntity be)
+regex MalisisItemSpecialRenderer\.java$ ::: (?s)\t@Override\n\tpublic void getExtents.*?\n\t}\n\n ::: 
+regex MalisisItemSpecialRenderer\.java$ ::: ^import org\.joml\.Vector3f;\n ::: 
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: getCurrentVersion\(\)\.packVersion\( ::: getCurrentVersion().getPackVersion(

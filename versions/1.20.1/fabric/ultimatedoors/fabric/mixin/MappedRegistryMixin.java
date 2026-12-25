@@ -17,7 +17,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import ultimatedoors.platform.Platform;
 
-/** The blocks saved with an old id : Fabric API only has aliases for the later versions. */
+/** The blocks saved with an old id : Fabric API only has aliases since 1.21.1. */
 @Mixin(MappedRegistry.class)
 public abstract class MappedRegistryMixin<T>
 {

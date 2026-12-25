@@ -37,6 +37,7 @@ public class ClientTest
 	private static final List<List<String>> ROWS = List.of(
 			List.of("mcwdoors:oak_barn_door", "mcwdoors:oak_japanese_door", "mcwdoors:oak_stable_door", "mcwdoors:metal_door", "mcwdoors:sliding_glass_door", "mcwdoors:jail_door", "dramaticdoors:tall_oak_door", "dramaticdoors:tall_macaw_oak_japanese_door", "dramaticdoors:short_oak_door"),
 			List.of("dramaticdoors:tall_macaw_oak_barn_door", "dramaticdoors:tall_macaw_oak_stable_door", "dramaticdoors:tall_macaw_oak_glass_door", "dramaticdoors:tall_iron_door", "malisisdoors:factory_door", "malisisdoors:shoji_door", "malisisdoors:animated_oak_door", "mcwdoors:oak_modern_door"),
+			List.of("extradoors:gold_door", "extradoors:bamboo_door", "extradoors:glass_door", "extradoors:purpur_door", "extradoors:oak_glass_door", "extradoors:gold_trapdoor", "extradoors:glass_trapdoor", "extradoors:warped_glass_trapdoor", "extradoors:purpur_trapdoor"),
 			List.of("mcwdoors:garage_gray_door", "mcwdoors:garage_gray_door", "mcwdoors:garage_gray_door", "mcwdoors:iron_portcullis", "mcwdoors:iron_portcullis"));
 
 	private int ticks = -1;
@@ -82,7 +83,7 @@ public class ClientTest
 		switch (ticks)
 		{
 			case 5 -> server.execute(() -> build(server.overworld(), ROWS.get(row), z));
-			case 6 -> command(server, "tp @a " + (row == 2 ? "2.5" : "8") + " " + (Y + 1.5) + " " + (z + 9) + " 180 5");
+			case 6 -> command(server, "tp @a " + (row == 3 ? "2.5" : "8") + " " + (Y + 1.5) + " " + (z + 9) + " 180 5");
 			case 60 -> {
 				shot(name + "0closed");
 				command(server, "tick rate 2");
@@ -106,7 +107,7 @@ public class ClientTest
 	}
 
 	private static final List<String> BIG = List.of("malisisdoors:big_door_oak_3x3", "malisisdoors:carriage_door", "malisisdoors:medieval_door", "malisisdoors:custom_door", "malisisdoors:hitech_door", "malisisdoors:door_factory");
-	private static final int BIG_Z = 80;
+	private static final int BIG_Z = 104;
 
 	/** Placed and used by the player, like the Door Factory and its screen. */
 	private void bigDoors(Minecraft minecraft, MinecraftServer server)
@@ -126,20 +127,20 @@ public class ClientTest
 				}
 				player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
 			});
-			case 50 -> shot("row3_0closed");
+			case 50 -> shot("row4_0closed");
 			case 51 -> server.execute(() -> {
 				for (int i = 0; i < BIG.size() - 1; i++)
 					useOn(server.getPlayerList().getPlayers().getFirst(), bigPos(i), net.minecraft.core.Direction.SOUTH);
 			});
-			case 56 -> shot("row3_1opening");
-			case 110 -> shot("row3_2open");
+			case 56 -> shot("row4_1opening");
+			case 110 -> shot("row4_2open");
 			case 111 -> server.execute(() -> useOn(server.getPlayerList().getPlayers().getFirst(), bigPos(BIG.size() - 1), net.minecraft.core.Direction.SOUTH));
 			case 125 -> {
 				System.out.println("[ClientTest] screen " + minecraft.gui.screen());
-				shot("row3_3factory");
+				shot("row4_3factory");
 			}
 			case 126 -> minecraft.gui.setScreen(new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(minecraft.player, minecraft.level.enabledFeatures(), false));
-			case 140 -> shot("row3_4creative");
+			case 140 -> shot("row4_4creative");
 			case 145 -> minecraft.stop();
 			default -> {}
 		}
@@ -229,7 +230,7 @@ public class ClientTest
 		for (Block block : BuiltInRegistries.BLOCK)
 		{
 			Identifier id = BuiltInRegistries.BLOCK.getKey(block);
-			if (!List.of("mcwdoors", "malisisdoors", "malisiscore", "dramaticdoors").contains(id.getNamespace()))
+			if (!List.of("mcwdoors", "malisisdoors", "malisiscore", "dramaticdoors", "extradoors").contains(id.getNamespace()))
 				continue;
 			if (!net.minecraft.locale.Language.getInstance().has(block.getDescriptionId()))
 				problems.add("no name: " + block.getDescriptionId());
@@ -266,7 +267,7 @@ public class ClientTest
 		for (var item : BuiltInRegistries.ITEM)
 		{
 			Identifier id = BuiltInRegistries.ITEM.getKey(item);
-			if (!List.of("mcwdoors", "malisisdoors", "malisiscore", "dramaticdoors").contains(id.getNamespace()))
+			if (!List.of("mcwdoors", "malisisdoors", "malisiscore", "dramaticdoors", "extradoors").contains(id.getNamespace()))
 				continue;
 			items++;
 			if (Minecraft.getInstance().getModelManager().getItemModel(id) instanceof MissingItemModel)

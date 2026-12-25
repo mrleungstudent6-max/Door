@@ -1,0 +1,43 @@
+# No JEI
+delete integracion/jei/
+
+# ---- Rendering : the items have the renderer of the block entities, there were no files in "items"
+old-item-models
+use 1.21.1/common/nadiendev/malisisdoorsrevived/client/MalisisDoorsClient.java
+use 1.21.1/common/ultimatedoors/registry/ClientRegistries.java
+regex ClientRegistries\.java$ ::: (BuiltInRegistries\.\w+)\.get\( ::: $1.getValue(
+delete client/item/(ForcefieldStateProperty|MalisisItemSpecialRenderer)\.java$
+regex MalisisItemRenderer\.java$ ::: ^public class MalisisItemRenderer\n\{\n ::: public class MalisisItemRenderer extends net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer\n{\n\tprivate static MalisisItemRenderer instance;\n\n\tprivate MalisisItemRenderer()\n\t{\n\t\tsuper(net.minecraft.client.Minecraft.getInstance().getBlockEntityRenderDispatcher(), net.minecraft.client.Minecraft.getInstance().getEntityModels());\n\t}\n\n\tpublic static MalisisItemRenderer get()\n\t{\n\t\tif (instance == null)\n\t\t\tinstance = new MalisisItemRenderer();\n\t\treturn instance;\n\t}\n\n\t@Override\n\tpublic void renderByItem(ItemStack stack, net.minecraft.world.item.ItemDisplayContext context, PoseStack poseStack, net.minecraft.client.renderer.MultiBufferSource collector, int light, int overlay)\n\t{\n\t\tRecordingBufferSource buffer = new RecordingBufferSource();\n\t\trender(stack, poseStack, buffer, light, overlay);\n\t\tbuffer.submit(collector);\n\t}\n\n
+
+regex RenderUtils\.java$ ::: ARGB\.(red|green|blue|alpha)Float\(color\) ::: ARGB.$1(color) / 255F
+
+# ---- Blocks
+regex \.java$ ::: protected ItemStack getCloneItemStack\(LevelReader level, BlockPos pos, BlockState state, boolean includeData\) ::: public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state)
+regex \.java$ ::: getCloneItemStack\((level, pos, state|level, origin), includeData\) ::: getCloneItemStack($1)
+regex MultiBlockPartBlock\.java$ ::: return level\.getBlockState\(origin\)\.getCloneItemStack\(level, origin\); ::: return level.getBlockState(origin).getBlock().getCloneItemStack(level, origin, level.getBlockState(origin));
+
+# ---- Packs
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: MetadataSectionType<T> section ::: net.minecraft.server.packs.metadata.MetadataSectionSerializer<T> section
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: ^import .*(MetadataSectionType|InclusiveRange);\n ::: 
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: section\.name\(\) ::: section.getMetadataSectionName()
+
+# ---- Tests
+regex ClientTest\.java$ ::: ^import .*MissingItemModel;\n ::: 
+in ClientTest.java
+<<<<
+			if (Minecraft.getInstance().getModelManager().getItemModel(id) instanceof MissingItemModel)
+				problems.add("no item model: " + id);
+			var layers = new net.minecraft.client.renderer.item.ItemStackRenderState();
+			Minecraft.getInstance().getItemModelResolver().updateForTopItem(layers, new net.minecraft.world.item.ItemStack(item), net.minecraft.world.item.ItemDisplayContext.GUI, false, null, null, 0);
+			var particle = layers.pickParticleIcon(net.minecraft.util.RandomSource.create());
+			if (particle != null && particle.contents().name().toString().contains("missing"))
+				problems.add("missing item texture: " + id);
+====
+			var model = Minecraft.getInstance().getItemRenderer().getModel(new net.minecraft.world.item.ItemStack(item), null, null, 0);
+			if (model == null || model == Minecraft.getInstance().getModelManager().getMissingModel())
+				problems.add("no item model: " + id);
+			else if (item instanceof net.minecraft.world.item.BlockItem block && RenderLayerCheck.isSolid(block.getBlock().defaultBlockState()))
+				problems.add("drawn without transparency: " + id);
+			else if (model.getParticleIcon().contents().name().toString().contains("missing"))
+				problems.add("missing item texture: " + id);
+>>>>

@@ -1,0 +1,4 @@
+use 1.21.1/tests-forge/ultimatedoors/tests/RenderLayerCheck.java
+regex TestPlatform\.java$ ::: (PlayLevelSoundEvent\.AtPosition|TickEvent\.ClientTickEvent\.Post)\.BUS\.addListener\(event -> ::: net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(($1 event) ->
+regex TestPlatform\.java$ ::: import io\.netty\.channel\.ChannelFutureListener; ::: import net.minecraft.network.PacketSendListener;
+regex TestPlatform\.java$ ::: \bChannelFutureListener listener ::: PacketSendListener listener

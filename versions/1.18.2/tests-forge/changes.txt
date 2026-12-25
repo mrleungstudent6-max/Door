@@ -1,0 +1,5 @@
+regex META-INF/mods\.toml$ ::: loaderVersion = ".*" ::: loaderVersion = "[40,)"
+# The sound event of this Forge doesn't know the position: see ServerLevelMixin
+regex TestPlatform\.java$ ::: (?s)\t\tnet\.minecraftforge\.common\.MinecraftForge\.EVENT_BUS\.addListener\(\(PlayLevelSoundEvent\.AtPosition event\) -> \{.*?\n\t\t}\);\n ::: 
+regex TestPlatform\.java$ ::: ^import net\.minecraftforge\.event\.PlayLevelSoundEvent;\n ::: 
+regex RenderLayerCheck\.java$ ::: ItemBlockRenderTypes\.getRenderLayers\(state\)\.contains\(RenderType\.solid\(\)\) ::: ItemBlockRenderTypes.canRenderInLayer(state, RenderType.solid())

@@ -1,0 +1,3 @@
+regex TestPlatform\.java$ ::: (?s)\n\t@Mod\(value = "ultimatedoors_tests", dist = Dist\.CLIENT\)\n.*\n\} ::: \n}
+regex TestPlatform\.java$ ::: ^import (net\.neoforged\.api\.distmarker\.Dist|.*ClientTickEvent);\n ::: 
+regex TestPlatform\.java$ ::: DoorTestFunctions\.class\)\); ::: DoorTestFunctions.class));\n\t\tif (net.neoforged.fml.loading.FMLEnvironment.dist == net.neoforged.api.distmarker.Dist.CLIENT)\n\t\t{\n\t\t\tRunnable test = ClientTest.create();\n\t\t\tif (test != null)\n\t\t\t\tNeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.TickEvent.ClientTickEvent event) -> {\n\t\t\t\t\tif (event.phase == net.neoforged.neoforge.event.TickEvent.Phase.END)\n\t\t\t\t\t\ttest.run();\n\t\t\t\t});\n\t\t}

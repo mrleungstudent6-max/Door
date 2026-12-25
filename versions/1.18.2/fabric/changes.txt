@@ -1,0 +1,1 @@
+regex MultiPlayerGameModeMixin\.java$ ::: "performUseItemOn" ::: "useItemOn"

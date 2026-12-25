@@ -1,0 +1,8 @@
+regex META-INF/mods\.toml$ ::: loaderVersion = ".*" ::: loaderVersion = "[41,44)"
+regex UltimateDoorsForge\.java$ ::: (?s)\t\tmodBus\.addListener\(\(CreativeModeTabEvent\.Register event\) -> \{.*?\n\t\t}\);\n\t\tmodBus\.addListener\(\(CreativeModeTabEvent\.BuildContents.*?\n ::: \t\tmodBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent event) -> event.enqueueWork(ultimatedoors.registry.BundledTab::registerAll));\n
+regex UltimateDoorsForge\.java$ ::: (?s)\tprivate record TabContents\(.*?\n\t}\n\n ::: 
+regex UltimateDoorsForge\.java$ ::: ^import (net\.minecraftforge\.event\.CreativeModeTabEvent|ultimatedoors\.registry\.CreativeTabContents|net\.minecraft\.world\.item\.CreativeModeTab\.TabVisibility);\n ::: 
+regex NamespacedWrapperMixin\.java$ ::: Holder\.Reference<T>> ::: Holder<T>>
+regex NamespacedWrapperMixin\.java$ ::: return registry\.getOptional\(key\)\..*; ::: return registry.getOptional(key).flatMap(registry::getResourceKey).filter(alias -> !alias.equals(key)).flatMap(registry::getHolder);
+regex UltimateDoorsForgeClient\.java$ ::: ModelEvent\.ModifyBakingResult ::: ModelEvent.BakingCompleted
+regex UltimateDoorsForgeClient\.java$ ::: Stage\.AFTER_BLOCK_ENTITIES ::: Stage.AFTER_CUTOUT_BLOCKS

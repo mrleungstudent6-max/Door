@@ -1,0 +1,50 @@
+# ---- No mangrove wood
+drop-ids (?<![a-z_])((short|tall|animated)_(macaw_)?mangrove_|mangrove_|big_door_mangrove_)
+regex ModBlocks\.java$ ::: ^\t\tvanilla(Door|TrapDoor|FenceGate)\("mangrove".*\n ::: 
+regex ModBlocks\.java$ ::: ^\tpublic static final .*door3x3\("mangrove".*\n ::: 
+regex BlockInit\.java$ ::: ^\tpublic static final .*"mangrove_.*\n ::: 
+regex TabInit\.java$ ::: "mangrove_\w+",? ? ::: 
+regex DDRegistry\.java$ ::: ^.*Blocks\.MANGROVE_DOOR.*\n ::: 
+regex MacawCompat\.java$ ::: ^.*(TALL|SHORT)_MACAW_MANGROVE_.*\n ::: 
+regex compat/registries/.*\.java$ ::: Blocks\.MANGROVE_DOOR ::: Blocks.OAK_DOOR
+regex (DDContent|DoorTests)\.java$ ::: "(minecraft:mangrove_door|mangrove)", ? ::: 
+
+# ---- The texts have classes
+regex \.java$ ::: \b(net\.minecraft\.network\.chat\.)?Component\.translatable\( ::: new net.minecraft.network.chat.TranslatableComponent(
+regex \.java$ ::: \b(net\.minecraft\.network\.chat\.)?Component\.literal\( ::: new net.minecraft.network.chat.TextComponent(
+regex \.java$ ::: \b(net\.minecraft\.network\.chat\.)?Component\.empty\(\) ::: new net.minecraft.network.chat.TextComponent("")
+
+# ---- The random numbers are of Java
+regex \.java$ ::: \bRandomSource\.create\( ::: new java.util.Random(
+regex \.java$ ::: ^import net\.minecraft\.util\.RandomSource; ::: import java.util.Random;
+regex \.java$ ::: \b(net\.minecraft\.util\.)?RandomSource\b ::: java.util.Random
+regex mixins?/.*\.java$ ::: Lnet/minecraft/util/RandomSource; ::: Ljava/util/Random;
+
+# ---- The packs
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: String path, java\.util\.function\.Predicate<ResourceLocation> filter\) ::: String path, int maxDepth, java.util.function.Predicate<String> filter)
+regex (GeneratedPack|AnimatedCopiesPack)\.java$ ::: filter\.test\(location\) ::: filter.test(location.getPath().substring(location.getPath().lastIndexOf('/') + 1))
+
+# ---- The tests
+regex TestPlatform\.java$ ::: new ServerPlayer\(level\.getServer\(\), level, profile, null\) ::: new ServerPlayer(level.getServer(), level, profile)
+regex TestPlatform\.java$ ::: ^import net\.minecraft\.network\.PacketSendListener; ::: import io.netty.util.concurrent.GenericFutureListener;
+regex TestPlatform\.java$ ::: Packet<\?> packet, PacketSendListener listener ::: Packet<?> packet, GenericFutureListener<? extends io.netty.util.concurrent.Future<? super Void>> listener
+
+# ---- Methods
+regex \.java$ ::: ^import net\.minecraft\.core\.HolderLookup;\n ::: 
+regex \.java$ ::: \.noLootTable\(\) ::: .noDrops()
+regex RedstoneBehavior\.java$ ::: fromEnum\(RedstoneBehavior::values\) ::: fromEnum(RedstoneBehavior::values, RedstoneBehavior::byName)
+regex RedstoneBehavior\.java$ ::: ^\tRedstoneBehavior\(String name\) ::: \tprivate static RedstoneBehavior byName(String name)\n\t{\n\t\tfor (RedstoneBehavior behavior : values())\n\t\t\tif (behavior.name.equals(name))\n\t\t\t\treturn behavior;\n\t\treturn null;\n\t}\n\n\tRedstoneBehavior(String name)
+regex ObjModelCache\.java$ ::: (?s)\t\tOptional<Resource> resource = .*?\n\t\ttry \(.*?\) ?\n ::: \t\tif (!manager.hasResource(location))\n\t\t{\n\t\t\tMalisisCore.LOGGER.error("OBJ model {} not found", location);\n\t\t\treturn EMPTY;\n\t\t}\n\n\t\ttry (Resource resource = manager.getResource(location); BufferedReader reader = new BufferedReader(new java.io.InputStreamReader(resource.getInputStream(), java.nio.charset.StandardCharsets.UTF_8)))\n
+regex ObjModelCache\.java$ ::: ^import java\.util\.Optional;\n ::: 
+regex ClientTest\.java$ ::: minecraft\.createWorldOpenFlows\(\)\.loadLevel\(minecraft\.screen, "test"\) ::: minecraft.loadLevel("test")
+regex (ClientTest|DoorTests)\.java$ ::: relative\(side, 0\.5\) ::: add(side.getStepX() * 0.5, side.getStepY() * 0.5, side.getStepZ() * 0.5)
+regex ClientTest\.java$ ::: performPrefixedCommand\( ::: performCommand(
+regex DoorTests\.java$ ::: Direction\.SOUTH, maxY, [01]\) ::: Direction.SOUTH, maxY)
+regex recipes?/print_swamp\.json$ ::: minecraft:mangrove_door ::: minecraft:lily_pad
+regex ItemSearchMixin\.java$ ::: "allowedIn" ::: "allowdedIn"
+regex data/minecraft/tags/blocks?/walls\.json$ ::: \s*"minecraft:mud_brick_wall", ::: 
+regex DoorTests\.java$ ::: doors\.size\(\) > 400 ::: doors.size() > 350
+
+# ---- The game only has the models of the closed doors: the other ones come from 1.19
+regex assets/.*/models/.*\.json$ ::: "parent"\s*:\s*"(?:minecraft:)?block/door_(bottom|top)_(left|right)(_open)?" ::: "parent": "ultimatedoors:block/door_$1_$2$3"
+regex assets/malisisdoors/.*\.json$ ::: "minecraft:block/(\w+)_door_bottom_left" ::: "minecraft:block/$1_door_bottom"

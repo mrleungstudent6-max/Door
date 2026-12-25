@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Block;
  */
 public final class RenderLayers
 {
-	private static final Set<String> NAMESPACES = Set.of("mcwdoors", "malisisdoors", "malisiscore", "dramaticdoors");
+	private static final Set<String> NAMESPACES = Set.of("mcwdoors", "malisisdoors", "malisiscore", "dramaticdoors", "extradoors");
 	/** The ones of the original Dramatic Doors. */
 	private static final Pattern TRANSLUCENT = Pattern.compile("(short|tall)_(.*glass|bwg_(embur|ether|maple|redwood|skyris)|bop_magic|bubble|metallic|festive|stone|shadewood|mind_aspect)_door");
 

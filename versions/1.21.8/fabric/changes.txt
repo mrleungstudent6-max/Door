@@ -1,0 +1,28 @@
+regex UltimateDoorsFabric(Client)?\.java$ ::: import net\.fabricmc\.fabric\.api\.resource\.v1\.ResourceLoader;\n ::: 
+regex UltimateDoorsFabric\.java$ ::: ResourceLoader\.get\((PackType\.\w+)\)\.registerReloader\( ::: registerReloadListener($1, 
+regex UltimateDoorsFabricClient\.java$ ::: ResourceLoader\.get\((PackType\.\w+)\)\.registerReloader\( ::: UltimateDoorsFabric.registerReloadListener($1, 
+in UltimateDoorsFabric.java
+<<<<
+	private record TabContents(FabricItemGroupEntries output) implements CreativeTabContents
+====
+	static void registerReloadListener(PackType type, net.minecraft.resources.ResourceLocation id, net.minecraft.server.packs.resources.PreparableReloadListener listener)
+	{
+		net.fabricmc.fabric.api.resource.ResourceManagerHelper.get(type).registerReloadListener(new ReloadListener(id, listener));
+	}
+
+	private record ReloadListener(net.minecraft.resources.ResourceLocation getFabricId, net.minecraft.server.packs.resources.PreparableReloadListener listener) implements net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener
+	{
+		@Override
+		public java.util.concurrent.CompletableFuture<Void> reload(PreparationBarrier barrier, net.minecraft.server.packs.resources.ResourceManager resources, java.util.concurrent.Executor prepareExecutor, java.util.concurrent.Executor applyExecutor)
+		{
+			return listener.reload(barrier, resources, prepareExecutor, applyExecutor);
+		}
+	}
+
+	private record TabContents(FabricItemGroupEntries output) implements CreativeTabContents
+>>>>
+
+# The level was not in the handler
+regex LevelEventHandlerMixin\.java$ ::: ^\t@Shadow\n\t@Final\n\tprivate ClientLevel level;\n\n ::: 
+regex LevelEventHandlerMixin\.java$ ::: ^import (org\.spongepowered\.asm\.mixin\.(Final|Shadow)|net\.minecraft\.client\.multiplayer\.ClientLevel);\n ::: 
+regex LevelEventHandlerMixin\.java$ ::: getController\(level, ::: getController(net.minecraft.client.Minecraft.getInstance().level,

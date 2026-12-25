@@ -1,0 +1,2 @@
+regex META-INF/neoforge\.mods\.toml$ ::: ^type ?= ?"required" ::: mandatory = true
+regex META-INF/neoforge\.mods\.toml$ ::: ^type ?= ?"optional" ::: mandatory = false

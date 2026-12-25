@@ -42,3 +42,8 @@ in UltimateDoorsForge.java
 >>>>
 regex platform/Platform\.java$ ::: return ModList\.isLoaded\(modId\); ::: return ModList.get() != null ? ModList.get().isLoaded(modId) : net.minecraftforge.fml.loading.LoadingModList.get().getModFileById(modId) != null;
 regex ultimatedoors\.forge\.mixins\.json$ ::: "NamespacedWrapperMixin" ::: "AxeItemMixin",\n    "NamespacedWrapperMixin"
+
+# Forge for 1.21 does not give the context to the constructors
+regex UltimateDoorsForge\.java$ ::: public UltimateDoorsForge\(FMLJavaModLoadingContext context\)\n\t\{ ::: public UltimateDoorsForge()\n\t{\n\t\tFMLJavaModLoadingContext context = FMLJavaModLoadingContext.get();
+regex UltimateDoorsForge\.java$ ::: public Malisis\(FMLJavaModLoadingContext context\) ::: public Malisis()
+regex UltimateDoorsForge\.java$ ::: context\.registerConfig\( ::: net.minecraftforge.fml.ModLoadingContext.get().registerConfig(

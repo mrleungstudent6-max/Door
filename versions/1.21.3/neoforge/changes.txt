@@ -1,0 +1,5 @@
+use 1.21.1/neoforge/ultimatedoors/neoforge/UltimateDoorsNeoForgeClient.java
+regex UltimateDoorsNeoForgeClient\.java$ ::: (?s)^\t\tNeoForge\.EVENT_BUS\.addListener\(\(RenderLevelStageEvent.*?\n\t\t}\);\n ::: 
+regex UltimateDoorsNeoForgeClient\.java$ ::: ^import (.*RenderLevelStageEvent|net\.minecraft\.client\.Minecraft);\n ::: 
+regex UltimateDoorsNeoForge\.java$ ::: AddServerReloadListenersEvent ::: AddReloadListenerEvent
+regex UltimateDoorsNeoForge\.java$ ::: event\.addListener\(DoorKnocking\.CONFIG_HOLDER\.getId\(\), DoorKnocking\.CONFIG_HOLDER\) ::: event.addListener(DoorKnocking.CONFIG_HOLDER)

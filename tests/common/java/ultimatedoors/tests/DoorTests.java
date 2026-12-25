@@ -17,6 +17,11 @@ import java.util.function.Predicate;
 
 import org.jspecify.annotations.Nullable;
 
+import com.extracraftx.minecraft.extradoors.block.BambooDoorBlock;
+import com.extracraftx.minecraft.extradoors.block.ExtraTrapdoorBlock;
+import com.extracraftx.minecraft.extradoors.block.GlassDoorBlock;
+import com.extracraftx.minecraft.extradoors.block.GoldDoorBlock;
+import com.extracraftx.minecraft.extradoors.block.PurpurDoorBlock;
 import com.fizzware.dramaticdoors.blocks.ShortDoorBlock;
 import com.fizzware.dramaticdoors.blocks.TallDoorBlock;
 import com.fizzware.dramaticdoors.state.properties.TripleBlockPart;
@@ -91,6 +96,14 @@ public class DoorTests
 		add("chunk_reload", 1200, DoorTests::chunkReload);
 		add("copper", 20, DoorTests::copper);
 		add("garage", 100, DoorTests::garage);
+		for (String kind : List.of("door", "trapdoor"))
+		{
+			add("extra/gold_" + kind, 20, h -> run(h, List.of(block("extradoors:gold_" + kind), block("extradoors:gold_glass_" + kind)), DoorTests::goldDoor));
+			add("extra/bamboo_" + kind, 20, h -> run(h, List.of(block("extradoors:bamboo_" + kind)), DoorTests::bambooDoor));
+			add("extra/glass_" + kind, 20, h -> run(h, List.of(block("extradoors:glass_" + kind)), DoorTests::glassDoor));
+			add("extra/purpur_" + kind, 20, h -> run(h, List.of(block("extradoors:purpur_" + kind), block("extradoors:purpur_glass_" + kind)), kind.equals("door") ? DoorTests::purpurDoor : DoorTests::purpurTrapdoor));
+		}
+		add("extra/other_trapdoors", 20, h -> run(h, BuiltInRegistries.BLOCK.stream().filter(block -> block instanceof ExtraTrapdoorBlock).toList(), DoorTests::extraTrapdoor));
 		add("old_animated_copies", 20, DoorTests::oldCopies);
 		add("saloon_door", 200, DoorTests::saloonDoor);
 		add("zombies_and_villagers", 600, DoorTests::villager);
@@ -159,12 +172,12 @@ public class DoorTests
 		return BuiltInRegistries.BLOCK.getKey(block).toString();
 	}
 
-	/** The doors which don't move by themselves : Macaw (1x2) and Dramatic Doors (1x3 and 1x1). */
+	/** The doors which don't move by themselves : Macaw and Extra Doors (1x2) and Dramatic Doors (1x3 and 1x1). */
 	private static List<Block> inPlaceDoors()
 	{
 		return BuiltInRegistries.BLOCK	.stream()
 										.filter(block -> block instanceof TallDoorBlock || block instanceof ShortDoorBlock
-												|| block instanceof DoorBlock && name(block).startsWith("mcwdoors:"))
+												|| block instanceof DoorBlock && (name(block).startsWith("mcwdoors:") || name(block).startsWith("extradoors:")))
 										.toList();
 	}
 
@@ -308,7 +321,7 @@ public class DoorTests
 		Map<String, Integer> counts = new LinkedHashMap<>();
 		BuiltInRegistries.BLOCK.forEach(block -> {
 			Identifier id = BuiltInRegistries.BLOCK.getKey(block);
-			if (!List.of("mcwdoors", "malisisdoors", "dramaticdoors").contains(id.getNamespace()))
+			if (!List.of("mcwdoors", "malisisdoors", "dramaticdoors", "extradoors").contains(id.getNamespace()))
 				return;
 			counts.merge(id.getNamespace(), 1, Integer::sum);
 			if (id.getPath().startsWith("animated/mcwdoors/"))
@@ -323,7 +336,7 @@ public class DoorTests
 		System.out.println("[DoorTests] blocks " + counts + ", recipes from " + recipes);
 		failures.forEach(failure -> System.out.println("[DoorTests] FAIL " + failure));
 		helper.assertTrue(failures.isEmpty(), failures.size() + " problems, first: " + (failures.isEmpty() ? "" : failures.getFirst()));
-		helper.assertTrue(counts.size() == 3 && recipes.containsAll(counts.keySet()), "a namespace is missing");
+		helper.assertTrue(counts.size() == 4 && counts.get("extradoors") == 30 && recipes.containsAll(counts.keySet()), "a namespace is missing");
 		helper.succeed();
 	}
 
@@ -352,8 +365,16 @@ public class DoorTests
 		return ((ShortDoorBlock) door).type().canOpenByHand() || ShortDoorBlock.isMobInteractable(door.defaultBlockState());
 	}
 
+	/** The ones of Extra Doors which have their own tests. */
+	private static boolean hasOwnRules(Block door)
+	{
+		return door instanceof GoldDoorBlock || door instanceof BambooDoorBlock || door instanceof GlassDoorBlock || door instanceof PurpurDoorBlock;
+	}
+
 	private static void openAndClose(GameTestHelper helper, Block door)
 	{
+		if (hasOwnRules(door))
+			return;
 		ServerPlayer player = place(helper, door.asItem());
 		checkDoor(helper, door, false);
 		boolean byHand = opensByHand(helper, door);
@@ -418,7 +439,7 @@ public class DoorTests
 
 	private static void redstone(GameTestHelper helper, Block door)
 	{
-		if (name(door).equals("dramaticdoors:tall_gold_door") || name(door).equals("dramaticdoors:short_gold_door"))
+		if (name(door).equals("dramaticdoors:tall_gold_door") || name(door).equals("dramaticdoors:short_gold_door") || hasOwnRules(door))
 			return;
 		place(helper, door.asItem());
 		for (int i = 0; i < height(door); i++)
@@ -632,6 +653,161 @@ public class DoorTests
 	}
 
 	/** The worlds of Malisis Doors Revived + Macaw's Doors have blocks which are not registered here. */
+	//#region Extra Doors
+
+	private static void power(GameTestHelper helper, boolean powered)
+	{
+		helper.setBlock(DOOR.west(), powered ? Blocks.REDSTONE_BLOCK : Blocks.AIR);
+	}
+
+	private static void checkOpen(GameTestHelper helper, Block door, boolean open, String when)
+	{
+		for (int i = 0; i < height(door); i++)
+			check(helper.getBlockState(DOOR.above(i)).is(door) && isOpen(helper, DOOR.above(i)) == open, "block " + i + " is not " + (open ? "open " : "closed ") + when);
+	}
+
+	private static boolean heard(String sound)
+	{
+		return SOUNDS.stream().anyMatch(s -> BuiltInRegistries.SOUND_EVENT.getKey(s.sound()).toString().equals(sound));
+	}
+
+	private static void goldDoor(GameTestHelper helper, Block door)
+	{
+		ServerPlayer player = place(helper, door.asItem());
+		checkOpen(helper, door, false, "when placed");
+		use(helper, player, DOOR);
+		checkOpen(helper, door, true, "after a click");
+		power(helper, true);
+		checkOpen(helper, door, true, "with redstone");
+		SOUNDS.clear();
+		use(helper, player, DOOR);
+		checkOpen(helper, door, true, "after a click while it is locked");
+		check(heard("extradoors:locked"), "the lock is silent");
+		power(helper, false);
+		checkOpen(helper, door, true, "without redstone");
+		use(helper, player, DOOR);
+		checkOpen(helper, door, false, "after the last click");
+		power(helper, true);
+		checkOpen(helper, door, false, "locked while closed");
+	}
+
+	private static void bambooDoor(GameTestHelper helper, Block door)
+	{
+		power(helper, true);
+		ServerPlayer player = place(helper, door.asItem());
+		checkOpen(helper, door, false, "when placed next to redstone");
+		use(helper, player, DOOR);
+		checkOpen(helper, door, true, "after a click");
+		power(helper, false);
+		power(helper, true);
+		checkOpen(helper, door, true, "after redstone");
+		use(helper, player, DOOR);
+		checkOpen(helper, door, false, "after two clicks");
+	}
+
+	private static void glassDoor(GameTestHelper helper, Block door)
+	{
+		ServerPlayer player = place(helper, door.asItem());
+		for (boolean open : new boolean[] { true, false })
+		{
+			power(helper, true);
+			checkOpen(helper, door, open, "after a pulse");
+			power(helper, false);
+			checkOpen(helper, door, open, "at the end of the pulse");
+		}
+		use(helper, player, DOOR);
+		checkOpen(helper, door, true, "after a click");
+	}
+
+	private static void click(GameTestHelper helper, ServerPlayer player, Direction side)
+	{
+		player.gameMode.useItemOn(player, helper.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit(helper, DOOR, side));
+	}
+
+	private static void checkAt(GameTestHelper helper, ServerPlayer player, BlockPos pos, String when)
+	{
+		check(player.blockPosition().equals(helper.absolutePos(pos)), "the player is at " + player.blockPosition().subtract(helper.absolutePos(BlockPos.ZERO)).toShortString() + " " + when);
+	}
+
+	private static void purpurDoor(GameTestHelper helper, Block door)
+	{
+		ServerPlayer player = place(helper, door.asItem());
+		BlockPos before = player.blockPosition().subtract(helper.absolutePos(BlockPos.ZERO));
+		click(helper, player, Direction.EAST);
+		checkOpen(helper, door, false, "after a click on its edge");
+		checkAt(helper, player, before, "after a click on the edge");
+
+		click(helper, player, Direction.SOUTH);
+		checkOpen(helper, door, false, "after a teleportation");
+		checkAt(helper, player, DOOR.north(), "after going through");
+		click(helper, player, Direction.NORTH);
+		checkAt(helper, player, DOOR.south(), "after coming back");
+
+		//no room, then no floor
+		for (BlockPos pos : List.of(DOOR.north(), DOOR.north().above(), DOOR.north().below()))
+		{
+			BlockState old = helper.getBlockState(pos);
+			helper.setBlock(pos, old.isAir() ? Blocks.STONE : Blocks.AIR);
+			click(helper, player, Direction.SOUTH);
+			checkOpen(helper, door, true, "without room behind it " + pos);
+			checkAt(helper, player, DOOR.south(), "without room behind the door");
+			click(helper, player, Direction.SOUTH);
+			checkOpen(helper, door, false, "after another click");
+			helper.setBlock(pos, old);
+		}
+		power(helper, true);
+		checkOpen(helper, door, true, "with redstone");
+		power(helper, false);
+		checkOpen(helper, door, false, "without redstone");
+	}
+
+	/** On the floor of a room, with 3 empty blocks and another floor under it. */
+	private static void purpurTrapdoor(GameTestHelper helper, Block door)
+	{
+		BlockPos trapdoor = DOOR.above(4);
+		helper.setBlock(trapdoor, door.defaultBlockState().setValue(BlockStateProperties.HALF, net.minecraft.world.level.block.state.properties.Half.TOP));
+		ServerPlayer player = player(helper, GameType.SURVIVAL);
+		player.gameMode.useItemOn(player, helper.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit(helper, trapdoor, Direction.UP));
+		check(!isOpen(helper, trapdoor), "it opened instead of teleporting");
+		checkAt(helper, player, DOOR, "after going down");
+		player.gameMode.useItemOn(player, helper.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit(helper, trapdoor, Direction.DOWN));
+		check(!isOpen(helper, trapdoor), "it opened instead of teleporting up");
+		checkAt(helper, player, trapdoor.above(), "after going up");
+		helper.setBlock(trapdoor.above(), Blocks.STONE);
+		player.gameMode.useItemOn(player, helper.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit(helper, trapdoor, Direction.DOWN));
+		check(isOpen(helper, trapdoor), "it is closed without room above it");
+		helper.setBlock(trapdoor.above(), Blocks.AIR);
+	}
+
+	/** They are items which can be placed, give themselves back and hold water. */
+	private static void extraTrapdoor(GameTestHelper helper, Block door)
+	{
+		check(door.asItem() instanceof BlockItem, "no item");
+		helper.setBlock(DOOR, Blocks.WATER);
+		place(helper, door.asItem());
+		BlockState state = helper.getBlockState(DOOR);
+		check(state.is(door) && state.getValue(BlockStateProperties.WATERLOGGED), "it is " + state);
+		helper.setBlock(DOOR, state.setValue(BlockStateProperties.WATERLOGGED, false));
+		helper.getLevel().destroyBlock(helper.absolutePos(DOOR), true);
+		check(count(helper, door.asItem()) == 1, count(helper, door.asItem()) + " dropped");
+		if (!hasOwnTrapdoorRules(door))
+		{
+			ServerPlayer player = place(helper, door.asItem());
+			use(helper, player, DOOR);
+			checkOpen(helper, door, !name(door).contains("iron"), "after a click");
+			power(helper, true);
+			checkOpen(helper, door, true, "with redstone");
+			power(helper, false);
+			checkOpen(helper, door, false, "without redstone");
+		}
+	}
+
+	private static boolean hasOwnTrapdoorRules(Block door)
+	{
+		return door.getClass() != ExtraTrapdoorBlock.class;
+	}
+	//#endregion
+
 	private static void oldCopies(GameTestHelper helper)
 	{
 		List<Block> doors = inPlaceDoors().stream().filter(block -> name(block).startsWith("mcwdoors:")).toList();

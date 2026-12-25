@@ -1,0 +1,48 @@
+# ---- Names
+regex \.java$ ::: ResourceLocation\.fromNamespaceAndPath\( ::: new ResourceLocation(
+regex \.java$ ::: ResourceLocation\.(parse|withDefaultNamespace)\( ::: new ResourceLocation(
+regex \.java$ ::: ResourceLocation::parse ::: ResourceLocation::new
+
+# ---- Data
+old-folders
+regex AnimatedCopiesPack\.java$ ::: "tags/block/" ::: "tags/blocks/"
+regex DDGeneratedData\.java$ ::: id\("recipe/" ::: id("recipes/"
+regex DDGeneratedData\.java$ ::: id\("advancement/ ::: id("advancements/
+regex DDGeneratedData\.java$ ::: id\("loot_table/ ::: id("loot_tables/
+
+# ---- Client
+regex \.java$ ::: \.addVertex\(pose, ::: .vertex(pose.pose(),
+regex \.java$ ::: \.setColor\((color|COLOR)\) ::: .color($1)
+regex \.java$ ::: \.setUv\( ::: .uv(
+regex \.java$ ::: \.setOverlay\( ::: .overlayCoords(
+regex \.java$ ::: \.setLight\( ::: .uv2(
+regex \.java$ ::: \.setNormal\(pose, (.*)\); ::: .normal(pose, $1).endVertex();
+regex \.java$ ::: getTimer\(\)\.getGameTimeDeltaPartialTick\(false\) ::: getFrameTime()
+
+
+# ---- Recipes
+regex \.java$ ::: net\.minecraft\.world\.item\.crafting\.CraftingInput ::: net.minecraft.world.inventory.CraftingContainer
+regex \.java$ ::: \bCraftingInput\b ::: CraftingContainer
+regex BigDoorRecipe\.java$ ::: input\.size\(\) ::: input.getContainerSize()
+
+# ---- The key of the models
+regex (BlockModels|ModelBakeryMixin|UltimateDoorsFabricClient)\.java$ ::: Map<ModelResourceLocation, BakedModel> ::: Map<net.minecraft.resources.ResourceLocation, BakedModel>
+regex (BlockModels|ModelBakeryMixin|UltimateDoorsFabricClient)\.java$ ::: ^import net\.minecraft\.client\.resources\.model\.ModelResourceLocation;\n ::: 
+regex \.java$ ::: (\w+)\.canTriggerBlocks\(\) ::: $1.getBlockInteraction() == net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK
+regex MalisisDoorsWthitPlugin\.java$ ::: IWailaClientPlugin ::: IWailaPlugin
+regex MalisisDoorsWthitPlugin\.java$ ::: IClientRegistrar ::: IRegistrar
+regex MalisisDoorsJeiPlugin\.java$ ::: addIngredientInfo\(info\.item\(\), ::: addIngredientInfo(new net.minecraft.world.item.ItemStack(info.item()), mezz.jei.api.constants.VanillaTypes.ITEM_STACK, 
+regex wthit_plugins\.json$ ::: "entrypoints": \{\s*"client": (".*")\s*\} ::: "initializer": $1
+regex MalisisDoorsWthitPlugin\.java$ ::: registrar\.override\( ::: registrar.addOverride(
+
+# ---- Tests: the experiment with the copper doors says that they are wooden
+regex DoorTests\.java$ ::: \.is\(net\.minecraft\.tags\.BlockTags\.WOODEN_DOORS\)\) ::: .is(net.minecraft.tags.BlockTags.WOODEN_DOORS) && !name(door).contains("copper"))
+
+# The data pack of the experiment has the copper doors among the wooden ones
+regex DoorKnocking\.java$ ::: ^( +)var soundData = check\.getSoundInfo\(door\);\n ::: $1if (door.getSoundType() == net.minecraft.world.level.block.SoundType.COPPER && check.isOfType().equals(BlockTags.WOODEN_DOORS.location())) continue;\n$1var soundData = check.getSoundInfo(door);\n
+
+# ---- The copper doors are only in the experiment
+regex recipes?/print_chevron\.json$ ::: minecraft:copper_door ::: minecraft:copper_ingot
+
+# ---- Extra Doors
+regex data/minecraft/tags/blocks?/wooden_doors\.json$ ::: "extradoors:oak_glass_door" ::: "extradoors:bamboo_door",\n    "extradoors:glass_door",\n    "extradoors:oak_glass_door"

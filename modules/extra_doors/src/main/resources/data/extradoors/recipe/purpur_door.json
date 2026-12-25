@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "purpur_door",
+  "pattern": [
+    "PP",
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": "minecraft:purpur_block"
+  },
+  "result": {
+    "id": "extradoors:purpur_door",
+    "count": 3
+  }
+}

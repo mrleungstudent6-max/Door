@@ -61,6 +61,7 @@ regex objects/GarageDoor\.java$ ::: return InteractionResult\.SUCCESS; ::: retur
 regex ForcefieldBlock\.java$ ::: return InteractionResult\.(SUCCESS|CONSUME); ::: return net.minecraft.world.ItemInteractionResult.$1;
 regex \.java$ ::: return InteractionResult\.TRY_WITH_EMPTY_HAND; ::: return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 regex \.java$ ::: boolean propagatesSkylightDown\(BlockState state\) ::: boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos)
+regex block/(MalisisDoorBlock|MalisisTrapDoorBlock|MalisisFenceGateBlock|GarageDoorBlock)\.java$ ::: (?s)}\s*\z ::: \n\t/** The light engine asks on its own thread, which must not wait for a chunk: the shape would read the block entity. */\n\t@Override\n\tprotected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos)\n\t{\n\t\treturn state.getFluidState().isEmpty();\n\t}\n}\n
 regex \.java$ ::: canPlaceLiquid\((@Nullable )?LivingEntity ::: canPlaceLiquid(@Nullable Player 
 regex \.java$ ::: void onExplosionHit\(BlockState state, ServerLevel ::: void onExplosionHit(BlockState state, Level
 regex \.java$ ::: , (InsideBlockEffectApplier effectApplier, boolean isPrecise|effectApplier, isPrecise)\) ::: )
@@ -146,10 +147,9 @@ in DoorMotion.java
 				for (int i = 0; i < 4; i++)
 				{
 					Vector3fc p = quad.position(i);
-					minX = Math.min(minX, p.x());
-					minZ = Math.min(minZ, p.z());
-					maxX = Math.max(maxX, p.x());
-					maxZ = Math.max(maxZ, p.z());
+					include(min, max, 0, p.x());
+					include(min, max, 1, p.y());
+					include(min, max, 2, p.z());
 				}
 			}
 ====
@@ -157,12 +157,9 @@ in DoorMotion.java
 			{
 				for (int i = 0; i < 4; i++)
 				{
-					float x = RenderUtils.getVertex(quad, i, RenderUtils.X);
-					float z = RenderUtils.getVertex(quad, i, RenderUtils.Z);
-					minX = Math.min(minX, x);
-					minZ = Math.min(minZ, z);
-					maxX = Math.max(maxX, x);
-					maxZ = Math.max(maxZ, z);
+					include(min, max, 0, RenderUtils.getVertex(quad, i, RenderUtils.X));
+					include(min, max, 1, RenderUtils.getVertex(quad, i, RenderUtils.Y));
+					include(min, max, 2, RenderUtils.getVertex(quad, i, RenderUtils.Z));
 				}
 			}
 >>>>
@@ -298,7 +295,9 @@ in ClientTest.java
 				problems.add("missing item texture: " + id);
 >>>>
 regex \.mixins\.json$ ::: JAVA_25 ::: JAVA_21
+regex DoorTests\.java$ ::: ^(\t\tadd\("registry", 20, DoorTests::registry\);) ::: $1\n\t\tadd("light_thread", 20, DoorTests::lightThread);
+regex DoorTests\.java$ ::: (?s)}\s*\z ::: \n\t/** The light engine reads the blocks on its own thread: a block which reads the level there can stop the server for ever. */\n\tprivate static void lightThread(GameTestHelper helper)\n\t{\n\t\tnet.minecraft.world.level.BlockGetter noLevel = new net.minecraft.world.level.BlockGetter()\n\t\t{\n\t\t\t@Override\n\t\t\tpublic net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(BlockPos pos)\n\t\t\t{\n\t\t\t\tthrow new IllegalStateException("reads a block entity");\n\t\t\t}\n\n\t\t\t@Override\n\t\t\tpublic BlockState getBlockState(BlockPos pos)\n\t\t\t{\n\t\t\t\tthrow new IllegalStateException("reads a block");\n\t\t\t}\n\n\t\t\t@Override\n\t\t\tpublic net.minecraft.world.level.material.FluidState getFluidState(BlockPos pos)\n\t\t\t{\n\t\t\t\tthrow new IllegalStateException("reads a fluid");\n\t\t\t}\n\n\t\t\t@Override\n\t\t\tpublic int getHeight()\n\t\t\t{\n\t\t\t\treturn 384;\n\t\t\t}\n\n\t\t\t@Override\n\t\t\tpublic int getMinBuildHeight()\n\t\t\t{\n\t\t\t\treturn -64;\n\t\t\t}\n\t\t};\n\t\tTreeSet<String> wrong = new TreeSet<>();\n\t\tfor (Block block : BuiltInRegistries.BLOCK.stream().filter(block -> !BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("minecraft")).toList())\n\t\t\tfor (BlockState state : block.getStateDefinition().getPossibleStates())\n\t\t\t\ttry\n\t\t\t\t{\n\t\t\t\t\tstate.getLightBlock(noLevel, BlockPos.ZERO);\n\t\t\t\t}\n\t\t\t\tcatch (IllegalStateException e)\n\t\t\t\t{\n\t\t\t\t\twrong.add(BuiltInRegistries.BLOCK.getKey(block) + " " + e.getMessage());\n\t\t\t\t}\n\t\tif (!wrong.isEmpty())\n\t\t\thelper.fail("These blocks read the level for the light: " + wrong);\n\t\thelper.succeed();\n\t}\n}\n
 
-# Forge reads the pack several times
-regex DDGeneratedData\.java$ ::: private static Map<ResourceLocation, JsonElement> files\(\) ::: private static synchronized Map<ResourceLocation, JsonElement> files()
-regex DDGeneratedData\.java$ ::: conditions\.add\("recipe", conditions\.remove\("recipes"\)\); ::: if (conditions.has("recipes"))\n\t\t\t\t\tconditions.add("recipe", conditions.remove("recipes"));
+# ---- Extra Doors
+regex extradoors/block/Blocks\.java$ ::: \n?[ \t]*\.overrideDescription\("block\." .*?getPath\(\)\) ::: 
+regex PurpurTeleport\.java$ ::: \.snapTo\( ::: .moveTo(

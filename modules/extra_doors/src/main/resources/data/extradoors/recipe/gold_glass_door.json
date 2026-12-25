@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "gold_glass_door",
+  "ingredients": [
+    "extradoors:gold_door",
+    "minecraft:glass_pane"
+  ],
+  "result": {
+    "id": "extradoors:gold_glass_door",
+    "count": 1
+  }
+}

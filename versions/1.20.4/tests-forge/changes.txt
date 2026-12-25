@@ -1,0 +1,2 @@
+regex TestPlatform\.java$ ::: CommonListenerCookie\.createInitial\(profile, false\) ::: CommonListenerCookie.createInitial(profile)
+regex TestPlatform\.java$ ::: ^(\t\tplayer\.connection = new ServerGamePacketListenerImpl\(level\.getServer\(\), )new Connection\(PacketFlow\.SERVERBOUND\) ::: \t\tConnection connection = new Connection(PacketFlow.SERVERBOUND);\n\t\tnew io.netty.channel.embedded.EmbeddedChannel(connection).attr(Connection.ATTRIBUTE_SERVERBOUND_PROTOCOL).set(net.minecraft.network.ConnectionProtocol.PLAY.codec(PacketFlow.SERVERBOUND));\n$1connection

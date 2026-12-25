@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "gold_trapdoor",
+  "pattern": [
+    "GG",
+    "GG"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "extradoors:gold_trapdoor",
+    "count": 1
+  }
+}

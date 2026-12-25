@@ -1,0 +1,16 @@
+# No JEI for NeoForge 1.20.2
+delete integracion/jei/
+
+regex platform/Platform\.java$ ::: player\.openMenu\(provider, pos\); ::: net.neoforged.neoforge.network.NetworkHooks.openScreen(player, provider, pos);
+regex UltimateDoorsNeoForge\.java$ ::: option\.bind\((.*)\);$ ::: option.bind($1::get);
+regex META-INF/neoforge\.mods\.toml$ ::: ^type ?= ?"required" ::: mandatory = true
+regex META-INF/neoforge\.mods\.toml$ ::: ^type ?= ?"optional" ::: mandatory = false
+use 1.20.1/forge/ultimatedoors/mixin/FenceGateBlockAccessor.java
+in ModBlocks.java
+<<<<
+										((FenceGateBlockAccessor) gate).ultimatedoors$getType(),
+====
+										new WoodType(	id.toString(), BlockSetType.OAK, gate.defaultBlockState().getSoundType(), net.minecraft.world.level.block.SoundType.HANGING_SIGN,
+														((FenceGateBlockAccessor) gate).ultimatedoors$getCloseSound(), ((FenceGateBlockAccessor) gate).ultimatedoors$getOpenSound()),
+>>>>
+regex ultimatedoors\.neoforge\.mixins\.json$ ::: "HoneycombItemMixin" ::: "HoneycombItemMixin",\n    "MappedRegistryMixin"

@@ -1,0 +1,24 @@
+regex META-INF/mods\.toml$ ::: loaderVersion = ".*" ::: loaderVersion = "[45,46)"
+
+# ---- The creative tabs
+in UltimateDoorsForge.java
+<<<<
+		modBus.addListener((BuildCreativeModeTabContentsEvent event) -> DDContent.assignItemsToTabs(event.getTabKey(), new TabContents(event)));
+====
+		modBus.addListener((CreativeModeTabEvent.Register event) -> {
+			for (int phase = Registration.NORMAL; phase <= Registration.LAST; phase++)
+				Registration.run(ultimatedoors.registry.CreativeTab.REGISTRY, phase, (id, value) -> {
+					ultimatedoors.registry.CreativeTab tab = (ultimatedoors.registry.CreativeTab) value;
+					tab.set(event.registerCreativeModeTab(id, tab::configure));
+				});
+		});
+		modBus.addListener((CreativeModeTabEvent.BuildContents event) -> DDContent.assignItemsToTabs(event.getTab(), new TabContents(event)));
+>>>>
+regex UltimateDoorsForge\.java$ ::: record TabContents\(BuildCreativeModeTabContentsEvent event\) ::: record TabContents(CreativeModeTabEvent.BuildContents event)
+regex UltimateDoorsForge\.java$ ::: event\.BuildCreativeModeTabContentsEvent; ::: event.CreativeModeTabEvent;
+
+# ---- Knocking, see ServerPlayerGameModeMixin
+regex UltimateDoorsForge\.java$ ::: ^\t\tgameBus\.addListener\(UltimateDoorsForge::onLeftClick\);\n ::: 
+regex UltimateDoorsForge\.java$ ::: (?s)\t//only when the click starts, not while.*?\n\t\}\n\n ::: 
+regex UltimateDoorsForge\.java$ ::: ^import io\.blodhgarm\.door_knocking\.KnockableDoors;\n ::: 
+regex ultimatedoors\.forge\.mixins\.json$ ::: "NamespacedWrapperMixin" ::: "NamespacedWrapperMixin",\n    "ServerPlayerGameModeMixin"

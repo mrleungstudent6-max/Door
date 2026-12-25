@@ -1,0 +1,35 @@
+regex SyncedBlockEntityExtension\.java$ ::: onDataPacket\(Connection connection, ValueInput input, HolderLookup\.Provider lookup\)\s*\{\s*onSyncPacket\(input\); ::: onDataPacket(Connection connection, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries)\n\t{\n\t\tif (!packet.getTag().isEmpty())\n\t\t\tonSyncPacket(new ValueInput(packet.getTag(), registries));
+
+# The older event bus
+regex UltimateDoorsForge\.java$ ::: import net\.minecraftforge\.eventbus\.api\.bus\.EventBus; ::: import net.minecraftforge.eventbus.api.IEventBus;
+regex UltimateDoorsForge\.java$ ::: import net\.minecraftforge\.eventbus\.api\.listener\.Priority; ::: import net.minecraftforge.eventbus.api.EventPriority;
+regex UltimateDoorsForge\.java$ ::: EventBus<RegisterEvent> registerBus = RegisterEvent\.getBus\(context\.getModBusGroup\(\)\); ::: IEventBus modBus = context.getModEventBus();\n\t\tIEventBus gameBus = net.minecraftforge.common.MinecraftForge.EVENT_BUS;
+regex UltimateDoorsForge\.java$ ::: registerBus\.addListener\(Priority\.(\w+), event -> register\(event, (.*)\)\); ::: modBus.addListener(EventPriority.$1, (RegisterEvent event) -> register(event, $2));
+regex UltimateDoorsForge\.java$ ::: (AddPackFindersEvent|BuildCreativeModeTabContentsEvent)\.getBus\(context\.getModBusGroup\(\)\)\.addListener\(event -> ::: modBus.addListener(($1 event) ->
+regex UltimateDoorsForge\.java$ ::: (AddReloadListenerEvent|BlockEvent\.EntityPlaceEvent|BlockEvent\.EntityMultiPlaceEvent)\.BUS\.addListener\(event -> ::: gameBus.addListener(($1 event) ->
+regex UltimateDoorsForge\.java$ ::: PlayerInteractEvent\.\w+\.BUS\.addListener ::: gameBus.addListener
+regex UltimateDoorsForge\.java$ ::: UltimateDoorsForgeClient\.init\(context\.getModBusGroup\(\)\) ::: UltimateDoorsForgeClient.init(modBus)
+in UltimateDoorsForge.java
+<<<<
+	private static boolean onRightClick(PlayerInteractEvent.RightClickBlock event)
+====
+	private static void onRightClick(PlayerInteractEvent.RightClickBlock event)
+>>>>
+in UltimateDoorsForge.java
+<<<<
+			return false;
+		event.setCancellationResult(result);
+		return true;
+====
+			return;
+		event.setCancellationResult(result);
+		event.setCanceled(true);
+>>>>
+regex UltimateDoorsForgeClient\.java$ ::: import net\.minecraftforge\.eventbus\.api\.bus\.BusGroup; ::: import net.minecraftforge.eventbus.api.IEventBus;
+regex UltimateDoorsForgeClient\.java$ ::: static void init\(BusGroup modBus\) ::: static void init(IEventBus modBus)
+regex UltimateDoorsForgeClient\.java$ ::: FMLClientSetupEvent\.getBus\(modBus\)\.addListener\(event -> ::: modBus.addListener((FMLClientSetupEvent event) ->
+regex UltimateDoorsForgeClient\.java$ ::: ((?:net\.minecraftforge\.client\.event\.)?(?:ModelEvent\.\w+|EntityRenderersEvent\.\w+|RegisterClientReloadListenersEvent))\.getBus\(modBus\)\.addListener\(event -> ::: modBus.addListener(($1 event) ->
+regex UltimateDoorsForgeClient\.java$ ::: (TickEvent[\w.]*Post)\.BUS\.addListener\(event -> ::: net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(($1 event) ->
+regex UltimateDoorsForgeClient\.java$ ::: import net\.minecraft\.client\.renderer\.chunk\.ChunkSectionLayer; ::: import net.minecraft.client.renderer.RenderType;
+regex UltimateDoorsForgeClient\.java$ ::: \bChunkSectionLayer\b ::: RenderType
+regex UltimateDoorsForgeClient\.java$ ::: java\.util\.Collection<RenderType> getRenderTypes ::: net.minecraftforge.client.ChunkRenderTypeSet getRenderTypes

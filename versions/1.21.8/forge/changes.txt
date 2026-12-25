@@ -1,0 +1,3 @@
+# The events of the mod bus
+regex UltimateDoorsForgeClient\.java$ ::: (ModelEvent\.ModifyBakingResult|EntityRenderersEvent\.RegisterRenderers|RegisterClientReloadListenersEvent)\.BUS\. ::: $1.getBus(modBus).
+regex UltimateDoorsForge\.java$ ::: (AddPackFindersEvent|BuildCreativeModeTabContentsEvent)\.BUS\. ::: $1.getBus(context.getModBusGroup()).

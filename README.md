@@ -1,17 +1,29 @@
-# Ultimate Doors — 4-in-1 Mod（NeoForge、Forge、Fabric）
+# Ultimate Doors — 5-in-1 Mod（NeoForge、Forge、Fabric）
 
-**Decorative, Animated, Tall & Interactive Doors.** 一個 jar，四個門 mod，互相配合。
+**Decorative, Animated, Tall & Interactive Doors.** 一個 jar，五個門 mod，互相配合。
 
 | Minecraft | NeoForge | Forge | Fabric |
 |---|---|---|---|
-| **26.4.1** | [下載](release/UltimateDoors-NeoForge-26.4-1.0.0.jar) | [下載](release/UltimateDoors-Forge-26.4.1-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-26.4.1-1.0.0.jar) |
-| **26.4** | [下載](release/UltimateDoors-NeoForge-26.4-1.0.0.jar) | — | — |
-| **26.3** | [下載](release/UltimateDoors-NeoForge-26.3-1.0.0.jar) | [下載](release/UltimateDoors-Forge-26.3-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-26.3-1.0.0.jar) |
-| **26.2** | [下載](release/UltimateDoors-NeoForge-26.2-1.0.0.jar) | [下載](release/UltimateDoors-Forge-26.2-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-26.2-1.0.0.jar) |
-| **26.1、26.1.1、26.1.2** | [下載](release/UltimateDoors-NeoForge-26.1-1.0.0.jar) | [下載](release/UltimateDoors-Forge-26.1-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-26.1-1.0.0.jar) |
-| **1.21.11** | [下載](release/UltimateDoors-NeoForge-1.21.11-1.0.0.jar) | [下載](release/UltimateDoors-Forge-1.21.11-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.11-1.0.0.jar) |
-| **1.21.1** | [下載](release/UltimateDoors-NeoForge-1.21.1-1.0.0.jar) | [下載](release/UltimateDoors-Forge-1.21.1-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.1-1.0.0.jar) |
-| **1.20.1** | [下載](release/UltimateDoors-NeoForge-1.20.1-1.0.0.jar) | [下載](release/UltimateDoors-Forge-1.20.1-1.0.0.jar) | [下載](release/UltimateDoors-Fabric-1.20.1-1.0.0.jar) |
+| **26.4.1** | [下載](release/UltimateDoors-NeoForge-26.4-1.1.0.jar) | [下載](release/UltimateDoors-Forge-26.4.1-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-26.4.1-1.1.0.jar) |
+| **26.4** | [下載](release/UltimateDoors-NeoForge-26.4-1.1.0.jar) | — | — |
+| **26.3** | [下載](release/UltimateDoors-NeoForge-26.3-1.1.0.jar) | [下載](release/UltimateDoors-Forge-26.3-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-26.3-1.1.0.jar) |
+| **26.2** | [下載](release/UltimateDoors-NeoForge-26.2-1.1.0.jar) | [下載](release/UltimateDoors-Forge-26.2-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-26.2-1.1.0.jar) |
+| **26.1、26.1.1、26.1.2** | [下載](release/UltimateDoors-NeoForge-26.1-1.1.0.jar) | [下載](release/UltimateDoors-Forge-26.1-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-26.1-1.1.0.jar) |
+| **1.21.11** | [下載](release/UltimateDoors-NeoForge-1.21.11-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.11-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.11-1.1.0.jar) |
+| **1.21.9、1.21.10** | [下載](release/UltimateDoors-NeoForge-1.21.10-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.10-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.10-1.1.0.jar) |
+| **1.21.6、1.21.7、1.21.8** | [下載](release/UltimateDoors-NeoForge-1.21.8-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.8-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.8-1.1.0.jar) |
+| **1.21.5** | [下載](release/UltimateDoors-NeoForge-1.21.5-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.5-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.5-1.1.0.jar) |
+| **1.21.4** | [下載](release/UltimateDoors-NeoForge-1.21.4-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.4-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.4-1.1.0.jar) |
+| **1.21.2、1.21.3** | [下載](release/UltimateDoors-NeoForge-1.21.3-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.3-1.1.0.jar)（只限 1.21.3） | [下載](release/UltimateDoors-Fabric-1.21.3-1.1.0.jar) |
+| **1.21、1.21.1** | [下載](release/UltimateDoors-NeoForge-1.21.1-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.1-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.1-1.1.0.jar) |
+| **1.20.5、1.20.6** | [下載](release/UltimateDoors-NeoForge-1.20.6-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.20.6-1.1.0.jar)（只限 1.20.6） | [下載](release/UltimateDoors-Fabric-1.20.6-1.1.0.jar) |
+| **1.20.3、1.20.4** | [下載](release/UltimateDoors-NeoForge-1.20.4-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.20.4-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.20.4-1.1.0.jar) |
+| **1.20.2** | [下載](release/UltimateDoors-NeoForge-1.20.2-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.20.2-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.20.2-1.1.0.jar) |
+| **1.20、1.20.1** | [下載](release/UltimateDoors-NeoForge-1.20.1-1.1.0.jar)（只限 1.20.1） | [下載](release/UltimateDoors-Forge-1.20.1-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.20.1-1.1.0.jar) |
+| **1.19.4** | — | [下載](release/UltimateDoors-Forge-1.19.4-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.19.4-1.1.0.jar) |
+| **1.19.3** | — | [下載](release/UltimateDoors-Forge-1.19.3-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.19.3-1.1.0.jar) |
+| **1.19、1.19.1、1.19.2** | — | [下載](release/UltimateDoors-Forge-1.19.2-1.1.0.jar)（只限 1.19.1、1.19.2） | [下載](release/UltimateDoors-Fabric-1.19.2-1.1.0.jar) |
+| **1.18.2** | — | [下載](release/UltimateDoors-Forge-1.18.2-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.18.2-1.1.0.jar) |
 
 最低版本：
 
@@ -29,7 +41,7 @@ Fabric 要 Fabric Loader 0.20.1 或以上，**同埋 [Fabric API](https://modrin
 
 26.x 要 Java 25，1.21.x 要 Java 21，1.20.1 要 Java 17。揀啱你個 Minecraft 版本同 mod loader 嗰個 jar，唔好幾個一齊放。
 
-將個 jar 放入 `mods/`，client 同 server 都要裝。**唔好同原版 Macaw's Doors、Malisis Doors Revived、Malisis Core Revived、Dramatic Doors、Door Knocking 一齊裝**：mod ID 相同，會衝突。
+將個 jar 放入 `mods/`，client 同 server 都要裝。**唔好同原版 Macaw's Doors、Malisis Doors Revived、Malisis Core Revived、Dramatic Doors、Extra Doors、Door Knocking 一齊裝**：mod ID 相同，會衝突。
 
 ![Animated doors](docs/images/animated-doors.png)
 
@@ -38,17 +50,23 @@ Fabric 要 Fabric Loader 0.20.1 或以上，**同埋 [Fabric API](https://modrin
 - **Macaw's Doors**（26.3 或以上有 300 種方塊）：所有木材、Shoji、Metal、Jail、Modern、穀倉門、車庫捲閘、吊閘。
 - **Malisis Doors**：有動畫嘅原版門／活板門／柵欄門、滑門、車庫門、工廠門、實驗室門、監獄門、Saloon、Hi-tech、3×3 大門、Forcefield、Door Factory。
 - **Dramatic Doors**：三格高門同一格矮門，包括 Macaw 門嘅高門版本。
+- **Extra Doors**：30 種門同活板門，由 1.16 Fabric 移植。
+  - 金：手開；有紅石訊號時會鎖住，保持原狀。
+  - 竹：手開，唔理紅石。
+  - 玻璃：每次紅石脈衝轉一次開／關，亦可以手開。
+  - 紫珀：右擊會將你傳送去另一邊；對面冇位先會打開。
+  - 木、鐵、金、紫珀門同活板門嘅玻璃窗版本。
 - **Door Knocking**：生存模式空手左擊就會敲門。
 
 ### 三個整合
 
-1. **Macaw 門有 Malisis 動畫。** 直接喺原本嘅方塊上播動畫，冇註冊第二個方塊，所以配方、創造模式、舊世界、紅石全部照舊。
+1. **Macaw 門、Extra Doors 嘅門同活板門有 Malisis 動畫。** 直接喺原本嘅方塊上播動畫，冇註冊第二個方塊，所以配方、創造模式、舊世界、紅石全部照舊。
 2. **高門、矮門都有動畫。** 每格各自播同一個動作，三格之間冇額外連繫，中途拆門都唔會壞。
 3. **所有門都敲得到。** 唔止原版 `DoorBlock`：高門、矮門、車庫門、多格大門嘅任何一格、活板門、柵欄門都得；其他 mod 有 `open` 屬性、ID 有 `door` 嘅方塊亦會自動識別。
 
 ## 設定
 
-- `malisisdoors` 設定：`integrations.mcwdoors`、`integrations.dramaticdoors` 開關兩個 mod 嘅動畫。以 server 嘅設定為準。
+- `malisisdoors` 設定：`integrations.mcwdoors`、`integrations.dramaticdoors`、`integrations.extradoors` 開關三個 mod 嘅動畫。以 server 嘅設定為準。
   - NeoForge：遊戲內 Mods → Malisis Doors Revived → Config。
   - Forge：冇設定畫面，改世界入面 `serverconfig/` 嘅設定檔。
   - Fabric：冇設定畫面，改 `config/malisisdoors.json`，重開先生效。
@@ -66,7 +84,7 @@ Fabric 要 Fabric Loader 0.20.1 或以上，**同埋 [Fabric API](https://modrin
 - **1.21.1 冇 poplar 門同 pale oak 門**，原因一樣；Chevron 圖樣同樣改用銅門。
 - **1.20.1 冇 poplar 門、pale oak 門，亦冇銅門同銅活板門**，因為嗰陣未有。Chevron 圖樣改用銅錠。
 - **Forge 版冇 JEI、REI、Jade、WTHIT 支援**（1.20.1 例外，有保留）。
-- Fabric 上四個 mod 顯示為一個 mod（Ultimate Doors），但保留原本嘅 mod ID，其他 mod 仍然搵得到。
+- Fabric 上五個 mod 顯示為一個 mod（Ultimate Doors），但保留原本嘅 mod ID，其他 mod 仍然搵得到。
 - **Macaw's Doors 26.3 嘅 source code 冇公開。** 公開 repo 只到 1.20.4 Forge。呢度嘅 Java code 係由公開嘅 1.20.4 source 重新移植到 26.4，並用官方 MIT 授權嘅 26.3 jar（1.1.5）嘅資源檔同註冊表核對；**並非使用 26.3 source**。
 - Dramatic Doors 嘅 Create、FramedBlocks、Quark、AutomaticDoors 專用功能已移除（需要嗰啲 mod 嘅 26.4 API）。
 - Macaw 嘅 pale oak、poplar 門冇高門版本（原作者未有素材）。
@@ -137,6 +155,7 @@ Fabric，成品喺 `platforms/fabric/build/libs/`：
 | Malisis Doors Revived | Ordinastie（原作）、NadienDev / Modern Mods | [NadienDevMC/Malisis-Doors-Revived](https://github.com/NadienDevMC/Malisis-Doors-Revived)、[Ordinastie/MalisisDoors](https://github.com/Ordinastie/MalisisDoors) |
 | Malisis Core Revived | PaleoCrafter、Ordinastie（原作）、Modern Mods | [Modern-Mods/Malisis-Core-Revived](https://github.com/Modern-Mods/Malisis-Core-Revived) |
 | Dramatic Doors | FizzWare、Kitteh6660、WenXin2 | [Kitteh6660/DramaticDoors](https://github.com/Kitteh6660/DramaticDoors)、[TheFizzWare/DramaticDoors](https://github.com/TheFizzWare/DramaticDoors) |
+| Extra Doors | ExtraCrafTX | [ExtraCrafTX/ExtraDoors](https://github.com/ExtraCrafTX/ExtraDoors) |
 | Door Knocking | Blodhgarm、froyo4u、FEEDEMFISH、crimulus | [Dragon-Seeker/door-knocking](https://github.com/Dragon-Seeker/door-knocking)、[MeowMC/Door-Knocker](https://github.com/MeowMC/Door-Knocker) |
 
 Forge 1.21.1，同埋 Forge、NeoForge 1.20.1 嘅 jar 仲包括未改過嘅 [MixinExtras](https://github.com/LlamaLad7/MixinExtras)（LlamaLad7，MIT）。

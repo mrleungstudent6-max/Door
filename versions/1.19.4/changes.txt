@@ -1,0 +1,81 @@
+# ---- No materials in the properties of the blocks: they are an object of their own
+regex \.java$ ::: (?s)\bBlockBehaviour\.Properties\s*\.of\(\)((?:(?!Properties\s*\.of\(\)|;).)*?)\s*\.ignitedByLava\(\)\s*\.pushReaction\((PushReaction\.\w+)\) ::: ultimatedoors.vanilla.Materials.of($2, true)$1
+regex \.java$ ::: (?s)\bBlockBehaviour\.Properties\s*\.of\(\)((?:(?!Properties\s*\.of\(\)|;|\)\),|BLOCKS\.).)*?)\s*\.pushReaction\((PushReaction\.\w+)\) ::: ultimatedoors.vanilla.Materials.of($2, false)$1
+regex ModBlocks\.java$ ::: wood\(2\.0F\)\.strength\(2\.0F, 3\.0F\)\.forceSolidOn\(\)\.pushReaction\((PushReaction\.\w+)\) ::: ultimatedoors.vanilla.Materials.pushReaction(wood(2.0F).strength(2.0F, 3.0F), $1)
+regex ModBlocks\.java$ ::: metal\(4\.0F\)\.sound\(SoundType\.METAL\)\.pushReaction\((PushReaction\.\w+)\) ::: ultimatedoors.vanilla.Materials.pushReaction(metal(4.0F).sound(SoundType.METAL), $1)
+regex MalisisCoreRegistries\.java$ ::: (?s)p -> p\s*\.strength(.*?)\s*\.pushReaction\((PushReaction\.\w+)\)\); ::: p -> ultimatedoors.vanilla.Materials.pushReaction(p, $2).strength$1);
+regex BlockInit\.java$ ::: base\.pushReaction\((PushReaction\.\w+)\) ::: ultimatedoors.vanilla.Materials.pushReaction(base, $1)
+regex BlockInit\.java$ ::: new (DoorBlock|JapaneseDoors)\(properties, type\) ::: new $1(ultimatedoors.vanilla.Materials.door(properties, type), type)
+regex block/Malisis(Door|TrapDoor)Block\.java$ ::: super\(properties\.dynamicShape\(\), type\); ::: super(ultimatedoors.vanilla.Materials.door(properties, type).dynamicShape(), type);
+regex ModBlocks\.java$ ::: (?s)BlockBehaviour\.Properties\s*\.of\(\)(\s*)\.mapColor\(vanilla\.defaultMapColor\(\)\) ::: BlockBehaviour.Properties.of(vanilla.defaultBlockState().getMaterial())$1.mapColor(vanilla.defaultMaterialColor())
+regex ModBlocks\.java$ ::: ^\t+if \(vanilla\.defaultBlockState\(\)\.ignitedByLava\(\)\)\n.*\n ::: 
+regex ModBlocks\.java$ ::: properties\.pushReaction\((PushReaction\.\w+)\); ::: ultimatedoors.vanilla.Materials.pushReaction(properties, $1);
+regex ModBlocks\.java$ ::: ^\t+//like vanilla : fence gates block fluids\n.*\n ::: 
+regex \.java$ ::: \s*\.instrument\(NoteBlockInstrument\.\w+\) ::: 
+regex \.java$ ::: \b(?:BlockBehaviour\.)?Properties\.of\(\) ::: ultimatedoors.vanilla.Materials.of(net.minecraft.world.level.material.PushReaction.NORMAL, false)
+regex \.java$ ::: \.mapColor\(color\.getMapColor\(\)\) ::: .color(color.getMaterialColor())
+regex \.java$ ::: \.mapColor\( ::: .color(
+regex \.java$ ::: \bMapColor\b ::: MaterialColor
+regex \.java$ ::: (\bstate|\bblockState)\.ignitedByLava\(\) ::: $1.getMaterial().isFlammable()
+regex ultimatedoors\.vanilla\.mixins\.json$ ::: "HoneycombItemMixin" ::: "BlockPropertiesAccessor",\n    "DoorBlockAccessor",\n    "HoneycombItemMixin"
+
+# The type of a door only had the sounds
+regex DoorTests\.java$ ::: return vanilla\.type\(\)\.canOpenByHand\(\) ::: return ultimatedoors.vanilla.Materials.opensByHand(ultimatedoors.vanilla.Materials.type(vanilla))
+regex DoorTests\.java$ ::: return (tall|\(\(ShortDoorBlock\) door\))\.type\(\)\.canOpenByHand\(\) ::: return ultimatedoors.vanilla.Materials.opensByHand($1.type())
+regex \.java$ ::: (\bthis\.type|\btype(?:\(\))?)\.canOpenByHand\(\) ::: ultimatedoors.vanilla.Materials.opensByHand($1)
+regex JapaneseDoors\.java$ ::: opensByHand\(type\(\)\) ::: opensByHand(ultimatedoors.vanilla.Materials.type(this))
+regex ModBlocks\.java$ ::: animatedDoor\(supplier, door\.type\(\) ::: animatedDoor(supplier, ultimatedoors.vanilla.Materials.type(door)
+regex ModBlocks\.java$ ::: \(\(TrapDoorBlockAccessor\) trapDoor\)\.ultimatedoors\$getType\(\) ::: ultimatedoors.vanilla.Materials.type(trapDoor)
+regex ModBlocks\.java$ ::: ^import ultimatedoors\.mixin\.TrapDoorBlockAccessor;\n ::: 
+
+# ---- Names
+regex \.java$ ::: ItemStack\.isSameItem\( ::: ItemStack.isSame(
+regex \.java$ ::: \bLootParams\b ::: LootContext
+regex \.java$ ::: \.level\(\) ::: .getLevel()
+regex Registrar\.java$ ::: ^import net\.minecraft\.world\.level\.block\.state\.BlockBehaviour;\n ::: import net.minecraft.world.level.block.state.BlockBehaviour;\n
+
+# ---- The screens draw with a pose
+regex DoorFactoryScreen\.java$ ::: ^import net\.minecraft\.client\.gui\.GuiGraphics;\n ::: import com.mojang.blaze3d.vertex.PoseStack;\n
+regex DoorFactoryScreen\.java$ ::: \bGuiGraphics\b ::: PoseStack
+regex DoorFactoryScreen\.java$ ::: graphics\.fill\( ::: fill(graphics, 
+regex DoorFactoryScreen\.java$ ::: graphics\.drawString\(font, (.*), TEXT_COLOR, false\); ::: font.draw(graphics, $1, TEXT_COLOR);
+regex DoorFactoryScreen\.java$ ::: graphics\.drawCenteredString\( ::: drawCenteredString(graphics, 
+
+# ---- The creative tabs have no registry
+regex (ModCreativeTabs|TabInit|ItemGroups|DDRegistration)\.java$ ::: Registries\.CREATIVE_MODE_TAB ::: ultimatedoors.registry.CreativeTab.REGISTRY
+regex (ModCreativeTabs|TabInit|ItemGroups)\.java$ ::: <CreativeModeTab> ::: <ultimatedoors.registry.CreativeTab>
+regex (ModCreativeTabs|TabInit|ItemGroups)\.java$ ::: ^import net\.minecraft\.world\.item\.CreativeModeTab;\n ::: 
+regex (ModCreativeTabs|TabInit|ItemGroups)\.java$ ::: Platform\.creativeTab\(\) ::: new ultimatedoors.registry.CreativeTab()
+regex (ModCreativeTabs|TabInit|ItemGroups)\.java$ ::: (?s)(\}\)|\)\)\)\)\))\s*\.build\(\)\); ::: $1);
+regex DDRegistration\.java$ ::: helper\.register\((DDCreativeTabs\.\w+)\.location\(\), tab\((.*)\)\); ::: helper.register($1_ID, tab($1, $2));
+regex DDRegistration\.java$ ::: private static CreativeModeTab tab\(String title, String icon\) ::: private static ultimatedoors.registry.CreativeTab tab(ultimatedoors.registry.CreativeTab tab, String title, String icon)
+regex DDRegistration\.java$ ::: Platform\.creativeTab\(CreativeModeTabs\.SPAWN_EGGS\)(.*)\.build\(\); ::: tab$1;
+regex DDRegistration\.java$ ::: ^import net\.minecraft\.world\.item\.CreativeModeTabs?;\n ::: 
+regex DDCreativeTabs\.java$ ::: ResourceKey<CreativeModeTab> (\w+) = ResourceKey\.create\(Registries\.CREATIVE_MODE_TAB, (.*)\); ::: ResourceLocation $1_ID = $2;\n\tpublic static final ultimatedoors.registry.CreativeTab $1 = new ultimatedoors.registry.CreativeTab();
+regex DDCreativeTabs\.java$ ::: ^import net\.minecraft\.(core\.registries\.Registries|resources\.ResourceKey|world\.item\.CreativeModeTab);\n ::: 
+regex DDContent\.java$ ::: ResourceKey<CreativeModeTab> tab ::: CreativeModeTab tab
+regex DDContent\.java$ ::: tab == (DDCreativeTabs\.\w+)\) ::: $1.is(tab))
+regex DDContent\.java$ ::: ^import net\.minecraft\.resources\.ResourceKey;\n ::: 
+regex platform/Platform\.java$ ::: (?s)\t(?:/\*\*(?:(?!\*/).)*\*/\n\t)?@SafeVarargs\n\tpublic static CreativeModeTab\.Builder creativeTab\(.*?\n\t\}\n\n? ::: 
+
+# ---- WTHIT
+regex MalisisDoorsWthitPlugin\.java$ ::: IWailaClientPlugin ::: IWailaPlugin
+regex MalisisDoorsWthitPlugin\.java$ ::: IClientRegistrar ::: IRegistrar
+regex wthit_plugins\.json$ ::: "entrypoints": \{\s*"client": (".*")\s*\} ::: "initializer": $1
+regex MalisisDoorsWthitPlugin\.java$ ::: registrar\.override\( ::: registrar.addOverride(
+regex MalisisDoorsJeiPlugin\.java$ ::: addIngredientInfo\(info\.item\(\), ::: addIngredientInfo(new net.minecraft.world.item.ItemStack(info.item()), mezz.jei.api.constants.VanillaTypes.ITEM_STACK, 
+
+# ---- Tests
+regex DoorTests\.java$ ::: helper\.assertFalse\((.*?), ((?:"|id ).*)\);$ ::: helper.assertTrue(!($1), $2);
+regex DoorTests\.java$ ::: getLootData\(\)\.getLootTable\( ::: getLootTables().get(
+regex DoorTests\.java$ ::: \bTransientCraftingContainer\b ::: CraftingContainer
+regex ClientTest\.java$ ::: if \(minecraft\.level == null \|\| minecraft\.player == null\)\n\t\t\treturn; ::: if (minecraft.level == null || minecraft.player == null)\n\t\t{\n\t\t\tif (!opened && minecraft.getOverlay() == null && minecraft.screen != null)\n\t\t\t{\n\t\t\t\topened = true;\n\t\t\t\tminecraft.createWorldOpenFlows().loadLevel(minecraft.screen, "test");\n\t\t\t}\n\t\t\treturn;\n\t\t}
+regex ClientTest\.java$ ::: ^\tprivate int ticks = -1; ::: \tprivate boolean opened;\n\tprivate int ticks = -1;
+
+# ---- The cherry and bamboo doors are only in the experiment
+regex recipes?/print_waffle\.json$ ::: minecraft:cherry_door ::: minecraft:honeycomb
+regex recipes?/print_bamboo\.json$ ::: minecraft:bamboo_door ::: minecraft:bamboo
+
+# ---- Extra Doors
+regex extradoors/block/DoorTypes\.java$ ::: name, openedByHand, ::: name,
+regex Extra(Door|Trapdoor)Block\.java$ ::: super\(properties, type\); ::: super(ultimatedoors.vanilla.Materials.door(properties, type), type);
