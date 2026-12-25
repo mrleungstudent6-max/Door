@@ -3,7 +3,7 @@
 
   tools/curseforge.py table                the upload table of docs/CURSEFORGE.md
   tools/curseforge.py rename               renames new jars of release/ (UltimateDoors-<loader>-<minecraft>-<version>.jar)
-  tools/curseforge.py zip                  build/curseforge/UltimateDoors-<version>_projectid-<id>.zip with all jars
+  tools/curseforge.py zip                  a ZIP for each loader in build/curseforge/
 """
 import os, re, sys, zipfile
 
@@ -47,8 +47,10 @@ if __name__ == "__main__":
     elif sys.argv[1:] == ["rename"]: rename()
     elif sys.argv[1:] == ["zip"]:
         out = f"{ROOT}/build/curseforge"; os.makedirs(out, exist_ok=True); newest = max(re.search(r"UltimateDoors-(\d+\.\d+\.\d+)_", f[3])[1] for f in files())
-        path = f"{out}/UltimateDoors-{newest}_projectid-{PROJECT_ID}.zip"
-        with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as z:
-            for loader, _, _, jar in files(): z.write(f"{ROOT}/release/{jar}", jar)
-        with zipfile.ZipFile(path) as z: bad = z.testzip(); print(path, len(z.namelist()), "jars,", "BROKEN: " + bad if bad else "OK")
+        for name in ("NeoForge", "Forge", "Fabric"):  # one for each loader: a ZIP of them all is too big to send
+            path = f"{out}/UltimateDoors-{newest}-{name}_projectid-{PROJECT_ID}.zip"
+            with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as z:
+                for loader, _, _, jar in files():
+                    if loader == name: z.write(f"{ROOT}/release/{jar}", jar)
+            with zipfile.ZipFile(path) as z: bad = z.testzip(); print(path, len(z.namelist()), "jars,", "BROKEN: " + bad if bad else "OK")
     else: sys.exit(__doc__)

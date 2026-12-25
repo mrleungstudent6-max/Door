@@ -99,7 +99,7 @@ NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR 
 
 ## 二、上載檔案
 
-CurseForge Project ID：**1896395**。`release/` 入面嘅 jar 已經用呢個 ID 命名，每個 jar 只可以選表中嘅版本。想將全部 jar 放入一個 ZIP 並檢查：
+CurseForge Project ID：**1896395**。`release/` 入面嘅 jar 已經用呢個 ID 命名，每個 jar 只可以選表中嘅版本。想將 jar 按 loader 放入 ZIP 並檢查：
 
 ```bash
 python3 tools/curseforge.py zip
