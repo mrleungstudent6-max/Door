@@ -99,64 +99,64 @@ NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR 
 
 ## 二、上載檔案
 
-每個 jar 只可以選表中嘅版本。攞到 CurseForge Project ID 之後，行以下指令會將全部 jar 改名（例如 `Fabric1.21.1-UltimateDoors-1.1.0_projectid-<ID>.jar`）、放入一個 ZIP 並檢查：
+CurseForge Project ID：**1896395**。`release/` 入面嘅 jar 已經用呢個 ID 命名，每個 jar 只可以選表中嘅版本。想將全部 jar 放入一個 ZIP 並檢查：
 
 ```bash
-python3 tools/curseforge.py zip <ID>
+python3 tools/curseforge.py zip
 ```
 
 | 檔案 Jar | Game versions | Loader | Java | Required dependency |
 |---|---|---|---|---|
-| `UltimateDoors-NeoForge-26.4-1.1.1.jar` | 26.4.1, 26.4 | NeoForge | 25 | — |
-| `UltimateDoors-Forge-26.4.1-1.1.1.jar` | 26.4.1 | Forge | 25 | — |
-| `UltimateDoors-Fabric-26.4.1-1.1.1.jar` | 26.4.1 | Fabric | 25 | Fabric API |
-| `UltimateDoors-NeoForge-26.3-1.1.0.jar` | 26.3 | NeoForge | 25 | — |
-| `UltimateDoors-Forge-26.3-1.1.0.jar` | 26.3 | Forge | 25 | — |
-| `UltimateDoors-Fabric-26.3-1.1.0.jar` | 26.3 | Fabric | 25 | Fabric API |
-| `UltimateDoors-NeoForge-26.2-1.1.0.jar` | 26.2 | NeoForge | 25 | — |
-| `UltimateDoors-Forge-26.2-1.1.0.jar` | 26.2 | Forge | 25 | — |
-| `UltimateDoors-Fabric-26.2-1.1.0.jar` | 26.2 | Fabric | 25 | Fabric API |
-| `UltimateDoors-NeoForge-26.1-1.1.0.jar` | 26.1.2, 26.1.1, 26.1 | NeoForge | 25 | — |
-| `UltimateDoors-Forge-26.1-1.1.0.jar` | 26.1.2, 26.1.1, 26.1 | Forge | 25 | — |
-| `UltimateDoors-Fabric-26.1-1.1.0.jar` | 26.1.2, 26.1.1, 26.1 | Fabric | 25 | Fabric API |
-| `UltimateDoors-NeoForge-1.21.11-1.1.0.jar` | 1.21.11 | NeoForge | 21 | — |
-| `UltimateDoors-Forge-1.21.11-1.1.0.jar` | 1.21.11 | Forge | 21 | — |
-| `UltimateDoors-Fabric-1.21.11-1.1.0.jar` | 1.21.11 | Fabric | 21 | Fabric API |
-| `UltimateDoors-NeoForge-1.21.10-1.1.0.jar` | 1.21.10, 1.21.9 | NeoForge | 21 | — |
-| `UltimateDoors-Forge-1.21.10-1.1.0.jar` | 1.21.10, 1.21.9 | Forge | 21 | — |
-| `UltimateDoors-Fabric-1.21.10-1.1.0.jar` | 1.21.10, 1.21.9 | Fabric | 21 | Fabric API |
-| `UltimateDoors-NeoForge-1.21.8-1.1.0.jar` | 1.21.8, 1.21.7, 1.21.6 | NeoForge | 21 | — |
-| `UltimateDoors-Forge-1.21.8-1.1.0.jar` | 1.21.8, 1.21.7, 1.21.6 | Forge | 21 | — |
-| `UltimateDoors-Fabric-1.21.8-1.1.0.jar` | 1.21.8, 1.21.7, 1.21.6 | Fabric | 21 | Fabric API |
-| `UltimateDoors-NeoForge-1.21.5-1.1.0.jar` | 1.21.5 | NeoForge | 21 | — |
-| `UltimateDoors-Forge-1.21.5-1.1.0.jar` | 1.21.5 | Forge | 21 | — |
-| `UltimateDoors-Fabric-1.21.5-1.1.0.jar` | 1.21.5 | Fabric | 21 | Fabric API |
-| `UltimateDoors-NeoForge-1.21.4-1.1.0.jar` | 1.21.4 | NeoForge | 21 | — |
-| `UltimateDoors-Forge-1.21.4-1.1.0.jar` | 1.21.4 | Forge | 21 | — |
-| `UltimateDoors-Fabric-1.21.4-1.1.0.jar` | 1.21.4 | Fabric | 21 | Fabric API |
-| `UltimateDoors-NeoForge-1.21.3-1.1.0.jar` | 1.21.3, 1.21.2 | NeoForge | 21 | — |
-| `UltimateDoors-Forge-1.21.3-1.1.0.jar` | 1.21.3 | Forge | 21 | — |
-| `UltimateDoors-Fabric-1.21.3-1.1.0.jar` | 1.21.3, 1.21.2 | Fabric | 21 | Fabric API |
-| `UltimateDoors-NeoForge-1.21.1-1.1.0.jar` | 1.21.1, 1.21 | NeoForge | 21 | — |
-| `UltimateDoors-Forge-1.21.1-1.1.0.jar` | 1.21.1, 1.21 | Forge | 21 | — |
-| `UltimateDoors-Fabric-1.21.1-1.1.0.jar` | 1.21.1, 1.21 | Fabric | 21 | Fabric API |
-| `UltimateDoors-NeoForge-1.20.6-1.1.0.jar` | 1.20.6, 1.20.5 | NeoForge | 21 | — |
-| `UltimateDoors-Forge-1.20.6-1.1.0.jar` | 1.20.6 | Forge | 21 | — |
-| `UltimateDoors-Fabric-1.20.6-1.1.0.jar` | 1.20.6, 1.20.5 | Fabric | 21 | Fabric API |
-| `UltimateDoors-NeoForge-1.20.4-1.1.0.jar` | 1.20.4, 1.20.3 | NeoForge | 17 | — |
-| `UltimateDoors-Forge-1.20.4-1.1.0.jar` | 1.20.4 | Forge | 17 | — |
-| `UltimateDoors-Fabric-1.20.4-1.1.0.jar` | 1.20.4, 1.20.3 | Fabric | 17 | Fabric API |
-| `UltimateDoors-NeoForge-1.20.2-1.1.0.jar` | 1.20.2 | NeoForge | 17 | — |
-| `UltimateDoors-Forge-1.20.2-1.1.0.jar` | 1.20.2 | Forge | 17 | — |
-| `UltimateDoors-Fabric-1.20.2-1.1.0.jar` | 1.20.2 | Fabric | 17 | Fabric API |
-| `UltimateDoors-NeoForge-1.20.1-1.1.0.jar` | 1.20.1 | NeoForge | 17 | — |
-| `UltimateDoors-Forge-1.20.1-1.1.0.jar` | 1.20.1, 1.20 | Forge | 17 | — |
-| `UltimateDoors-Fabric-1.20.1-1.1.0.jar` | 1.20.1, 1.20 | Fabric | 17 | Fabric API |
-| `UltimateDoors-Forge-1.19.4-1.1.0.jar` | 1.19.4 | Forge | 17 | — |
-| `UltimateDoors-Fabric-1.19.4-1.1.0.jar` | 1.19.4 | Fabric | 17 | Fabric API |
-| `UltimateDoors-Forge-1.19.3-1.1.0.jar` | 1.19.3 | Forge | 17 | — |
-| `UltimateDoors-Fabric-1.19.3-1.1.0.jar` | 1.19.3 | Fabric | 17 | Fabric API |
-| `UltimateDoors-Forge-1.19.2-1.1.0.jar` | 1.19.2, 1.19.1 | Forge | 17 | — |
-| `UltimateDoors-Fabric-1.19.2-1.1.0.jar` | 1.19.2, 1.19.1, 1.19 | Fabric | 17 | Fabric API |
-| `UltimateDoors-Forge-1.18.2-1.1.0.jar` | 1.18.2 | Forge | 17 | — |
-| `UltimateDoors-Fabric-1.18.2-1.1.0.jar` | 1.18.2 | Fabric | 17 | Fabric API |
+| `NeoForge26.4-UltimateDoors-1.1.1_projectid-1896395.jar` | 26.4.1, 26.4 | NeoForge | 25 | — |
+| `Forge26.4.1-UltimateDoors-1.1.1_projectid-1896395.jar` | 26.4.1 | Forge | 25 | — |
+| `Fabric26.4.1-UltimateDoors-1.1.1_projectid-1896395.jar` | 26.4.1 | Fabric | 25 | Fabric API |
+| `NeoForge26.3-UltimateDoors-1.1.0_projectid-1896395.jar` | 26.3 | NeoForge | 25 | — |
+| `Forge26.3-UltimateDoors-1.1.0_projectid-1896395.jar` | 26.3 | Forge | 25 | — |
+| `Fabric26.3-UltimateDoors-1.1.0_projectid-1896395.jar` | 26.3 | Fabric | 25 | Fabric API |
+| `NeoForge26.2-UltimateDoors-1.1.0_projectid-1896395.jar` | 26.2 | NeoForge | 25 | — |
+| `Forge26.2-UltimateDoors-1.1.0_projectid-1896395.jar` | 26.2 | Forge | 25 | — |
+| `Fabric26.2-UltimateDoors-1.1.0_projectid-1896395.jar` | 26.2 | Fabric | 25 | Fabric API |
+| `NeoForge26.1-UltimateDoors-1.1.0_projectid-1896395.jar` | 26.1.2, 26.1.1, 26.1 | NeoForge | 25 | — |
+| `Forge26.1-UltimateDoors-1.1.0_projectid-1896395.jar` | 26.1.2, 26.1.1, 26.1 | Forge | 25 | — |
+| `Fabric26.1-UltimateDoors-1.1.0_projectid-1896395.jar` | 26.1.2, 26.1.1, 26.1 | Fabric | 25 | Fabric API |
+| `NeoForge1.21.11-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.11 | NeoForge | 21 | — |
+| `Forge1.21.11-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.11 | Forge | 21 | — |
+| `Fabric1.21.11-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.11 | Fabric | 21 | Fabric API |
+| `NeoForge1.21.10-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.10, 1.21.9 | NeoForge | 21 | — |
+| `Forge1.21.10-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.10, 1.21.9 | Forge | 21 | — |
+| `Fabric1.21.10-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.10, 1.21.9 | Fabric | 21 | Fabric API |
+| `NeoForge1.21.8-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.8, 1.21.7, 1.21.6 | NeoForge | 21 | — |
+| `Forge1.21.8-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.8, 1.21.7, 1.21.6 | Forge | 21 | — |
+| `Fabric1.21.8-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.8, 1.21.7, 1.21.6 | Fabric | 21 | Fabric API |
+| `NeoForge1.21.5-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.5 | NeoForge | 21 | — |
+| `Forge1.21.5-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.5 | Forge | 21 | — |
+| `Fabric1.21.5-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.5 | Fabric | 21 | Fabric API |
+| `NeoForge1.21.4-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.4 | NeoForge | 21 | — |
+| `Forge1.21.4-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.4 | Forge | 21 | — |
+| `Fabric1.21.4-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.4 | Fabric | 21 | Fabric API |
+| `NeoForge1.21.3-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.3, 1.21.2 | NeoForge | 21 | — |
+| `Forge1.21.3-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.3 | Forge | 21 | — |
+| `Fabric1.21.3-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.3, 1.21.2 | Fabric | 21 | Fabric API |
+| `NeoForge1.21.1-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.1, 1.21 | NeoForge | 21 | — |
+| `Forge1.21.1-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.1, 1.21 | Forge | 21 | — |
+| `Fabric1.21.1-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.21.1, 1.21 | Fabric | 21 | Fabric API |
+| `NeoForge1.20.6-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.20.6, 1.20.5 | NeoForge | 21 | — |
+| `Forge1.20.6-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.20.6 | Forge | 21 | — |
+| `Fabric1.20.6-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.20.6, 1.20.5 | Fabric | 21 | Fabric API |
+| `NeoForge1.20.4-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.20.4, 1.20.3 | NeoForge | 17 | — |
+| `Forge1.20.4-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.20.4 | Forge | 17 | — |
+| `Fabric1.20.4-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.20.4, 1.20.3 | Fabric | 17 | Fabric API |
+| `NeoForge1.20.2-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.20.2 | NeoForge | 17 | — |
+| `Forge1.20.2-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.20.2 | Forge | 17 | — |
+| `Fabric1.20.2-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.20.2 | Fabric | 17 | Fabric API |
+| `NeoForge1.20.1-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.20.1 | NeoForge | 17 | — |
+| `Forge1.20.1-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.20.1, 1.20 | Forge | 17 | — |
+| `Fabric1.20.1-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.20.1, 1.20 | Fabric | 17 | Fabric API |
+| `Forge1.19.4-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.19.4 | Forge | 17 | — |
+| `Fabric1.19.4-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.19.4 | Fabric | 17 | Fabric API |
+| `Forge1.19.3-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.19.3 | Forge | 17 | — |
+| `Fabric1.19.3-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.19.3 | Fabric | 17 | Fabric API |
+| `Forge1.19.2-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.19.2, 1.19.1 | Forge | 17 | — |
+| `Fabric1.19.2-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.19.2, 1.19.1, 1.19 | Fabric | 17 | Fabric API |
+| `Forge1.18.2-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.18.2 | Forge | 17 | — |
+| `Fabric1.18.2-UltimateDoors-1.1.0_projectid-1896395.jar` | 1.18.2 | Fabric | 17 | Fabric API |

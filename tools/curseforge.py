@@ -2,11 +2,13 @@
 """Prepares the files for CurseForge from the version table of README.md.
 
   tools/curseforge.py table                the upload table of docs/CURSEFORGE.md
-  tools/curseforge.py zip <project id>     build/curseforge/UltimateDoors-<version>_projectid-<id>.zip with the renamed jars
+  tools/curseforge.py rename               renames new jars of release/ (UltimateDoors-<loader>-<minecraft>-<version>.jar)
+  tools/curseforge.py zip                  build/curseforge/UltimateDoors-<version>_projectid-<id>.zip with all jars
 """
 import os, re, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJECT_ID = 1896395
 
 
 def files():
@@ -27,19 +29,26 @@ def files():
         yield loader, sorted(versions, key=key, reverse=True), java, jar
 
 
-def new_name(loader, jar, id):
-    mc, version = re.fullmatch(r"UltimateDoors-\w+-(.+)-(\d+\.\d+\.\d+)\.jar", jar).groups()
-    return f"{loader}{mc}-UltimateDoors-{version}_projectid-{id}.jar"
+def rename():
+    """Gives the jars of the builds their names for CurseForge, and changes the links of README.md."""
+    readme = open(f"{ROOT}/README.md", encoding="utf-8").read()
+    for loader, _, _, jar in files():
+        old = re.fullmatch(r"UltimateDoors-\w+-(.+)-(\d+\.\d+\.\d+)\.jar", jar)
+        if not old: continue
+        name = f"{loader}{old[1]}-UltimateDoors-{old[2]}_projectid-{PROJECT_ID}.jar"
+        os.rename(f"{ROOT}/release/{jar}", f"{ROOT}/release/{name}"); readme = readme.replace(f"release/{jar}", f"release/{name}")
+    open(f"{ROOT}/README.md", "w", encoding="utf-8").write(readme)
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["table"]:
         print("| 檔案 Jar | Game versions | Loader | Java | Required dependency |\n|---|---|---|---|---|")
         for loader, versions, java, jar in files(): print(f"| `{jar}` | {', '.join(versions)} | {loader} | {java} | {'Fabric API' if loader == 'Fabric' else '—'} |")
-    elif sys.argv[1:2] == ["zip"] and len(sys.argv) == 3 and sys.argv[2].isdigit():
-        out = f"{ROOT}/build/curseforge"; os.makedirs(out, exist_ok=True); newest = max(re.search(r"-(\d+\.\d+\.\d+)\.jar", f[3])[1] for f in files())
-        path = f"{out}/UltimateDoors-{newest}_projectid-{sys.argv[2]}.zip"
+    elif sys.argv[1:] == ["rename"]: rename()
+    elif sys.argv[1:] == ["zip"]:
+        out = f"{ROOT}/build/curseforge"; os.makedirs(out, exist_ok=True); newest = max(re.search(r"UltimateDoors-(\d+\.\d+\.\d+)_", f[3])[1] for f in files())
+        path = f"{out}/UltimateDoors-{newest}_projectid-{PROJECT_ID}.zip"
         with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as z:
-            for loader, _, _, jar in files(): z.write(f"{ROOT}/release/{jar}", new_name(loader, jar, sys.argv[2]))
+            for loader, _, _, jar in files(): z.write(f"{ROOT}/release/{jar}", jar)
         with zipfile.ZipFile(path) as z: bad = z.testzip(); print(path, len(z.namelist()), "jars,", "BROKEN: " + bad if bad else "OK")
     else: sys.exit(__doc__)

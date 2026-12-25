@@ -219,8 +219,9 @@ def show_hud(t, on):
 
 TITLE = [(430, "Ultimate Doors", 150, "gold"), (590, "五個門模組，合成一個", 70, "white"), (690, "Five door mods in one", 48, "white")]
 END = [(300, "Ultimate Doors", 120, "gold"), (450, "Minecraft 1.18.2 – 26.4.1", 62, "white"), (545, "Fabric · Forge · NeoForge", 54, "white"),
-       (690, "移植自以下模組，多謝原作者  |  Ported from, with thanks to the authors of", 30, "gold"),
-       (745, "Macaw's Doors · Malisis Doors · Dramatic Doors · Extra Doors · Door Knocking", 36, "white"),
+       (625, "CurseForge Project ID 1896395", 46, "gold"),
+       (715, "移植自以下模組，多謝原作者  |  Ported from, with thanks to the authors of", 30, "gold"),
+       (770, "Macaw's Doors · Malisis Doors · Dramatic Doors · Extra Doors · Door Knocking", 36, "white"),
        (900, f"影片使用 26.4 版（{VERSION}）拍攝，舊版的門款式會較少  |  Filmed on 26.4 ({VERSION}). Older versions have fewer doors.", 27, "white"),
        (985, "NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.", 22, "white")]
 # recording, start, length, then either a card or captions (from, to, Chinese, English); all in seconds of the film

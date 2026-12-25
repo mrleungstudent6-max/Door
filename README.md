@@ -4,26 +4,26 @@
 
 | Minecraft | NeoForge | Forge | Fabric |
 |---|---|---|---|
-| **26.4.1** | [下載](release/UltimateDoors-NeoForge-26.4-1.1.1.jar) | [下載](release/UltimateDoors-Forge-26.4.1-1.1.1.jar) | [下載](release/UltimateDoors-Fabric-26.4.1-1.1.1.jar) |
-| **26.4** | [下載](release/UltimateDoors-NeoForge-26.4-1.1.1.jar) | — | — |
-| **26.3** | [下載](release/UltimateDoors-NeoForge-26.3-1.1.0.jar) | [下載](release/UltimateDoors-Forge-26.3-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-26.3-1.1.0.jar) |
-| **26.2** | [下載](release/UltimateDoors-NeoForge-26.2-1.1.0.jar) | [下載](release/UltimateDoors-Forge-26.2-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-26.2-1.1.0.jar) |
-| **26.1、26.1.1、26.1.2** | [下載](release/UltimateDoors-NeoForge-26.1-1.1.0.jar) | [下載](release/UltimateDoors-Forge-26.1-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-26.1-1.1.0.jar) |
-| **1.21.11** | [下載](release/UltimateDoors-NeoForge-1.21.11-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.11-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.11-1.1.0.jar) |
-| **1.21.9、1.21.10** | [下載](release/UltimateDoors-NeoForge-1.21.10-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.10-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.10-1.1.0.jar) |
-| **1.21.6、1.21.7、1.21.8** | [下載](release/UltimateDoors-NeoForge-1.21.8-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.8-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.8-1.1.0.jar) |
-| **1.21.5** | [下載](release/UltimateDoors-NeoForge-1.21.5-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.5-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.5-1.1.0.jar) |
-| **1.21.4** | [下載](release/UltimateDoors-NeoForge-1.21.4-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.4-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.4-1.1.0.jar) |
-| **1.21.2、1.21.3** | [下載](release/UltimateDoors-NeoForge-1.21.3-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.3-1.1.0.jar)（只限 1.21.3） | [下載](release/UltimateDoors-Fabric-1.21.3-1.1.0.jar) |
-| **1.21、1.21.1** | [下載](release/UltimateDoors-NeoForge-1.21.1-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.21.1-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.21.1-1.1.0.jar) |
-| **1.20.5、1.20.6** | [下載](release/UltimateDoors-NeoForge-1.20.6-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.20.6-1.1.0.jar)（只限 1.20.6） | [下載](release/UltimateDoors-Fabric-1.20.6-1.1.0.jar) |
-| **1.20.3、1.20.4** | [下載](release/UltimateDoors-NeoForge-1.20.4-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.20.4-1.1.0.jar)（只限 1.20.4） | [下載](release/UltimateDoors-Fabric-1.20.4-1.1.0.jar) |
-| **1.20.2** | [下載](release/UltimateDoors-NeoForge-1.20.2-1.1.0.jar) | [下載](release/UltimateDoors-Forge-1.20.2-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.20.2-1.1.0.jar) |
-| **1.20、1.20.1** | [下載](release/UltimateDoors-NeoForge-1.20.1-1.1.0.jar)（只限 1.20.1） | [下載](release/UltimateDoors-Forge-1.20.1-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.20.1-1.1.0.jar) |
-| **1.19.4** | — | [下載](release/UltimateDoors-Forge-1.19.4-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.19.4-1.1.0.jar) |
-| **1.19.3** | — | [下載](release/UltimateDoors-Forge-1.19.3-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.19.3-1.1.0.jar) |
-| **1.19、1.19.1、1.19.2** | — | [下載](release/UltimateDoors-Forge-1.19.2-1.1.0.jar)（只限 1.19.1、1.19.2） | [下載](release/UltimateDoors-Fabric-1.19.2-1.1.0.jar) |
-| **1.18.2** | — | [下載](release/UltimateDoors-Forge-1.18.2-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.18.2-1.1.0.jar) |
+| **26.4.1** | [下載](release/NeoForge26.4-UltimateDoors-1.1.1_projectid-1896395.jar) | [下載](release/Forge26.4.1-UltimateDoors-1.1.1_projectid-1896395.jar) | [下載](release/Fabric26.4.1-UltimateDoors-1.1.1_projectid-1896395.jar) |
+| **26.4** | [下載](release/NeoForge26.4-UltimateDoors-1.1.1_projectid-1896395.jar) | — | — |
+| **26.3** | [下載](release/NeoForge26.3-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Forge26.3-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric26.3-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **26.2** | [下載](release/NeoForge26.2-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Forge26.2-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric26.2-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **26.1、26.1.1、26.1.2** | [下載](release/NeoForge26.1-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Forge26.1-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric26.1-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.21.11** | [下載](release/NeoForge1.21.11-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Forge1.21.11-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric1.21.11-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.21.9、1.21.10** | [下載](release/NeoForge1.21.10-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Forge1.21.10-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric1.21.10-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.21.6、1.21.7、1.21.8** | [下載](release/NeoForge1.21.8-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Forge1.21.8-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric1.21.8-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.21.5** | [下載](release/NeoForge1.21.5-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Forge1.21.5-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric1.21.5-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.21.4** | [下載](release/NeoForge1.21.4-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Forge1.21.4-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric1.21.4-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.21.2、1.21.3** | [下載](release/NeoForge1.21.3-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Forge1.21.3-UltimateDoors-1.1.0_projectid-1896395.jar)（只限 1.21.3） | [下載](release/Fabric1.21.3-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.21、1.21.1** | [下載](release/NeoForge1.21.1-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Forge1.21.1-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric1.21.1-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.20.5、1.20.6** | [下載](release/NeoForge1.20.6-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Forge1.20.6-UltimateDoors-1.1.0_projectid-1896395.jar)（只限 1.20.6） | [下載](release/Fabric1.20.6-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.20.3、1.20.4** | [下載](release/NeoForge1.20.4-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Forge1.20.4-UltimateDoors-1.1.0_projectid-1896395.jar)（只限 1.20.4） | [下載](release/Fabric1.20.4-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.20.2** | [下載](release/NeoForge1.20.2-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Forge1.20.2-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric1.20.2-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.20、1.20.1** | [下載](release/NeoForge1.20.1-UltimateDoors-1.1.0_projectid-1896395.jar)（只限 1.20.1） | [下載](release/Forge1.20.1-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric1.20.1-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.19.4** | — | [下載](release/Forge1.19.4-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric1.19.4-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.19.3** | — | [下載](release/Forge1.19.3-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric1.19.3-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.19、1.19.1、1.19.2** | — | [下載](release/Forge1.19.2-UltimateDoors-1.1.0_projectid-1896395.jar)（只限 1.19.1、1.19.2） | [下載](release/Fabric1.19.2-UltimateDoors-1.1.0_projectid-1896395.jar) |
+| **1.18.2** | — | [下載](release/Forge1.18.2-UltimateDoors-1.1.0_projectid-1896395.jar) | [下載](release/Fabric1.18.2-UltimateDoors-1.1.0_projectid-1896395.jar) |
 
 **26.4、26.4.1 請用 1.1.1**：1.1.0 喺呢兩個版本，門工廠（Door Factory）除咗第一行，其他按鈕都撳唔到。其他 Minecraft 版本冇呢個問題，所以仍然係 1.1.0。
 
