@@ -62,7 +62,7 @@ public class DoorFactoryMenu extends AbstractContainerMenu
 		addSlot(new MaterialSlot(container, DoorFactoryBlockEntity.TOP_SLOT, 12, 62));
 		addSlot(new MaterialSlot(container, DoorFactoryBlockEntity.BOTTOM_SLOT, 12, 94));
 		addSlot(new EditSlot(container, DoorFactoryBlockEntity.EDIT_SLOT, 12, 62));
-		addSlot(new OutputSlot(container, DoorFactoryBlockEntity.OUTPUT_SLOT, 178, 120));
+		addSlot(new OutputSlot(container, DoorFactoryBlockEntity.OUTPUT_SLOT, 178, 123));
 
 		for (int row = 0; row < 3; row++)
 			for (int col = 0; col < 9; col++)
@@ -181,7 +181,8 @@ public class DoorFactoryMenu extends AbstractContainerMenu
 	{
 		public OutputSlot(Container container, int slot, int x, int y)
 		{
-			super(container, slot, x, y, Slot.Section.INPUT);
+			// Not in the group of the materials: a group is a rectangle, and it would lie over the buttons of the screen
+			super(container, slot, x, y, Slot.Section.RESULT);
 		}
 
 		@Override

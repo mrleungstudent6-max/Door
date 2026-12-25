@@ -4,8 +4,8 @@
 
 | Minecraft | NeoForge | Forge | Fabric |
 |---|---|---|---|
-| **26.4.1** | [下載](release/UltimateDoors-NeoForge-26.4-1.1.0.jar) | [下載](release/UltimateDoors-Forge-26.4.1-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-26.4.1-1.1.0.jar) |
-| **26.4** | [下載](release/UltimateDoors-NeoForge-26.4-1.1.0.jar) | — | — |
+| **26.4.1** | [下載](release/UltimateDoors-NeoForge-26.4-1.1.1.jar) | [下載](release/UltimateDoors-Forge-26.4.1-1.1.1.jar) | [下載](release/UltimateDoors-Fabric-26.4.1-1.1.1.jar) |
+| **26.4** | [下載](release/UltimateDoors-NeoForge-26.4-1.1.1.jar) | — | — |
 | **26.3** | [下載](release/UltimateDoors-NeoForge-26.3-1.1.0.jar) | [下載](release/UltimateDoors-Forge-26.3-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-26.3-1.1.0.jar) |
 | **26.2** | [下載](release/UltimateDoors-NeoForge-26.2-1.1.0.jar) | [下載](release/UltimateDoors-Forge-26.2-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-26.2-1.1.0.jar) |
 | **26.1、26.1.1、26.1.2** | [下載](release/UltimateDoors-NeoForge-26.1-1.1.0.jar) | [下載](release/UltimateDoors-Forge-26.1-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-26.1-1.1.0.jar) |
@@ -24,6 +24,8 @@
 | **1.19.3** | — | [下載](release/UltimateDoors-Forge-1.19.3-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.19.3-1.1.0.jar) |
 | **1.19、1.19.1、1.19.2** | — | [下載](release/UltimateDoors-Forge-1.19.2-1.1.0.jar)（只限 1.19.1、1.19.2） | [下載](release/UltimateDoors-Fabric-1.19.2-1.1.0.jar) |
 | **1.18.2** | — | [下載](release/UltimateDoors-Forge-1.18.2-1.1.0.jar) | [下載](release/UltimateDoors-Fabric-1.18.2-1.1.0.jar) |
+
+**26.4、26.4.1 請用 1.1.1**：1.1.0 喺呢兩個版本，門工廠（Door Factory）除咗第一行，其他按鈕都撳唔到。其他 Minecraft 版本冇呢個問題，所以仍然係 1.1.0。
 
 最低版本：
 
@@ -111,6 +113,10 @@ Fabric 要 Fabric Loader 0.20.1 或以上，**同埋 [Fabric API](https://modrin
 - Macaw 嘅 pale oak、poplar 門冇高門版本（原作者未有素材）。
 - 其他 mod 嘅相容（JEI、REI、Jade、WTHIT，以及各木材 mod）只係編譯過或保留資料，**未喺遊戲內測試**。
 - 啟動時 log 會有約 90 個 `Missing textures in model dramaticdoors:item/...` 警告，嚟自 Dramatic Doors 原本嘅檔案，對應未安裝嘅 mod，唔影響遊戲。
+
+## 發佈同影片
+
+[docs/CURSEFORGE.md](docs/CURSEFORGE.md) 有 CurseForge 介紹文同上載表；`tools/curseforge.py` 會改名同打包，`tools/video.py` 用真實遊戲畫面整介紹影片。
 
 ## 自己 build
 

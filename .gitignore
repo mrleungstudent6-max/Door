@@ -6,3 +6,4 @@ runs/
 .idea/
 *.iml
 out/
+__pycache__/

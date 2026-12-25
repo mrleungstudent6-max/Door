@@ -137,6 +137,7 @@ public class ClientTest
 			case 111 -> server.execute(() -> useOn(server.getPlayerList().getPlayers().getFirst(), bigPos(BIG.size() - 1), net.minecraft.core.Direction.SOUTH));
 			case 125 -> {
 				System.out.println("[ClientTest] screen " + minecraft.gui.screen());
+				buttons(minecraft.gui.screen());
 				shot("row4_3factory");
 			}
 			case 126 -> minecraft.gui.setScreen(new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(minecraft.player, minecraft.level.enabledFeatures(), false));
@@ -144,6 +145,25 @@ public class ClientTest
 			case 145 -> minecraft.stop();
 			default -> {}
 		}
+	}
+
+	/** A click on a button must arrive at it: since 26.4 the groups of the slots are widgets too, which can lie over the buttons. */
+	private static void buttons(net.minecraft.client.gui.screens.Screen screen)
+	{
+		int count = 0, covered = 0;
+		for (var child : screen.children())
+		{
+			if (!(child instanceof net.minecraft.client.gui.components.Button))
+				continue;
+			boolean free = true;
+			for (int x = 0; x < screen.width; x += 3)
+				for (int y = 0; y < screen.height; y += 3)
+					free &= !child.isMouseOver(x, y) || screen.getChildAt(x, y).orElse(null) == child;
+			count++;
+			if (!free)
+				covered++;
+		}
+		System.out.println("[ClientTest] " + (count == 0 || covered > 0 ? "ERROR " : "") + "buttons " + count + ", covered " + covered);
 	}
 
 	/** The last one is close to the player, whose screens are closed when they are too far. */

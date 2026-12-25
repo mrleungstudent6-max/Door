@@ -34,6 +34,7 @@ sourceSets {
     // In-game tests: never part of the distributed jar.
     gametest {
         java.srcDirs = ['tests/common/java', 'tests/neoforge/java']
+        if (project.hasProperty('film')) java.srcDir 'tests/film/java'
         resources.srcDirs = ['tests/common/resources', 'tests/neoforge/resources']
         compileClasspath += main.output + main.compileClasspath
         runtimeClasspath += main.output + main.runtimeClasspath
@@ -81,6 +82,15 @@ neoForge {
             type = 'gameTestServer'
             sourceSet = sourceSets.gametest
             gameDirectory = file("$runsDir/gametest")
+            loadedMods = [mods.ultimatedoors, mods.ultimatedoors_tests]
+        }
+        // For tools/video.py
+        if (project.hasProperty('film')) film {
+            client()
+            sourceSet = sourceSets.gametest
+            gameDirectory = file("$runsDir/film")
+            systemProperty 'ultimatedoors.film', '25800'
+            programArguments.addAll '--quickPlaySingleplayer', 'film', '--width', '1920', '--height', '1080'
             loadedMods = [mods.ultimatedoors, mods.ultimatedoors_tests]
         }
         clientTest {

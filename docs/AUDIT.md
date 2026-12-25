@@ -74,6 +74,7 @@ NeoForge 同 Forge 嘅 `mods.toml` 有七個 `[[mods]]`：`ultimatedoors`、`mal
 - 26.2、26.1.x 同 1.21.11：配方解鎖嘅 advancement 用咗 26.3 嘅格式，所以攞到材料都唔會解鎖配方。
 - 1.21.1 同 1.20.1：光照 thread 讀取門嘅資料時可能同主 thread 互相等候而卡死，改為唔等候。
 - 1.21.10 嘅 Forge：pack metadata 嘅格式範圍要同時符合 client 同 server。
+- **1.1.1：26.4 門工廠嘅按鈕撳唔到。** 26.4 將物品格變成 widget，同一個 `Slot.Section` 嘅格會合成一個長方形；成品格同材料格用咗同一組，個長方形就遮住 13 粒按鈕入面第一行以外嘅按鈕。成品格而家用 `RESULT`。順手分開咗遮住「Frame」「Bottom」嘅按鈕。Client test 會檢查有冇嘢遮住按鈕（舊 code：13 粒都有遮到，新 code：0）。
 
 ## 測試
 

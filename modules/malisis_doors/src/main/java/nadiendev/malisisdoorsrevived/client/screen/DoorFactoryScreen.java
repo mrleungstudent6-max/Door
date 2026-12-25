@@ -16,7 +16,7 @@ import net.minecraft.world.inventory.Slot;
 
 public class DoorFactoryScreen extends AbstractContainerScreen<DoorFactoryMenu>
 {
-	private static final int ROW_X = 36, ROW_Y = 16, ROW_H = 15, ROW_W = 162;
+	private static final int ROW_X = 46, ROW_Y = 16, ROW_H = 15, ROW_W = 152;
 	private static final int TEXT_COLOR = 0xFF404040;
 
 	private Button redstoneButton;
