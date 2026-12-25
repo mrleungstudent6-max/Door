@@ -20,3 +20,6 @@ regex UltimateDoorsNeoForge\.java$ ::: container\.registerConfig\( ::: net.neofo
 # The aliases of this one are complete
 delete ultimatedoors/neoforge/mixin/MappedRegistryMixin\.java$
 regex ultimatedoors\.neoforge\.mixins\.json$ ::: ,\s*"MappedRegistryMixin" ::: 
+# 20.4 reads the type, 20.3 and 20.2 the other one
+regex META-INF/neoforge\.mods\.toml$ ::: ^(type ?= ?"required") ::: $1\nmandatory = true
+regex META-INF/neoforge\.mods\.toml$ ::: ^(type ?= ?"optional") ::: $1\nmandatory = false

@@ -37,7 +37,7 @@ import ultimatedoors.registry.CreativeTabContents;
 import ultimatedoors.registry.Registration;
 
 /**
- * The entry points of the six mods of the bundle on Forge.
+ * The entry points of the seven mods of the bundle on Forge.
  */
 @Mod(UltimateDoors.MOD_ID)
 public class UltimateDoorsForge

@@ -3,7 +3,7 @@ loaderVersion = "${forge_version_range}"
 license = "MIT"
 showAsResourcePack = false
 
-# One file, six mods: every bundled project keeps its original mod id (and so its namespace, worlds, recipes, tags and add-ons).
+# One file, seven mods: every bundled project keeps its original mod id (and so its namespace, worlds, recipes, tags and add-ons).
 
 [[mods]]
 modId = "ultimatedoors"

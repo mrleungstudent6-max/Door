@@ -158,8 +158,8 @@ if (findProperty('srg_names') == 'true') {
 }
 
 // The experiments that the blocks of the tests need, in a flat world
-if (findProperty('test_data_packs')) {
-    def packs = test_data_packs
+if (findProperty('test_data_packs') || findProperty('srg_names')) {
+    def packs = findProperty('test_data_packs') ?: 'vanilla'
     def directory = file("$runsDir/gametest")
     tasks.configureEach {
         if (name == 'runGameTestServer') doFirst {

@@ -39,7 +39,7 @@ NeoForge 同 Forge 嘅 `mods.toml` 有七個 `[[mods]]`：`ultimatedoors`、`mal
 
 - **Fabric**：動態註冊嘅門要等其他 mod 註冊完，所以喺 Fabric API 凍結註冊表之前一刻先註冊。設定係 `config/malisisdoors.json`，入 server 時同步。
 - **Forge**：registry alias 本身唔支援讀取 chunk 用嘅 holder，舊 ID 會消失，用 mixin 補返。Forge 嘅 Mixin 未認得 Java 25，設定檔寫 `JAVA_21`。
-- **Forge 冇 JEI、REI、Jade、WTHIT**：製作時搵唔到 Forge 26.4.1 版本，所以唔包括相關 code。
+- **Forge 冇 JEI、REI、Jade、WTHIT**：製作時搵唔到 Forge 26.4.1 版本，所以 1.20.2 或以上嘅 Forge 都唔包括相關 code。
 
 ## 發現嘅重疊同處理
 
@@ -48,6 +48,8 @@ NeoForge 同 Forge 嘅 `mods.toml` 有七個 `[[mods]]`：`ultimatedoors`、`mal
 | Malisis Doors Revived 會為每道 Macaw 門註冊 `animated/mcwdoors/*` 複製品 | 移除，改為喺原方塊上播動畫；舊 ID 用 registry alias 指返原方塊 |
 | Dramatic Doors 本身有 Macaw 高門 | 保留，係唯一嘅高門；註冊時去除重複 |
 | Door Knocking 只睇原版 tag，而且原版 NeoForge 入口只喺 client 載入 | 改為 server 判斷及廣播聲音；加入 class、tag、多格方塊識別 |
+| Extra Doors 靠 Couplings、Lithium 同 ProgrammerArt 嘅相容 code | 移除（冇新版或者用唔到）；門嘅行為唔受影響 |
+| Extra Doors 同後來嘅原版都有竹門、竹活板門 | 兩種都保留：`extradoors:bamboo_door` 用竹整、唔理紅石；`minecraft:bamboo_door` 用竹板整 |
 | Dramatic Doors 一啲相容 code 依賴未有 26.4 版嘅 mod | 移除 Create、FramedBlocks、Quark、AutomaticDoors 部分 |
 
 ## 原地動畫點運作
@@ -69,19 +71,24 @@ NeoForge 同 Forge 嘅 `mods.toml` 有七個 `[[mods]]`：`ultimatedoors`、`mal
 - Fabric 1.21.11 或之前嘅 jar 入面，原版 method 嘅名同 source 唔同，所以用名去判斷其他 mod 嘅門有冇自己嘅行為永遠判斷錯：改為睇參數類型。
 - Fabric 1.21.1 或之前，原版會將 Hi-tech 門同 Forcefield 畫兩次（MC-112730，Forge 同 NeoForge 自己修咗），玻璃近乎唔透明：改為只畫一次。
 
+- 26.2、26.1.x 同 1.21.11：配方解鎖嘅 advancement 用咗 26.3 嘅格式，所以攞到材料都唔會解鎖配方。
+- 1.21.1 同 1.20.1：光照 thread 讀取門嘅資料時可能同主 thread 互相等候而卡死，改為唔等候。
+- 1.21.10 嘅 Forge：pack metadata 嘅格式範圍要同時符合 client 同 server。
+
 ## 測試
 
-同一套遊戲內測試喺 NeoForge、Forge、Fabric 都跑過，每個 loader 35 項全部通過：
+同一套遊戲內測試喺 NeoForge、Forge、Fabric 都跑過，26.4 每個 loader 44 項全部通過：
 
 | 測試 | 範圍 |
 |---|---|
-| 放置、空間不足、開關、拆除（生存／創造、每一格、地板消失）、爆炸、紅石、浸水 | 全部 555 道 Macaw + Dramatic 門 |
-| Chunk 存檔、卸載、重新載入 | 639 道門 |
-| 敲門 | 721 種門、活板門、柵欄門 |
+| 放置、空間不足、開關、拆除（生存／創造、每一格、地板消失）、爆炸、紅石、浸水 | 全部 Macaw、Dramatic 同 Extra Doors 門 |
+| Chunk 存檔、卸載、重新載入 | 全部模組嘅門 |
+| 敲門 | 全部門、活板門、柵欄門 |
 | 敲門條件、銅門打蠟／刮鏽、捲閘、舊複製品轉換、村民行過高門 | 各自測試 |
 | Malisis 開、關、拆除 | 19 種代表 |
+| Extra Doors：金（紅石鎖）、竹（唔理紅石）、玻璃（脈衝）、紫珀（傳送、冇位、冇地板） | 每種門同活板門 |
 
-Client 測試檢查 93,690 個 block state 同 625 件物品嘅 model、貼圖、英文名，並逐 tick 截圖。三個 loader 都係 0 個問題。需要一個平地世界，放喺 `runs/clienttest/saves/test`（Forge、Fabric 係各自資料夾內嘅 `runs/`）：
+Client 測試檢查 96,570 個 block state 同 655 件物品嘅 model、貼圖、英文名，並逐 tick 截圖。三個 loader 都係 0 個問題。需要一個平地世界，放喺 `runs/clienttest/saves/test`（Forge、Fabric 係各自資料夾內嘅 `runs/`）：
 
 - NeoForge：`./gradlew runClientTest`
 - Forge：`./gradlew runClient -PwithTests`
@@ -91,21 +98,33 @@ Client 測試檢查 93,690 個 block state 同 625 件物品嘅 model、貼圖�
 
 ### 舊版本
 
-`versions/` 由 26.4 嘅 code 推出舊版本，每個版本 × 每個 loader 都重新跑過以上測試：
+`versions/` 由 26.4 嘅 code 推出舊版本，每個版本 × 每個 loader 都重新跑過以上測試，全部通過，client 測試全部 0 個問題（1.19.4 或之前冇 NeoForge）：
 
-| Minecraft | 遊戲內測試 | Client 測試 | 正式 server（開機、放門、重開） |
-|---|---|---|---|
-| 26.3 | 三個 loader 35/35 | 93,690 個 state、625 件物品、0 個問題 | 三個 loader 通過 |
-| 26.2 | 三個 loader 34/34 | 90,362 個 state、601 件物品、0 個問題 | 三個 loader 通過 |
-| 26.1.2 | 三個 loader 34/34 | 90,362 個 state、601 件物品、0 個問題 | 三個 loader 通過 |
-| 1.21.11 | 三個 loader 34/34 | 90,362 個 state、601 件物品、0 個問題 | 三個 loader 通過 |
-| 1.21.1 | 三個 loader 33/33 | 87,026 個 state、576 件物品、0 個問題 | 三個 loader 通過 |
-| 1.20.1 | 三個 loader 32/32 | 83,442 個 state、560 件物品、0 個問題 | 三個 loader 通過，另外 Forge 47.1.0 同 Fabric API 0.92.0 |
-| 26.1、26.1.1 | 冇跑 | 冇跑 | 用同一個 26.1 jar，三個 loader 通過 |
+| Minecraft | 遊戲內測試（每個 loader） | Block state | 物品 | 用最終 jar 試過嘅正式 server（開機、放門、重開） |
+|---|---|---|---|---|
+| 26.4.x | 44 | 96,570 | 655 | 26.4（NeoForge）、26.4.1 |
+| 26.3 | 44 | 96,570 | 655 | 26.3 |
+| 26.2 | 43 | 93,242 | 631 | 26.2 |
+| 26.1.x | 43 | 93,242 | 631 | 26.1、26.1.1（Fabric 冇試）、26.1.2 |
+| 1.21.11 | 43 | 93,242 | 631 | 1.21.11 |
+| 1.21.9–10 | 43 | 93,242 | 631 | 1.21.9、1.21.10 |
+| 1.21.6–8 | 43 | 93,242 | 631 | 1.21.6、1.21.7、1.21.8 |
+| 1.21.5 | 43 | 93,242 | 631 | 1.21.5 |
+| 1.21.4 | 42 | 93,242 | 631 | 1.21.4 |
+| 1.21.2–3 | 42 | 93,242 | 631 | 1.21.2（Forge 冇出過）、1.21.3 |
+| 1.21–1.21.1 | 43 | 89,906 | 606 | 1.21、1.21.1 |
+| 1.20.5–6 | 43 | 89,906 | 606 | 1.20.5（Forge 冇出過）、1.20.6 |
+| 1.20.3–4 | 44 | 89,906 | 606 | 1.20.3（Forge 未支援）、1.20.4 |
+| 1.20.2 | 42 | 86,322 | 590 | 1.20.2 |
+| 1.20–1.20.1 | 42 | 86,322 | 590 | 1.20（NeoForge 冇出過）、1.20.1 |
+| 1.19.4 | 42 | 86,322 | 590 | 1.19.4 |
+| 1.19.3 | 42 | 79,338 | 546 | 1.19.3 |
+| 1.19–1.19.2 | 42 | 72,354 | 502 | 1.19（Forge 未支援）、1.19.1、1.19.2 |
+| 1.18.2 | 42 | 65,370 | 458 | 1.18.2 |
 
-26.2 或之前少一項，係原版 poplar 門（嗰陣未有）。1.21.1 嘅遊戲冇新版嘅 test 資料，所以測試改用嗰陣嘅 GameTest API 登記。
+測試數目唔同，因為有啲版本冇 poplar 或者銅門，亦有啲測試只適用於某啲版本。Client 測試喺每個 jar 對應嘅最新細版本跑。NeoForge 1.20.1 同 Forge 1.20.1 共用 code，client 測試只喺 Forge 跑過。
 
-1.20.1 冇銅門，所以銅門測試換成物品資料測試：合成馬車門，放低再拆，框架材料同設定要保留；同時檢查冇配方因為材料唔存在而整唔到。
+1.21.1 或之前嘅遊戲冇新版嘅 test 資料，所以測試改用嗰陣嘅 GameTest API 登記。1.20.2 或之前冇銅門，銅門測試換成物品資料測試：合成馬車門，放低再拆，框架材料同設定要保留。
 
 1.21.11 或之前要自己指定方塊嘅 render layer（之後嘅版本由貼圖自動判斷），client 測試會檢查冇方塊用咗唔透明嗰層。
 
